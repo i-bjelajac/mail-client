@@ -3,26 +3,26 @@
 made from them.
 
 The icon is an Icon Composer document, assets/AppIcon.icon, with a Default (light), a Dark
-and a Tinted look. Its layers are designed in Figma (🎨 Brand · App icon: "Icon 1 · Square
-· Light" and "· Dark", built from the AppIcon/Fill, Glow, Corona, Eclipse and Flap
-components), each a full 1024 px square picture with its colours and shading in it. The
-alternates are the Alternate app icons grid: each one a single 1024 px picture.
+and a Tinted look: a plain envelope, one white shape drawn here (`envelope_svg`), on a
+gradient. The alternates are the Alternate app icons grid in Figma: each one a single
+1024 px picture.
 
     scripts/app-icons.py                  # write icon.json and render the pictures
-    scripts/app-icons.py --import <dir>   # first take the layers from a Figma export
+    scripts/app-icons.py --import <dir>   # also the alternates, from a Figma export
 
-An export is a folder holding default-light/ and default-dark/, each with every layer as
-<layer>.png (backdrop, glow, corona, eclipse, flap: 1024 px, transparent around the art),
-and each alternate as <key>.png (1024 px, square, opaque). The alternates' pictures are
-not kept in the repository: without --import only the default is rendered again.
+An export is a folder holding each alternate as <key>.png (1024 px, square, opaque). They
+are not kept in the repository: without --import only the default is rendered again.
 
 Rendering needs Xcode's Icon Composer (ictool) and ImageMagick. It writes:
   assets/app-icons/<key>.png (nimbra-light, nimbra-dark too)  the Dock pictures (512 px, the
                                                             icon 412 px, the Dock's margin)
   assets/app-icon.png, app-icon-dark.png                    Settings › About (192 px)
+  assets/app-icon[-dark]-36.png, -56.png                    small, in the app
+  .github/assets/icon-light.png, icon-dark.png              the README (256 px)
   assets/windows/nimbra.ico                                 Windows (16 to 256 px)
   .github/assets/app-icon-512.png                           listings (512 px, a shadow)
-Linux's are made by scripts/linux-icons.sh, from the same document.
+assets/tray-macos.png, the menu bar's and the widgets' (the envelope alone, in black, 40 px
+wide in 48 by 36), was drawn from the same shape. Linux's are made by scripts/linux-icons.sh, from the same document.
 """
 
 import argparse
@@ -44,31 +44,17 @@ SIZE = 512
 # The icon itself, centred in SIZE: the margin every Dock icon has (824 of 1024).
 BODY = 412
 
-# The default's backgrounds (top, bottom): under the backdrop, as on its Figma boards.
-DEFAULT_BG = {"light": ("#FDFCFA", "#E3DAF7"), "dark": ("#2C2559", "#35225A")}
+# The default's backgrounds (top, bottom) and its envelope's colour, in each look.
+DEFAULT_BG = {"light": ("#8B7CFF", "#5340D6"), "dark": ("#2B2842", "#14121D")}
+ENVELOPE = {"light": "#FFFFFF", "dark": "#B8AEFF"}
 # The alternates, in the order Settings shows them (src/app_icon.rs).
 THEMES = ["daybreak", "borealis", "ember", "tide", "graphite", "paper", "full-moon",
           "synthwave", "sakura", "spectrum", "luxe", "blue-moon", "lunar-tide", "starlight"]
 
-# Groups top to bottom, each with its layers; Icon Composer draws the first on top.
-GROUPS = [("Flap", ["flap"]), ("Eclipse", ["eclipse"]), ("Light", ["corona", "glow"]),
-          ("Background", ["backdrop"])]
-# Tinted (and Clear) show only the mark, in white, drawn as two shapes of their own: the
-# art's flap carries its shading and the rim is a hairline that tapers at its ends, so the
-# flap (flap-mark.svg) and a ring on the rim's circle (eclipse-ring.svg) take their place.
-TINTED = {}
-# The flap's outline, a filled shape, as Figma has it (the Chevron's fill on the square
-# boards, "Icon 1 · Square", node 7799:1020), and where it sits on the 1024 px canvas.
-FLAP_AT = (126.3887, 571.2797)
-FLAP_PATH = (
-    "M51.6713 7.4503L363.8413 148.8803C377.4313 154.9103 393.0213 154.8103 406.4713 148.6603"
-    "L715.4813 3.5903C733.6913 -5.1697 755.6013 2.6603 764.1613 20.9903"
-    "C772.5313 38.9103 765.3513 60.1903 747.7313 69.2703L412.9913 240.3903"
-    "C397.7013 248.2203 379.6513 248.4003 364.1613 240.8803L20.5213 73.8103"
-    "C2.6213 65.0903 -4.9587 43.7903 3.3913 25.6903C11.6813 7.7103 32.7113 -1.1997 51.6713 7.3803Z"
-)
-# The rim's circle in the art (centre, radius), the ring's width and where its ends sit.
-CENTRE, RADIUS, RING, END_Y = (507.5, 510.1), 278.5, 40, 636
+# The envelope on the 1024 px canvas: its box, its corners' radius, how deep its flap's fold
+# comes down, where the fold meets the sides, and the width of the gap that draws it.
+LEFT, TOP, RIGHT, BOTTOM, CORNER = 202, 292, 822, 732, 84
+FOLD_SIDE, FOLD_TIP, GAP = 336, 556, 44
 
 
 def srgb(hex_colour):
@@ -81,105 +67,60 @@ def gradient(top, bottom):
             "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}}}
 
 
-# Importing from Figma
+def envelope_svg():
+    """The envelope: its flap and its body, two filled shapes with a gap between them. No
+    strokes: Icon Composer fills an open stroke as a closed shape."""
+    from math import hypot, sqrt
+    middle = (LEFT + RIGHT) / 2
+    slope = (FOLD_TIP - FOLD_SIDE) / (middle - LEFT)
+    half = GAP / 2 * hypot(1, slope)  # the gap's half, measured straight down
+    cx, cy = LEFT + CORNER, TOP + CORNER
 
-def import_figma(export):
-    """The default's layers, with a -dark twin for each that differs in Dark."""
-    assets = BASE / "Assets"
-    shutil.rmtree(assets, ignore_errors=True)
-    assets.mkdir(parents=True)
-    for _, layers in GROUPS:
-        for layer in layers:
-            light = (export / "default-light" / f"{layer}.png").read_bytes()
-            dark = (export / "default-dark" / f"{layer}.png").read_bytes()
-            (assets / f"{layer}.png").write_bytes(light)
-            if dark != light:
-                (assets / f"{layer}-dark.png").write_bytes(dark)
+    def on_corner(offset):
+        """Where the fold, moved down by `offset`, crosses the top left corner."""
+        a = 1 + slope ** 2
+        k = FOLD_SIDE + offset - slope * LEFT - cy
+        b = slope * k - cx
+        x = (-b - sqrt(b * b - a * (cx * cx + k * k - CORNER ** 2))) / a
+        return x, slope * x + k + cy
 
+    def tip(offset, soft):
+        """The fold's tip, rounded `soft` px to each side."""
+        y = FOLD_TIP + offset
+        return (f"L{middle - soft:.1f} {y - soft * slope:.1f}"
+                f"Q{middle:.1f} {y:.1f} {middle + soft:.1f} {y - soft * slope:.1f}")
 
-def ring_svg():
-    """The ring Clear and Tinted show: a filled outline (an open stroke can't be filled the
-    same everywhere), RING px wide, its ends rounded under the flap."""
-    from math import asin, cos, pi, sin
-    cx, cy = CENTRE
-    outer, inner, half = RADIUS + RING / 2, RADIUS - RING / 2, RING / 2
-    a = asin((END_Y - cy) / RADIUS)  # below the horizontal, where each end's middle sits
-
-    def at(r, angle):
-        return f"{cx + r * cos(angle):.2f} {cy + r * sin(angle):.2f}"
-
-    left, right = pi - a, a
-    d = (f"M{at(outer, left)} A{outer} {outer} 0 1 1 {at(outer, right)} "
-         f"A{half} {half} 0 0 1 {at(inner, right)} "
-         f"A{inner} {inner} 0 1 0 {at(inner, left)} "
-         f"A{half} {half} 0 0 1 {at(outer, left)}Z")
+    (fx, fy), (bx, by) = on_corner(-half), on_corner(half)
+    arc, across = f"A{CORNER} {CORNER} 0 0 1", LEFT + RIGHT
+    flap = (f"M{fx:.1f} {fy:.1f}{tip(-half, 46)}L{across - fx:.1f} {fy:.1f}"
+            f"A{CORNER} {CORNER} 0 0 0 {RIGHT - CORNER} {TOP}H{LEFT + CORNER}"
+            f"A{CORNER} {CORNER} 0 0 0 {fx:.1f} {fy:.1f}Z")
+    body = (f"M{bx:.1f} {by:.1f}{tip(half, 46)}L{across - bx:.1f} {by:.1f}"
+            f"{arc} {RIGHT} {cy}V{BOTTOM - CORNER}{arc} {RIGHT - CORNER} {BOTTOM}"
+            f"H{LEFT + CORNER}{arc} {LEFT} {BOTTOM - CORNER}V{cy}{arc} {bx:.1f} {by:.1f}Z")
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" '
-            f'viewBox="0 0 1024 1024" fill="none"><path d="{d}" fill="#FFFFFF"/></svg>\n')
-
-
-def flap_svg():
-    """The flap Clear and Tinted show: the art's outline, filled. Never a stroke: Icon
-    Composer fills an open stroke as a closed shape, which turns the V into a triangle."""
-    x, y = FLAP_AT
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" '
-            'viewBox="0 0 1024 1024" fill="none">'
-            f'<path transform="translate({x} {y})" d="{FLAP_PATH}" fill="#FFFFFF"/>'
-            '</svg>\n')
-
-
-def mark_layer(name):
-    """A layer only Clear and Tinted show, in white."""
-    return {"name": name, "image-name": f"{name}.svg", "glass": False,
-            "hidden-specializations": [{"value": True}, {"appearance": "tinted", "value": False}],
-            "fill-specializations": [
-                {"appearance": "tinted", "value": {"solid": "extended-gray:1.00000,1.00000"}}]}
+            f'viewBox="0 0 1024 1024" fill="none"><path d="{flap}{body}" fill="#FFFFFF"/></svg>\n')
 
 
 # icon.json
 
 def group(name, layers):
-    g = {"name": name, "layers": layers,
-         "shadow": {"kind": "layer-color" if name == "Flap" else "none", "opacity": 0.5},
-         "translucency": {"enabled": False, "value": 0.5}}
-    if name == "Flap":
-        g["specular-specializations"] = [{"value": True}]
-    return g
+    return {"name": name, "layers": layers,
+            "shadow": {"kind": "none", "opacity": 0.5},
+            "translucency": {"enabled": False, "value": 0.5}}
 
 
 def default_document():
-    """The default. The art carries its own shading, so no layer is glass; a layer that
-    differs in Dark has a -dark twin, shown only there."""
-    assets = BASE / "Assets"
-    groups = []
-    for name, names in GROUPS:
-        layers = []
-        for layer in names:
-            in_tinted = layer in TINTED
-            if (assets / f"{layer}-dark.png").exists():
-                layers.append({"name": f"{layer}-dark", "image-name": f"{layer}-dark.png",
-                               "glass": False,
-                               "hidden-specializations": [
-                                   {"value": True}, {"appearance": "dark", "value": False},
-                                   {"appearance": "tinted", "value": True}]})
-                hidden = [{"appearance": "dark", "value": True}]
-            else:
-                hidden = []
-            entry = {"name": layer, "image-name": f"{layer}.png", "glass": False}
-            if in_tinted:
-                grey = f"extended-gray:{TINTED[layer]:.5f},1.00000"
-                entry["fill-specializations"] = [
-                    {"appearance": "tinted", "value": {"solid": grey}}]
-            entry["hidden-specializations"] = hidden + [
-                {"appearance": "tinted", "value": not in_tinted}]
-            layers.append(entry)
-        if name == "Eclipse":
-            layers.insert(0, mark_layer("eclipse-ring"))
-        if name == "Flap":
-            layers.insert(0, mark_layer("flap-mark"))
-        groups.append(group(name, layers))
+    """The default: the envelope on its gradient, white in Clear and Tinted."""
+    envelope = {"name": "envelope", "image-name": "envelope.svg", "glass": False,
+                "fill-specializations": [
+                    {"value": {"solid": srgb(ENVELOPE["light"])}},
+                    {"appearance": "dark", "value": {"solid": srgb(ENVELOPE["dark"])}},
+                    {"appearance": "tinted", "value": {"solid": "extended-gray:1.00000,1.00000"}}]}
     return {"fill-specializations": [{"value": gradient(*DEFAULT_BG["light"])},
                                      {"appearance": "dark", "value": gradient(*DEFAULT_BG["dark"])}],
-            "groups": groups, "supported-platforms": {"squares": "shared"}}
+            "groups": [group("Envelope", [envelope])],
+            "supported-platforms": {"squares": "shared"}}
 
 
 def alternate_document(doc, picture):
@@ -214,6 +155,10 @@ def render_extras(scratch):
     # Settings › About: the icon edge to edge, light and dark.
     render(BASE, ROOT / "assets/app-icon.png", 192, 192)
     render(BASE, ROOT / "assets/app-icon-dark.png", 192, 192, "Dark")
+    for look, dark in (("Default", ""), ("Dark", "-dark")):
+        for size in (36, 56):
+            render(BASE, ROOT / f"assets/app-icon{dark}-{size}.png", size, size, look)
+        render(BASE, ROOT / f".github/assets/icon{dark or '-light'}.png", 256, 256, look)
     # Windows: every size from one large picture, with a hair of margin like the old one.
     big = scratch / "windows.png"
     render(BASE, big, 256, 248)
@@ -236,15 +181,12 @@ def render_extras(scratch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--import", dest="export", type=Path,
-                        help="a Figma export to take the layers from first")
+                        help="a Figma export of the alternates, to render too")
     args = parser.parse_args()
     if not ICTOOL.exists():
         sys.exit(f"Icon Composer's ictool not found at {ICTOOL}")
-    if args.export:
-        import_figma(args.export)
 
-    (BASE / "Assets/eclipse-ring.svg").write_text(ring_svg())
-    (BASE / "Assets/flap-mark.svg").write_text(flap_svg())
+    (BASE / "Assets/envelope.svg").write_text(envelope_svg())
     (BASE / "icon.json").write_text(json.dumps(default_document(), indent=2) + "\n")
 
     render(BASE, OUT / "nimbra-light.png", SIZE, BODY)

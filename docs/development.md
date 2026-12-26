@@ -101,11 +101,9 @@ The sidebar is glass over the desktop picture. `src/wallpaper.rs` puts a native 
 
 ## App icon
 
-The icon source is `assets/AppIcon.icon`, an Icon Composer document (layers plus `icon.json`); the same file works for iOS. It is designed in Figma (🎨 Brand · App icon), as "Icon 1 · Square · Light" and "· Dark", each built from the AppIcon/Fill, Glow, Corona, Eclipse and Flap components. Every layer is a full 1024×1024 picture with its colours and its shading in it, so no layer is glass: Icon Composer only gives the icon the system's shape, edge and shadow.
+The icon source is `assets/AppIcon.icon`, an Icon Composer document (`envelope.svg` plus `icon.json`); the same file works for iOS. It is a plain envelope on a gradient: white on violet in Default, lavender on near-black in Dark, and in Clear and Tinted the envelope alone, in white. Nothing in it is glass: Icon Composer only gives the icon the system's shape, edge and shadow.
 
-`icon.json` gives it all of macOS's appearances. Default is the light icon (a soft lavender backdrop, the flap in ink) and Dark the violet one with the lavender flap: a layer that differs in Dark has a `-dark` twin (`flap-dark.png`, `backdrop-dark.png` and so on) shown only there. Clear and Tinted show only the mark: the flap and the corona around the disc, in white.
-
-To take a new design from Figma, export each layer as a 1024 px PNG with its transparency (`backdrop`, `glow`, `corona`, `eclipse`, `flap`) into `default-light/` and `default-dark/`, and each alternate as `<key>.png` (1024 px, square), then run `scripts/app-icons.py --import <folder>`. Without `--import` it writes `icon.json` and renders the default's pictures again: the Dock's (below), Settings › About's `assets/app-icon.png` and `app-icon-dark.png` (192 px), `assets/windows/nimbra.ico` and the listings' `.github/assets/app-icon-512.png`. It needs Xcode's Icon Composer and ImageMagick. Then run `scripts/linux-icons.sh` for Linux.
+Its shape and colours are set at the top of `scripts/app-icons.py`. Change them there and run the script: it writes the document and renders the Dock's pictures (below), Settings › About's `assets/app-icon.png` and `app-icon-dark.png` (192 px), the small ones the search panel, the Linux tray and the sidebar's Settings row use (`assets/app-icon-36.png` and `app-icon-56.png`, and `-dark`), `assets/windows/nimbra.ico`, the README's `.github/assets/icon-light.png` and `icon-dark.png` (256 px) and the listings' `.github/assets/app-icon-512.png`. It needs Xcode's Icon Composer and ImageMagick. Then run `scripts/linux-icons.sh` for Linux. The menu bar's icon, `assets/tray-macos.png`, is the envelope alone in black (48 by 36 px, shown at half that), which macOS colours; the script does not make it.
 
 Render a preview from the command line (`--rendition` takes `Default`, `Dark`, `ClearLight`, `ClearDark`, `TintedLight` or `TintedDark`):
 
@@ -114,8 +112,6 @@ Render a preview from the command line (`--rendition` takes `Default`, `Dark`, `
   assets/AppIcon.icon --export-image --output-file icon.png \
   --platform macOS --rendition Default --width 512 --height 512 --scale 1
 ```
-
-The search panel, the Linux tray and the sidebar's Settings row use flat icons, without the system's glass, which is noise that small: `assets/app-icon-36.png` and `app-icon-56.png` (and `-dark`), the Figma boards exported as PNG, cut to the icon's shape and shrunk smoothly. The README shows `.github/assets/icon-light.png` and `icon-dark.png`, exported from Figma the same way at 256 px.
 
 ### Alternate icons
 
