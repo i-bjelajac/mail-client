@@ -452,6 +452,8 @@ pub(super) struct SettingsWindow {
     scale: f32,
     /// The app icons' thumbnails being made, for the appearance and pixels asked.
     thumbs_making: Option<u32>,
+    /// Why the last file chosen couldn't be the app's icon.
+    app_icon_note: Option<SharedString>,
     /// The field whose list is open (with `sig_picker`), so a screen reader hears it
     /// expanded.
     list_from: Option<&'static str>,
@@ -953,6 +955,7 @@ impl SettingsWindow {
             listing: false,
             scale: 2.,
             thumbs_making: None,
+            app_icon_note: None,
             list_from: None,
             choice_anchors: Default::default(),
             send_anchor: Default::default(),
@@ -2883,6 +2886,17 @@ fn choice_words(id: &str, beside: &str) -> (SharedString, SharedString) {
         beside.to_string().into()
     };
     (name, setting.map(|s| s.detail()).unwrap_or_default())
+}
+
+/// Why a file couldn't be the app's icon, in words.
+fn app_icon_refused(why: crate::app_icon::custom::Refused) -> SharedString {
+    use crate::app_icon::custom::Refused;
+    match why {
+        Refused::Unreadable => t!("settings-signature-picture-unreadable"),
+        Refused::TooLarge => t!("settings-app-icon-own-too-large"),
+        Refused::NotAPicture => t!("settings-app-icon-own-not-picture"),
+        Refused::NotSaved => t!("settings-signature-picture-not-saved"),
+    }
 }
 
 /// A group's title, as a heading (level 2) a screen reader can jump between. Its id is
@@ -5392,7 +5406,7 @@ impl SettingsWindow {
                     )
                     .label(),
                 ),
-                vec![self.app_icons(t, cx)],
+                vec![self.app_icons(t, cx), self.own_app_icon(t, cx)],
             )
         });
         [
@@ -6142,20 +6156,21 @@ impl SettingsWindow {
     /// (fewer, in even rows, where they don't), the one in the Dock ringed. A pick shows in the Dock at once (`app_icon::choose`).
     fn app_icons(&mut self, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
         let current = crate::app_icon::current();
+        let choices = crate::app_icon::choices();
         // A tile's width: a card row's room (`self.room`, the grid has a row's padding),
         // shared by as many as leaves each its ringed icon and, where it can, its longest
         // name. The name gets it as a definite width, which GPUI's truncating needs (it
         // keeps the size a line first measured at).
         const GAP: f32 = 12.;
         let ring = crate::app_icon::THUMB + 2. * 2. + 2. * 2.;
-        let longest = crate::app_icon::CHOICES
+        let longest = choices
             .iter()
             .map(|c| {
                 let name = crate::i18n::lookup(&format!("settings-app-icon-{}", c.key), None);
                 label_width(cx, &name, 12.).ceil() + 4.
             })
             .fold(0., f32::max);
-        let count = crate::app_icon::CHOICES.len();
+        let count = choices.len();
         let mut per = per_row(count, self.room, GAP, ring.max(longest));
         // No room for the names at any count: the most that keep the icons whole.
         if (self.room - GAP * (per - 1) as f32) / (per as f32) < longest {
@@ -6164,9 +6179,7 @@ impl SettingsWindow {
         let name_width = ((self.room - GAP * (per - 1) as f32) / per as f32).max(24.);
         // The thumbnails are made at the pixels they take, so none is drawn scaled.
         let pixels = (crate::app_icon::THUMB * crate::ui::zoom() * self.scale).round() as u32;
-        let missing = crate::app_icon::CHOICES
-            .iter()
-            .any(|c| c.thumbnail(pixels).is_none());
+        let missing = choices.iter().any(|c| c.thumbnail(pixels).is_none());
         if missing && self.thumbs_making != Some(pixels) {
             self.thumbs_making = Some(pixels);
             cx.spawn(async move |this, cx| {
@@ -6240,7 +6253,6 @@ impl SettingsWindow {
                     cx.notify();
                 }))
         };
-        let choices = &crate::app_icon::CHOICES;
         div()
             .flex()
             .flex_col()
@@ -6260,6 +6272,85 @@ impl SettingsWindow {
                 meta(t!("settings-app-icon-detail").to_string(), t.text3),
             ))
             .into_any_element()
+    }
+
+    /// A picture of one's own as the icon: the button, and why the last file couldn't be it.
+    fn own_app_icon(&self, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
+        let setting = setting!(
+            Appearance,
+            "app-icon-own",
+            "settings-app-icon-own",
+            "settings-app-icon-own-detail",
+            keywords = ["dock", "upload", "custom", "image", "logo"],
+            available = |_| cfg!(target_os = "macos")
+        );
+        let note = self.app_icon_note.clone();
+        let detail = note.clone().unwrap_or_else(|| setting.detail());
+        let words = t!("settings-app-icon-own-choose");
+        let choose = div()
+            .flex_none()
+            .child(
+                button(t, ButtonKind::Secondary, &words, None)
+                    .id(setting.id)
+                    .debug_selector(|| setting.id.into())
+                    .a11y_button(words)
+                    .aria_description(detail.clone())
+                    .stop(self.stops.get(setting.id, cx), t)
+                    .press_soft()
+                    .on_click(cx.listener(|this, _, _, cx| this.pick_app_icon(cx))),
+            )
+            // Said as it happens: drawn as the row's explanation, this takes no room.
+            .when_some(note, |d, note| {
+                d.child(
+                    div()
+                        .id("app-icon-own-note")
+                        .role(Role::Status)
+                        .aria_live(gpui::Live::Polite)
+                        .aria_label(note)
+                        .absolute()
+                        .size_0(),
+                )
+            });
+        row(t, &setting.label(), &detail, choose)
+    }
+
+    /// The system's Open dialog; the picture chosen becomes the icon at once.
+    fn pick_app_icon(&mut self, cx: &mut Context<Self>) {
+        let picked = cx.prompt_for_paths(gpui::PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some(t!("settings-signature-picture-prompt")),
+        });
+        cx.spawn(async move |this, cx| {
+            let said = match crate::picker::answer(picked.await) {
+                Ok(None) => return,
+                Err(said) => Some(said),
+                Ok(Some(paths)) => {
+                    let Some(path) = paths.into_iter().next() else {
+                        return;
+                    };
+                    let kept = cx
+                        .background_spawn(async move {
+                            use crate::app_icon::custom;
+                            custom::keep(custom::read(&path)?)
+                        })
+                        .await;
+                    kept.err().map(app_icon_refused)
+                }
+            };
+            this.update(cx, |this, cx| {
+                if said.is_none() {
+                    crate::app_icon::choose_custom();
+                    // Its thumbnail is made again.
+                    this.thumbs_making = None;
+                }
+                this.app_icon_note = said;
+                cx.notify();
+            })
+            .ok();
+        })
+        .detach();
     }
 
     /// Settings › Privacy & Security › Contacts: Apple Contacts, off until turned on (turning

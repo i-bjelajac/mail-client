@@ -7,6 +7,9 @@
 //! Each look is a 512 px PNG with the Dock's margin, `assets/app-icons/<key>.png`, made
 //! by `scripts/app-icons.py`.
 
+#[path = "app_icon_custom.rs"]
+pub mod custom;
+
 use std::cell::Cell;
 use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, Mutex};
@@ -36,6 +39,18 @@ pub const CHOICES: [Choice; 3] = [
     },
 ];
 
+/// The picture chosen by hand (`custom`), offered after `CHOICES` once there is one.
+static CUSTOM: Choice = Choice {
+    key: "custom",
+    png: None,
+};
+
+/// Every icon there is to pick now.
+pub fn choices() -> Vec<&'static Choice> {
+    let own = custom::picture().map(|_| &CUSTOM);
+    CHOICES.iter().chain(own).collect()
+}
+
 pub const DEFAULT: &str = "nimbra";
 
 /// The size Settings shows an icon at, in points.
@@ -53,6 +68,14 @@ type Thumbs = std::collections::HashMap<(&'static str, u32), Arc<gpui::Image>>;
 static THUMBS: LazyLock<Mutex<Thumbs>> = LazyLock::new(Default::default);
 
 impl Choice {
+    /// Its 512 px picture; none for the default.
+    fn picture(&self) -> Option<std::borrow::Cow<'static, [u8]>> {
+        if self.key == CUSTOM.key {
+            return custom::picture().map(|png| png.to_vec().into());
+        }
+        self.png.map(Into::into)
+    }
+
     /// What Settings shows, `pixels` wide. `None` until `make_thumbnails` has made it.
     pub fn thumbnail(&self, pixels: u32) -> Option<Arc<gpui::Image>> {
         let thumbs = THUMBS
@@ -70,7 +93,7 @@ impl Choice {
 /// at exactly the pixels it is drawn at: the GPU draws a picture shrunk or grown with jagged
 /// or soft edges. Blocking (a few tens of milliseconds): call it off the main thread.
 pub fn make_thumbnails(pixels: u32) {
-    for choice in &CHOICES {
+    for choice in choices() {
         let key = choice.thumb_key(pixels);
         let made = THUMBS
             .lock()
@@ -79,9 +102,9 @@ pub fn make_thumbnails(pixels: u32) {
         if made {
             continue;
         }
-        let source = choice.png.unwrap_or(DEFAULT_LIGHT);
-        let bytes = match choice.png {
-            Some(png) => shrunk(png, key.1),
+        let source = choice.picture().unwrap_or(DEFAULT_LIGHT.into());
+        let bytes = match choice.picture() {
+            Some(png) => shrunk(&png, key.1),
             None => automatic(key.1),
         };
         let image = Arc::new(gpui::Image::from_bytes(
@@ -142,6 +165,7 @@ pub fn current() -> &'static str {
 /// At launch: the kept choice goes back on the Dock, or the default where the kept one is
 /// an icon Nimbra no longer has. Main thread.
 pub fn restore() {
+    custom::restore();
     if let Some(key) = load() {
         let choice = find(&key).unwrap_or(&CHOICES[0]);
         CURRENT.with(|current| current.set(choice.key));
@@ -161,6 +185,24 @@ pub fn choose(key: &str) {
     if current() == choice.key {
         return;
     }
+    take(choice);
+}
+
+/// The picture just kept (`custom::keep`) picked, also in place of an earlier one. Main thread.
+pub fn choose_custom() {
+    THUMBS
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .retain(|(key, _), _| *key != CUSTOM.key);
+    // Finder is given it again: the key is the same, the picture is not.
+    #[cfg(target_os = "macos")]
+    if let Some(record) = finder_path().filter(|_| crate::window_frame::kept()) {
+        std::fs::remove_file(record).ok();
+    }
+    take(&CUSTOM);
+}
+
+fn take(choice: &'static Choice) {
     CURRENT.with(|current| current.set(choice.key));
     show(choice);
     tell_dock(choice.key);
@@ -336,7 +378,7 @@ fn set_finder_icon(app: &std::path::Path, choice: &Choice) -> bool {
                 return false;
             }
             let image = ns_image(choice);
-            if choice.png.is_some() && image.is_null() {
+            if choice.key != DEFAULT && image.is_null() {
                 return false;
             }
             let workspace: *mut AnyObject = msg_send![class!(NSWorkspace), sharedWorkspace];
@@ -354,7 +396,7 @@ fn set_finder_icon(app: &std::path::Path, choice: &Choice) -> bool {
 }
 
 fn find(key: &str) -> Option<&'static Choice> {
-    CHOICES.iter().find(|choice| choice.key == key)
+    choices().into_iter().find(|choice| choice.key == key)
 }
 
 #[cfg(target_os = "macos")]
@@ -369,7 +411,7 @@ fn show(choice: &Choice) {
             return;
         }
         let image = ns_image(choice);
-        if choice.png.is_some() && image.is_null() {
+        if choice.key != DEFAULT && image.is_null() {
             return;
         }
         let _: () = msg_send![app, setApplicationIconImage: image];
@@ -391,7 +433,7 @@ fn show(_: &Choice) {}
 unsafe fn ns_image(choice: &Choice) -> *mut objc2::runtime::AnyObject {
     use objc2::runtime::AnyObject;
     use objc2::{class, msg_send};
-    let Some(png) = choice.png else {
+    let Some(png) = choice.picture() else {
         return std::ptr::null_mut();
     };
     // SAFETY: the NSData copies the bytes; the NSImage made from it is returned retained.

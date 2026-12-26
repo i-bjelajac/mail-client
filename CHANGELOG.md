@@ -9,6 +9,7 @@
 - **Templates for messages you write often.** The Templates button beside Attach files saves a message, with its formatting and pictures, and starts others from it. Rename or delete them in Settings › Composing. Backing up your settings keeps your templates, and importing adds them to the ones you have. Thanks, [kwinchester531](https://github.com/kwinchester531).
 - **Start a new message from Nimbra's icon on Linux.** Right-click the icon in the dock or the app grid and choose New Message.
 - **Quick actions run several steps with one key.** Mark read, star, label, set a reminder, then archive or move, on one conversation or all those you selected. Make them in Settings › Shortcuts. One Undo takes the whole action back. Thanks, [kurrat](https://github.com/kurrat).
+- **Use your own picture as the app icon on the Mac.** In Settings › Appearance › App Icon, Choose picture… makes any picture the icon in the Dock and Finder. Backing up your settings keeps it.
 - **Pick the interface's font.** In Settings › Appearance, Font lists every font installed on your computer. Formatted emails keep their own fonts.
 
 ### Changed

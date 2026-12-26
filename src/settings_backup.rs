@@ -28,6 +28,7 @@ const QUICK_ACTIONS: &str = "quick_actions";
 const SWIPES: &str = "swipes";
 const SIDEBAR: &str = "sidebar";
 const APP_ICON: &str = "app_icon";
+const APP_ICON_PICTURE: &str = "app_icon_picture";
 const LIST: &str = "list";
 const SCROLLBARS: &str = "scrollbars";
 const TRAY: &str = "tray";
@@ -99,6 +100,7 @@ impl Nimbra {
             swipes: Some(self.swipes),
             sidebar: Some(self.sidebar_prefs),
             icon: Some(crate::app_icon::current().to_string()),
+            icon_picture: crate::app_icon::custom::for_backup(),
             list: Some(self.look),
             scrollbars: Some(crate::scrollbars::ScrollbarPrefs {
                 shown: crate::scrollbars::shown(),
@@ -181,6 +183,13 @@ impl Nimbra {
         }
         if let Some(prefs) = part.sidebar {
             self.set_sidebar_prefs(prefs, cx);
+        }
+        // The picture first: the icon picked may be it.
+        if let Some(picture) = part.icon_picture
+            && let Some(icon) = crate::app_icon::custom::from_backup(&picture)
+            && crate::app_icon::custom::keep(icon).is_ok()
+        {
+            crate::app_icon::choose_custom();
         }
         if let Some(icon) = part.icon {
             crate::app_icon::choose(&icon);
@@ -594,6 +603,8 @@ struct AppPart {
     swipes: Option<crate::swipe::Swipes>,
     sidebar: Option<crate::sidebar_prefs::SidebarPrefs>,
     icon: Option<String>,
+    /// The picture chosen as the icon, a PNG in Base64 (`app_icon::custom`).
+    icon_picture: Option<String>,
     /// Settings › Appearance: the list's layout and Inbox zero (`list_look.rs`).
     list: Option<crate::list_look::ListLook>,
     scrollbars: Option<crate::scrollbars::ScrollbarPrefs>,
@@ -636,6 +647,7 @@ fn app_values(
         (SWIPES, json(&part.swipes)?),
         (SIDEBAR, json(&part.sidebar)?),
         (APP_ICON, json(&part.icon)?),
+        (APP_ICON_PICTURE, json(&part.icon_picture)?),
         (LIST, json(&part.list)?),
         (SCROLLBARS, json(&part.scrollbars)?),
         (TRAY, json(&part.tray)?),
@@ -672,6 +684,7 @@ fn app_part(app: &std::collections::BTreeMap<String, serde_json::Value>) -> AppP
         swipes: read(app, SWIPES),
         sidebar: read(app, SIDEBAR),
         icon: read(app, APP_ICON),
+        icon_picture: read(app, APP_ICON_PICTURE),
         list: read(app, LIST),
         scrollbars: read(app, SCROLLBARS),
         tray: read(app, TRAY),
@@ -1125,6 +1138,7 @@ mod tests {
             swipes: Some(crate::swipe::Swipes::default()),
             sidebar: Some(crate::sidebar_prefs::SidebarPrefs::default()),
             icon: Some("night".into()),
+            icon_picture: Some("iVBORw0KGgo=".into()),
             list: Some(crate::list_look::ListLook {
                 no_split: true,
                 density: crate::list_look::Density::Compact,

@@ -367,6 +367,13 @@ settings-text-size-back-to-default = Back to Default
 settings-app-icon-nimbra = Automatic
 settings-app-icon-nimbra-light = Mail Light
 settings-app-icon-nimbra-dark = Mail Dark
+# A picture chosen as the icon: its name among the icons, then the row that chooses it.
+settings-app-icon-custom = Your picture
+settings-app-icon-own = Use your own picture
+settings-app-icon-own-detail = PNG, JPEG, GIF, WebP or TIFF. A square one of 512 pixels or more looks best.
+settings-app-icon-own-choose = Choose picture…
+settings-app-icon-own-too-large = That picture is too large. Choose one under 20 MB and 8192 pixels a side.
+settings-app-icon-own-not-picture = Mail can't use that file. Choose a PNG, JPEG, GIF, WebP or TIFF picture.
 settings-app-icon-detail = Shown in { -dock }, also while Mail is closed.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
