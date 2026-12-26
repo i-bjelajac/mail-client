@@ -311,12 +311,12 @@ pub fn apply_zoom(window: &mut Window) {
 
 use crate::theme::{MONO, Theme, Tone, c, gradient};
 
-/// Nimbra's name as its logo: Instrument Serif's letters, outlined (so the font is not
+/// The app's name, Mail, as its logo: Instrument Serif's letters, outlined (so the font is not
 /// shipped for it), as the About page shows it.
 pub fn wordmark(color: Hsla) -> Svg {
     svg()
         .path("icons/wordmark.svg")
-        .w(dp(114.))
+        .w(dp(66.))
         .h(dp(33.))
         .flex_none()
         .text_color(color)
@@ -544,13 +544,13 @@ pub fn capitals_below_middle(ascent: f32, descent: f32, cap_height: f32, units: 
     (ascent - descent.abs() - cap_height) / 2. / units
 }
 
-/// Reads where Geist SemiBold's capitals sit in their line, for `avatar`. After the bundled
+/// Reads where the semibold `SANS`'s capitals sit in their line, for `avatar`. After the bundled
 /// fonts are added, as the main window opens.
 pub fn measure_capitals(cx: &gpui::App) {
     let text = cx.text_system();
     let font = text.resolve_font(&gpui::Font {
         weight: FontWeight::SEMIBOLD,
-        ..gpui::font(crate::theme::SANS)
+        ..gpui::font(crate::ui_font::family())
     });
     let em = px(1.);
     let below = capitals_below_middle(
@@ -564,7 +564,7 @@ pub fn measure_capitals(cx: &gpui::App) {
     }
 }
 
-/// Initials on a tone, in a circle `size` points across with a white hairline on its edge.
+/// Initials on a tone's flat colour, in a circle `size` points across with a white hairline on its edge.
 ///
 /// The initials are not a box centred in the circle: GPUI snaps such a box to whole pixels
 /// (its width rounded up, its edges rounded toward zero) and then the baseline, so they
@@ -586,7 +586,7 @@ pub fn avatar(tone: Tone, initials: &str, size: f32) -> Div {
                 .left_0()
                 .size(dp(size))
                 .rounded_full()
-                .bg(tone.gradient())
+                .bg(c(tone.color(), 1.))
                 .border_1()
                 .border_color(c(0xffffff, 0.18)),
         )

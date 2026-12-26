@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Sender…
-sending-recovery-incomplete = Nimbra kunne ikke sjekke alle ventende meldinger. Se i Sendt og Utkast før du sender på nytt.
+sending-recovery-incomplete = Mail kunne ikke sjekke alle ventende meldinger. Se i Sendt og Utkast før du sender på nytt.
 sending-sent = Meldingen er sendt.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Sendte «{ $subject }», som ventet.
-sending-copy-later = Nimbra tar vare på en kopi og legger den i Sendt når serveren tillater det.
-sending-copy-unconfirmed = Nimbra kunne ikke sjekke at Sendt har en kopi.
-sending-copy-no-sent = Denne kontoen har ingen Sendt-mappe, så Nimbra tar vare på en kopi. Velg en i Innstillinger › Kontoer, så legger Nimbra den der.
+sending-copy-later = Mail tar vare på en kopi og legger den i Sendt når serveren tillater det.
+sending-copy-unconfirmed = Mail kunne ikke sjekke at Sendt har en kopi.
+sending-copy-no-sent = Denne kontoen har ingen Sendt-mappe, så Mail tar vare på en kopi. Velg en i Innstillinger › Kontoer, så legger Mail den der.
 sending-choose-sent = Velg Sendt-mappe
 
 # Send, while the From address is changing and the files are still being moved.
@@ -68,7 +68,7 @@ sending-called-back =
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = En melding
 sending-quoted-subject = «{ $subject }»
-sending-quit-writing = { $what } var under arbeid da Nimbra ble avsluttet.
-sending-quit-unscheduled = { $what } ble ikke planlagt før Nimbra ble avsluttet.
+sending-quit-writing = { $what } var under arbeid da Mail ble avsluttet.
+sending-quit-unscheduled = { $what } ble ikke planlagt før Mail ble avsluttet.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Den er lagret lokalt og havner i Utkast så snart serveren svarer.

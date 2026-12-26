@@ -1359,7 +1359,7 @@ impl Nimbra {
         let shown = fit_by(
             &name,
             label_room(self.side_w(), count.as_deref(), cx) - indent - arrow,
-            |s| text_width_in(s, 13., crate::theme::SANS, weight, cx),
+            |s| text_width_in(s, 13., crate::ui_font::family(), weight, cx),
         );
         // A nested label is in the colour of the one at the top of its branch.
         let top = match label.top.base() {
@@ -1815,7 +1815,7 @@ impl Nimbra {
                                 .child(fit_by(
                                     &shown_name,
                                     label_room(self.side_w(), count.as_deref(), cx),
-                                    |s| text_width_in(s, 13., crate::theme::SANS, weight, cx),
+                                    |s| text_width_in(s, 13., crate::ui_font::family(), weight, cx),
                                 )),
                         )
                         // As every other row's count (All inboxes, the mailboxes): the
@@ -2639,7 +2639,13 @@ impl Nimbra {
                     - 2. * 10.
                     - 7.
                     - 2. * 8.
-                    - text_width_in(&action, 12.5, crate::theme::SANS, FontWeight::SEMIBOLD, cx)
+                    - text_width_in(
+                        &action,
+                        12.5,
+                        crate::ui_font::family(),
+                        FontWeight::SEMIBOLD,
+                        cx,
+                    )
                     - 1.;
                 div()
                     .id("update-ready")
@@ -2825,7 +2831,7 @@ impl Nimbra {
             // gaps and the X.
             let room = self.side_w() - 2. * 12. - 2. - 10. - 9. - 7. - 2. * 8. - 22. - 1.;
             let changelog = fit_by(&t!("sidebar-read-changelog"), room, |s| {
-                text_width_in(s, 12.5, crate::theme::SANS, FontWeight::SEMIBOLD, cx)
+                text_width_in(s, 12.5, crate::ui_font::family(), FontWeight::SEMIBOLD, cx)
             });
             div()
                 .id("just-updated")
@@ -3273,7 +3279,7 @@ fn lifted_row(
 ) -> AnyElement {
     let t = Theme::of(dark);
     let row = div()
-        .font_family(crate::theme::SANS)
+        .font_family(crate::ui_font::family())
         .text_size(dp(13.))
         .text_color(t.text2)
         .child(look());
@@ -3623,7 +3629,9 @@ pub(super) fn fit(text: &str, room: f32, cx: &App) -> String {
 /// character and ended with "…". The cut is found by halving, so a long preview is
 /// measured a few times rather than once per character.
 pub(super) fn fit_at(text: &str, room: f32, size: f32, cx: &App) -> String {
-    fit_by(text, room, |s| text_width(s, size, crate::theme::SANS, cx))
+    fit_by(text, room, |s| {
+        text_width(s, size, crate::ui_font::family(), cx)
+    })
 }
 
 /// As `fit_at`, with `width` measuring the text.

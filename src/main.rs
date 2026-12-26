@@ -105,6 +105,7 @@ mod tooltip;
 mod tray;
 mod turns;
 mod ui;
+mod ui_font;
 mod update;
 mod usage;
 mod wallpaper;
@@ -576,7 +577,7 @@ fn app_menus() -> Vec<gpui::Menu> {
     vec![
         Menu {
             disabled: false,
-            name: "Nimbra".into(),
+            name: "Mail".into(),
             windows_menu: false,
             items: vec![
                 MenuItem::action(t!("menu-app-about-nimbra"), AboutNimbra),
@@ -946,6 +947,7 @@ fn main() {
 
         // The interface zoom and colours, before anything is sized or drawn: the size
         // picked, times the system's text size unless that is not followed.
+        crate::ui_font::init(cx);
         crate::display_prefs::init();
         crate::ui::apply_interface_size(settings.interface_zoom);
         crate::theme::set_colors(settings.theme_colors);
@@ -1048,14 +1050,19 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                 window_background: crate::ui::main_window_background(),
                 window_min_size: Some(least),
                 ..crate::ui::app_window(
-                    "Nimbra",
+                    // Windows finds the window by this name (taskbar.rs, notify_windows.rs).
+                    if cfg!(target_os = "macos") {
+                        "Mail"
+                    } else {
+                        "Nimbra"
+                    },
                     window_bounds,
                     saved.map(|(display, _)| display),
                     18.,
                 )
             },
             |window, cx| {
-                // Where Geist's capitals sit in a line, so avatars centre their initials. Not
+                // Where the font's capitals sit in a line, so avatars centre their initials. Not
                 // before the window is made: it waits for the system's fonts (Linux).
                 crate::ui::measure_capitals(cx);
                 blur::apply(window, crate::ui::sidebar_blur());
@@ -1068,7 +1075,9 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                     })
                     .detach();
                 // The glass shows the desktop picture, not the windows behind.
-                wallpaper::install(window);
+                if crate::display_prefs::SIDEBAR_GLASS {
+                    wallpaper::install(window);
+                }
                 // Hovers and the pointer follow it with another app in front too.
                 blur::track_pointer_always(window);
                 // The close button hides it, sends it to the tray or quits.

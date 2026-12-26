@@ -109,7 +109,7 @@ pub fn show() {
             string("Credits"),
         ];
         let values = [
-            string("Nimbra"),
+            string("Mail"),
             string(version),
             string(""),
             string(""),

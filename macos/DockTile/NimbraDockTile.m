@@ -3,8 +3,10 @@
 //
 // macOS loads it into the Dock (Info.plist: NSDockTilePlugIn) for a Nimbra kept in the
 // Dock. It reads the choice the app keeps in its preferences (`DockIcon`, a key such as
-// "full-moon"), shows that icon from the app's Resources/AppIcons, and shows it again when
+// "nimbra-dark"), shows that icon from the app's Resources/AppIcons, and shows it again when
 // the app says the choice changed. The default ("nimbra", or nothing) is the bundle's own.
+// So is a picture of one's own ("custom", which has no file there): the app gives it to the
+// bundle as its Finder icon, and the Dock shows that.
 
 #import <AppKit/AppKit.h>
 

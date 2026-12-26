@@ -3,6 +3,8 @@
 # of its own: the app serves the tools). Its messages go to stderr; stdout is MCP's.
 set -eu
 for helper in \
+  "/Applications/Mail.app/Contents/MacOS/nimbra-mcp" \
+  "$HOME/Applications/Mail.app/Contents/MacOS/nimbra-mcp" \
   "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp" \
   "$HOME/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp"; do
   [ -x "$helper" ] && exec "$helper" "$@"
@@ -13,5 +15,5 @@ if [ "$(uname)" = Darwin ] && command -v mdfind >/dev/null; then
 fi
 command -v nimbra-mcp >/dev/null && exec nimbra-mcp "$@"
 [ -x "$HOME/.local/bin/nimbra-mcp" ] && exec "$HOME/.local/bin/nimbra-mcp" "$@"
-echo "nimbra-mcp: Nimbra isn't installed (https://nimbra.me/download)" >&2
+echo "nimbra-mcp: Mail isn't installed" >&2
 exit 1

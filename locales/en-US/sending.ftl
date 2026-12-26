@@ -3,17 +3,17 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Sending…
-sending-recovery-incomplete = Nimbra couldn’t check all pending messages. Check Sent and Drafts before sending again.
+sending-recovery-incomplete = Mail couldn’t check all pending messages. Check Sent and Drafts before sending again.
 sending-sent = Message sent.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Sent “{ $subject }”, which was waiting.
 # Added after a notice that mail was sent, when its copy is not in Sent yet: the server
 # (IMAP) did not take it there, so it is kept and filed later, or it could not be checked.
-sending-copy-later = Nimbra keeps a copy and files it in Sent when the server allows it.
-sending-copy-unconfirmed = Nimbra could not check that Sent has a copy.
+sending-copy-later = Mail keeps a copy and files it in Sent when the server allows it.
+sending-copy-unconfirmed = Mail could not check that Sent has a copy.
 # Instead, when the account (IMAP) has no Sent folder at all: the copy waits until one is
 # chosen in Settings › Accounts › the account › Mailbox behaviors. The notice's button opens it.
-sending-copy-no-sent = This account has no Sent folder, so Nimbra keeps a copy. Choose one in Settings › Accounts, and Nimbra files it there.
+sending-copy-no-sent = This account has no Sent folder, so Mail keeps a copy. Choose one in Settings › Accounts, and Mail files it there.
 sending-choose-sent = Choose Sent folder
 
 # Send, while the From address is changing and the files are still being moved.
@@ -74,7 +74,7 @@ sending-called-back =
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = A message
 sending-quoted-subject = “{ $subject }”
-sending-quit-writing = { $what } was being written when Nimbra quit.
-sending-quit-unscheduled = { $what } was not scheduled before Nimbra quit.
+sending-quit-writing = { $what } was being written when Mail quit.
+sending-quit-unscheduled = { $what } was not scheduled before Mail quit.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } It is saved locally and goes to Drafts once the server answers.

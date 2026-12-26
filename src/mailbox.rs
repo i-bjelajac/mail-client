@@ -5975,7 +5975,7 @@ pub(super) fn deliver_new_mail(
     if news.more > 0 {
         show(
             &format!("acct:{account}:more"),
-            "Nimbra",
+            "Mail",
             &t!("app-mailbox-more-new", n = news.more),
             settings.notify_sound,
             None,

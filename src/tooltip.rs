@@ -101,7 +101,7 @@ impl Tip {
             )
         };
         // The same paddings as `bubble`: around the label, then around the key.
-        let label = measure(self.label.clone(), crate::theme::SANS, 12.).ceil() + 1.;
+        let label = measure(self.label.clone(), crate::ui_font::family(), 12.).ceil() + 1.;
         let (tail, height) = if self.key.is_empty() {
             (10., 28.)
         } else {
@@ -270,7 +270,7 @@ fn bubble(dark: bool, label: &SharedString, key: &SharedString) -> Div {
             4.,
             0.,
         )])
-        .font_family(crate::theme::SANS)
+        .font_family(crate::ui_font::family())
         .text_size(dp(12.))
         .line_height(dp(16.))
         .text_color(t.text)

@@ -213,7 +213,7 @@ fn quarantine(file: &std::fs::File, _: &std::path::Path) {
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |since| since.as_secs());
-    let value = format!("0081;{now:08x};Nimbra;");
+    let value = format!("0081;{now:08x};Mail;");
     // SAFETY: `file` keeps the descriptor open for the call, the name is NUL-terminated and
     // `value` lives through the call with exactly `value.len()` bytes.
     let failed = unsafe {
@@ -788,7 +788,7 @@ fn image_strip(
     let choice = |whole: bool, entry: &str| {
         let says = t!("reading-images-always-from", sender = entry);
         let label = fit_by(&says, ALWAYS_WIDEST, |s| {
-            text_width_in(s, 13., crate::theme::SANS, FontWeight::SEMIBOLD, cx)
+            text_width_in(s, 13., crate::ui_font::family(), FontWeight::SEMIBOLD, cx)
         });
         let choose = always.choose.clone();
         button(t, ButtonKind::Secondary, &label, None)
@@ -875,14 +875,14 @@ fn card_width(att: &mail::Attachment, width: f32, cx: &App) -> f32 {
     let name = text_width_in(
         &fit_name(&att.name, room, cx),
         13.,
-        crate::theme::SANS,
+        crate::ui_font::family(),
         FontWeight::MEDIUM,
         cx,
     );
     let about = text_width_in(
         &format!("{kind} · {size}"),
         12.,
-        crate::theme::SANS,
+        crate::ui_font::family(),
         FontWeight::NORMAL,
         cx,
     );
@@ -892,7 +892,10 @@ fn card_width(att: &mail::Attachment, width: f32, cx: &App) -> f32 {
 
 /// How wide "+N more" is drawn, `says` being its words: its padding and border.
 fn more_width(says: &str, cx: &App) -> f32 {
-    2. * MORE_PAD + 2. + text_width_in(says, 13., crate::theme::SANS, FontWeight::MEDIUM, cx) + 1.
+    2. * MORE_PAD
+        + 2.
+        + text_width_in(says, 13., crate::ui_font::family(), FontWeight::MEDIUM, cx)
+        + 1.
 }
 
 /// How many of the cards (their widths, in order) two lines `width` wide hold, `gap` apart
@@ -934,7 +937,7 @@ fn placed<T>(files: Option<T>, above: bool) -> (Option<T>, Option<T>) {
 /// medium weight.
 fn fit_name(name: &str, room: f32, cx: &App) -> String {
     fit_by(name, room, |s| {
-        text_width_in(s, 13., crate::theme::SANS, FontWeight::MEDIUM, cx)
+        text_width_in(s, 13., crate::ui_font::family(), FontWeight::MEDIUM, cx)
     })
 }
 
@@ -1711,7 +1714,7 @@ impl Nimbra {
             initials,
             tone: crate::data::picked_tone(&header.from.address)
                 .unwrap_or(tone)
-                .stops(),
+                .color(),
             date: if date.is_empty() { time } else { date },
             body,
         }
@@ -4891,7 +4894,7 @@ impl Nimbra {
                             + 6.
                             + 9.
                             + 2.
-                            + text_width(&t!("reading-you"), 12., crate::theme::SANS, cx)
+                            + text_width(&t!("reading-you"), 12., crate::ui_font::family(), cx)
                     } else {
                         0.
                     };
@@ -4902,11 +4905,11 @@ impl Nimbra {
                         let name_w = text_width_in(
                             &p.name,
                             12.5,
-                            crate::theme::SANS,
+                            crate::ui_font::family(),
                             FontWeight::MEDIUM,
                             cx,
                         );
-                        let address_w = text_width(&p.address, 12.5, crate::theme::SANS, cx);
+                        let address_w = text_width(&p.address, 12.5, crate::ui_font::family(), cx);
                         match chip_split(left, name_w, address_w) {
                             Some(rest) => (None, Some(fit_text(&p.address, 12.5, rest, cx))),
                             // No room for the address: the name alone, cut to the line.
@@ -6302,7 +6305,7 @@ impl Nimbra {
         let fit = link.as_ref().map(|_| {
             let fit = |label: &str| {
                 unsubscribe_fit(label, BUTTON_W, width, |s| {
-                    text_width_in(s, 13., crate::theme::SANS, FontWeight::SEMIBOLD, cx)
+                    text_width_in(s, 13., crate::ui_font::family(), FontWeight::SEMIBOLD, cx)
                 })
             };
             let ask = fit(&t!("reading-unsubscribe"));
@@ -8233,7 +8236,7 @@ fn fit_text(text: &str, size: f32, room: f32, cx: &App) -> String {
 
 /// As `fit_text`, in `weight`.
 fn fit_text_in(text: &str, size: f32, weight: FontWeight, room: f32, cx: &App) -> String {
-    let width = |s: &str| text_width_in(s, size, crate::theme::SANS, weight, cx);
+    let width = |s: &str| text_width_in(s, size, crate::ui_font::family(), weight, cx);
     if width(text) <= room {
         return text.to_string();
     }
@@ -8308,13 +8311,13 @@ pub(super) fn worded_bulk(extra: f32, drafts: bool, cx: &App) -> f32 {
 /// How wide an `action_button` is with its word: its padding, icon and gap, and the word
 /// (measured in the regular face, a little more for its medium weight).
 pub(super) fn worded_action(label: &str, cx: &App) -> f32 {
-    9. + 16. + 6. + text_width(label, 13.5, crate::theme::SANS, cx) * 1.05 + 9.
+    9. + 16. + 6. + text_width(label, 13.5, crate::ui_font::family(), cx) * 1.05 + 9.
 }
 
 /// How wide a `button` is with `label`: its padding and border, and the label in its
 /// semibold 13pt (measured in the regular face, a little more for the weight).
 pub(super) fn button_width(label: &str, cx: &App) -> f32 {
-    14. + text_width(label, 13., crate::theme::SANS, cx) * 1.07 + 14. + 2.
+    14. + text_width(label, 13., crate::ui_font::family(), cx) * 1.07 + 14. + 2.
 }
 
 /// How much wider a `button` is with a key hint (`ui::kbd`): its padding and border, the keys

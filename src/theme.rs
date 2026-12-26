@@ -78,7 +78,7 @@ pub struct Theme {
     pub heightened: bool,
 }
 
-/// How opaque the sidebar is: 88% over the blur on macOS, and on Linux where the desktop
+/// How opaque the sidebar is: solid, unless `display_prefs::SIDEBAR_GLASS` is on. Then 88% over the blur on macOS, and on Linux where the desktop
 /// blurs what is behind windows; solid once the system reduces transparency, the desktop has
 /// no blur or contrast is increased (`display_prefs::opaque_sidebar`). On Windows the window
 /// is opaque (`ui::main_window_background`), and so is this colour: the app lays the blurred
@@ -116,9 +116,18 @@ struct Palette {
     side_plain: bool,
 }
 
+/// The sidebar's colour beside a window in `surface`: the same, a touch darker. The same step
+/// off each channel, so it shows as much in every theme.
+fn beside(surface: u32, dark: bool) -> u32 {
+    let step = if dark { 6 } else { 8 };
+    [16, 8, 0].into_iter().fold(0, |color, shift| {
+        color | (surface >> shift & 0xff).saturating_sub(step) << shift
+    })
+}
+
 fn palette(colors: Colors, dark: bool) -> Palette {
-    let p = |sidebar, surface, raised, text, (accents, error), shadow, scrim| Palette {
-        sidebar,
+    let p = |surface, raised, text, (accents, error), shadow, scrim| Palette {
+        sidebar: beside(surface, dark),
         surface,
         raised,
         text,
@@ -132,7 +141,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
     match (colors, dark) {
         (Colors::Custom, dark) => custom_palette(&custom_side(dark), dark),
         (Colors::Nimbra, true) => p(
-            0x101017,
             0x0e0e14,
             0x17171f,
             [0xf5f3ef, 0xc6c4ce, 0x918f9a, 0x898895],
@@ -141,7 +149,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x050508,
         ),
         (Colors::Nimbra, false) => p(
-            0xf4f2ee,
             0xffffff,
             0xffffff,
             [0x17161c, 0x45434d, 0x6a6872, 0x6f6d7a],
@@ -150,9 +157,9 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0xe7e3dd,
         ),
         // Black, white and greys; red only for what deletes.
+        // Not quite black, so the sidebar can be darker.
         (Colors::Mono, true) => p(
             0x0a0a0a,
-            0x000000,
             0x111111,
             [0xededed, 0xb4b4b4, 0x8f8f8f, 0x838383],
             ([0x808080, 0xe5484d, 0xa1a1a1, 0x8f8f8f, 0xb4b4b4], 0xe64d52),
@@ -160,7 +167,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x000000,
         ),
         (Colors::Mono, false) => p(
-            0xfafafa,
             0xffffff,
             0xffffff,
             [0x0a0a0a, 0x404040, 0x646464, 0x6a6a6a],
@@ -170,7 +176,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // Atom's One Dark and One Light.
         (Colors::One, true) => p(
-            0x21252b,
             0x282c34,
             0x2c313a,
             [0xd7dae0, 0xabb2bf, 0xaeb1b8, 0xa0a6b1],
@@ -179,7 +184,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x181a1f,
         ),
         (Colors::One, false) => p(
-            0xeaeaeb,
             0xfafafa,
             0xffffff,
             [0x232324, 0x383a42, 0x646772, 0x686971],
@@ -189,7 +193,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // Polar Night with Frost, and Snow Storm for light.
         (Colors::Nord, true) => p(
-            0x292e39,
             0x2e3440,
             0x3b4252,
             [0xeceff4, 0xd8dee9, 0xb6becd, 0xb4bac5],
@@ -198,7 +201,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x242933,
         ),
         (Colors::Nord, false) => p(
-            0xe5e9f0,
             0xeceff4,
             0xf8f9fb,
             [0x2e3440, 0x3b4252, 0x4c566a, 0x5d667a],
@@ -208,7 +210,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // The IDEs' new UI: Dark and Light.
         (Colors::JetBrains, true) => p(
-            0x2b2d30,
             0x1e1f22,
             0x2b2d30,
             [0xdfe1e5, 0xced0d6, 0x9b9fa4, 0x9b9fa4],
@@ -217,7 +218,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x111214,
         ),
         (Colors::JetBrains, false) => p(
-            0xf7f8fa,
             0xffffff,
             0xffffff,
             [0x000000, 0x494b57, 0x656976, 0x676e87],
@@ -227,7 +227,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // Cool grey with a steel-blue accent and clay (shadcn/ui's Meridian).
         (Colors::Meridian, true) => p(
-            0x15181d,
             0x111418,
             0x1c2027,
             [0xe8ebef, 0xc0c6cf, 0x8c94a0, 0x88919d],
@@ -236,7 +235,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x0b0d10,
         ),
         (Colors::Meridian, false) => p(
-            0xeef0f3,
             0xf8f9fb,
             0xffffff,
             [0x1b2330, 0x3c4656, 0x5d6573, 0x626b7a],
@@ -246,7 +244,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // Catppuccin Mocha and Latte, with Mauve.
         (Colors::Catppuccin, true) => p(
-            0x181825,
             0x1e1e2e,
             0x313244,
             [0xcdd6f4, 0xbac2de, 0xa6adc8, 0xa2a7bd],
@@ -255,7 +252,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x11111b,
         ),
         (Colors::Catppuccin, false) => p(
-            0xe6e9ef,
             0xeff1f5,
             0xf8f9fc,
             [0x4c4f69, 0x53566d, 0x5c5e71, 0x5d5f70],
@@ -265,7 +261,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // Tokyo Night and Day; Day's text is darker than the original's, to read as well.
         (Colors::TokyoNight, true) => p(
-            0x16161e,
             0x1a1b26,
             0x24283b,
             [0xc0caf5, 0xa9b1d6, 0x9ba0bc, 0x9a9fbc],
@@ -274,7 +269,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x0c0e14,
         ),
         (Colors::TokyoNight, false) => p(
-            0xd0d5e3,
             0xe1e2e7,
             0xeef0f5,
             [0x27438a, 0x3f4d7f, 0x505678, 0x515779],
@@ -284,7 +278,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         ),
         // Gruvbox, medium contrast, with its orange.
         (Colors::Gruvbox, true) => p(
-            0x1d2021,
             0x282828,
             0x3c3836,
             [0xebdbb2, 0xd5c4a1, 0xbdae93, 0xb9ad9c],
@@ -293,7 +286,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x1d2021,
         ),
         (Colors::Gruvbox, false) => p(
-            0xf2e5bc,
             0xfbf1c7,
             0xf9f5d7,
             [0x3c3836, 0x504945, 0x665c54, 0x685d54],
@@ -304,7 +296,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
         // Rosé Pine and Rosé Pine Dawn, with Love, on plum and blush: their own backgrounds
         // are close to Tokyo Night's.
         (Colors::RosePine, true) => p(
-            0x271c2b,
             0x1e1621,
             0x322437,
             [0xe0def4, 0xc8bdd3, 0xa797b0, 0xa797b0],
@@ -313,7 +304,6 @@ fn palette(colors: Colors, dark: bool) -> Palette {
             0x19121c,
         ),
         (Colors::RosePine, false) => p(
-            0xf5e6e8,
             0xfcf3f2,
             0xfffafa,
             [0x464261, 0x5e5270, 0x6a5f74, 0x6b5f75],
@@ -575,7 +565,7 @@ fn hex(color: &str) -> Option<u32> {
 pub const CUSTOM_ROLES: usize = 9;
 
 /// A custom palette's colours by role (`CUSTOM_ROLES`), each `0xRRGGBB`: what was picked,
-/// else Nimbra's own (the sidebar's text, else the text).
+/// else Nimbra's own (the sidebar, else a touch darker than the background; its text, else the text).
 pub fn custom_hexes(side: &CustomPalette, dark: bool) -> [u32; CUSTOM_ROLES] {
     let base = preset_hexes(Colors::Nimbra, dark);
     let picked = [
@@ -590,6 +580,9 @@ pub fn custom_hexes(side: &CustomPalette, dark: bool) -> [u32; CUSTOM_ROLES] {
         &side.done,
     ];
     let mut hexes: [u32; CUSTOM_ROLES] = std::array::from_fn(|i| hex(picked[i]).unwrap_or(base[i]));
+    if hex(&side.sidebar).is_none() {
+        hexes[2] = beside(hexes[0], dark);
+    }
     if hex(&side.sidebar_text).is_none() {
         hexes[3] = hexes[1];
     }
@@ -1278,50 +1271,49 @@ pub enum Tone {
 }
 
 impl Tone {
-    pub fn gradient(self) -> Background {
-        let (a, b) = self.stops();
-        gradient(135., c(a, 1.), c(b, 1.))
+    /// The one flat colour behind the initials, as `0xRRGGBB`: bright, with the white
+    /// initials at `NON_TEXT_CONTRAST` (the name is always beside them), or at
+    /// `TEXT_CONTRAST` with increased contrast.
+    pub fn color(self) -> u32 {
+        let least = if crate::display_prefs::increased_contrast() {
+            TEXT_CONTRAST
+        } else {
+            NON_TEXT_CONTRAST
+        };
+        let rgb = match self {
+            Tone::Violet => 0x7c5cff,
+            Tone::Rose => 0xf0387f,
+            Tone::Amber => 0xeb680c,
+            Tone::Mint => 0x0fa36b,
+            Tone::Sky => 0x1f86f5,
+            Tone::Graphite => 0x6b7a99,
+            Tone::Picked(rgb) => rgb,
+        };
+        // As it is, or only as much darker as the initials need.
+        to_hex(readable_at(
+            c(rgb, 1.),
+            &[gpui::white()],
+            false,
+            least + 0.05,
+        ))
     }
-
-    /// The gradient's two colours, as `0xRRGGBB`: top left, then bottom right.
-    pub fn stops(self) -> (u32, u32) {
-        match self {
-            Tone::Violet => (0x9b8cff, 0x5b47e0),
-            Tone::Rose => (0xff9cc8, 0xe0457f),
-            Tone::Amber => (0xffd08a, 0xf07d2e),
-            Tone::Mint => (0x8bf0c7, 0x16a979),
-            Tone::Sky => (0x9dd8ff, 0x2f7fe0),
-            Tone::Graphite => (0x6d6c78, 0x2a2a33),
-            // As the others run: a pale tint at the top left, and at the bottom right the
-            // colour deeper and as vivid (black mixed in would grey it), so the initials
-            // read on a light colour too.
-            Tone::Picked(rgb) => (mix(rgb, 0xffffff, 0.4), deeper(rgb)),
-        }
-    }
-}
-
-/// `rgb` (`0xRRGGBB`) darker by a tenth of its lightness range and fully saturated toward its
-/// own hue, as the built-in tones' second stops are.
-fn deeper(rgb: u32) -> u32 {
-    let color = c(rgb, 1.);
-    let deep = gpui::hsla(
-        color.h,
-        (color.s + 0.2).min(1.),
-        (color.l - 0.1).max(0.),
-        1.,
-    );
-    to_hex(deep)
 }
 
 /// How much of a control shows while it can do nothing.
 pub const DISABLED: f32 = 0.5;
 
+/// The app's font unless another is picked (`ui_font::family`, which is what to draw with):
+/// the Mac's own (San Francisco), by GPUI's name for it. Elsewhere the bundled
+/// Geist, as GPUI has no system font to give on Linux.
+#[cfg(target_os = "macos")]
+pub const SANS: &str = ".SystemUIFont";
+#[cfg(not(target_os = "macos"))]
 pub const SANS: &str = "Geist";
 pub const MONO: &str = "Geist Mono";
 pub const SERIF: &str = "Instrument Serif";
 
 /// The serif of Inbox zero's Classic look (Settings › Appearance), and nothing else: the
-/// rest of the app is set in Geist. Instrument Serif has only the Latin alphabet (with
+/// rest of the app is set in `SANS`. Instrument Serif has only the Latin alphabet (with
 /// Hungarian's ő ű and Romanian's ș ț): Cyrillic, Greek and the Chinese, Japanese and
 /// Korean scripts get a serif of each system that has them (on a system without it, GPUI
 /// falls back to its own).
@@ -1570,6 +1562,43 @@ mod tests {
             }
         }
         assert!(failures.is_empty(), "{}", failures.join("\n"));
+    }
+
+    #[test]
+    fn initials_read_on_every_avatar_colour() {
+        let picked = nimbra_core::label_colors::PALETTE
+            .iter()
+            .filter_map(|(_, color)| hex(color))
+            .chain([0xffffff, 0xffff00, 0x000000])
+            .map(Tone::Picked);
+        let own = [
+            Tone::Violet,
+            Tone::Rose,
+            Tone::Amber,
+            Tone::Mint,
+            Tone::Sky,
+            Tone::Graphite,
+        ];
+        let tones: Vec<Tone> = own.into_iter().chain(picked).collect();
+        let check = |least: f32| {
+            for tone in &tones {
+                let ratio = contrast(gpui::white(), c(tone.color(), 1.));
+                assert!(ratio >= least, "#{:06x}: {ratio:.2}", tone.color());
+            }
+        };
+        check(NON_TEXT_CONTRAST);
+        // The app's own are drawn as written.
+        assert_eq!(Tone::Amber.color(), 0xeb680c);
+        assert_eq!(Tone::Mint.color(), 0x0fa36b);
+        use crate::display_prefs::{Contrast, DisplayPrefs, set};
+        set(DisplayPrefs {
+            contrast: Contrast::Increased,
+            ..DisplayPrefs::default()
+        });
+        check(TEXT_CONTRAST);
+        set(DisplayPrefs::default());
+        // One dark enough is drawn exactly as picked.
+        assert_eq!(Tone::Picked(0x123456).color(), 0x123456);
     }
 
     /// An account's colour on the light sidebar: marks at 3:1, its counts at 4.5:1, its

@@ -323,7 +323,7 @@ impl Render for SuggestPopup {
         div()
             .size_full()
             .p(dp(MENU_MARGIN))
-            .font_family(crate::theme::SANS)
+            .font_family(crate::ui_font::family())
             .text_size(dp(13.))
             .text_color(t.text)
             .child(

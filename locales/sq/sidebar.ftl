@@ -80,12 +80,12 @@ sidebar-demo-accounts = Puna · 3 llogari
 sidebar-update-restart = Rinis
 sidebar-update-install = Përditëso
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Nimbra { $version } është gati
-sidebar-update-available = Nimbra { $version } është në dispozicion
-sidebar-update-restart-detail = Rinisni Nimbra-n për ta përditësuar
+sidebar-update-ready = Mail { $version } është gati
+sidebar-update-available = Mail { $version } është në dispozicion
+sidebar-update-restart-detail = Rinisni Mail-in për ta përditësuar
 sidebar-update-install-detail = Instaloni përditësimin
 # $version is the version just installed.
-sidebar-just-updated = Nimbra u përditësua në { $version }
+sidebar-just-updated = Mail u përditësua në { $version }
 sidebar-read-changelog = Lexoni listën e ndryshimeve
 sidebar-open-release-notes = Hapni shënimet e versionit
 sidebar-dismiss = Hiqe

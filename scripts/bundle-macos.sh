@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds target/bundle/Nimbra.app: the release binary plus the Icon Composer icon, the
-# alternate icons, the Dock tile plug-in and the desktop widgets.
+# Builds target/bundle/Mail.app: the release binary plus the Icon Composer icon, the
+# light and dark icons, the Dock tile plug-in and the desktop widgets.
 # Needs Xcode 26 or newer for `actool` support of .icon files.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,10 +9,10 @@ cd "$(dirname "$0")/.."
 # into target/bundle-<target>: the Intel Macs' build.
 TARGET="${NIMBRA_MAC_TARGET:-}"
 if [ -n "$TARGET" ]; then
-  APP="target/bundle-$TARGET/Nimbra.app"
+  APP="target/bundle-$TARGET/Mail.app"
   BIN="target/$TARGET/release/nimbra"
 else
-  APP="target/bundle/Nimbra.app"
+  APP="target/bundle/Mail.app"
   BIN="target/release/nimbra"
 fi
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
@@ -73,7 +73,7 @@ cp "$(dirname "$BIN")/nimbra-mcp" "$APP/Contents/MacOS/nimbra-mcp"
 cp assets/sounds/mail.caf "$APP/Contents/Resources/mail.caf"
 cp assets/sounds/welcome.caf "$APP/Contents/Resources/welcome.caf"
 
-# The alternate app icons (Settings › Appearance › App Icon), and the Dock tile plug-in
+# The icon in its light and dark looks (Settings › Appearance › App Icon), and the Dock tile plug-in
 # that keeps the picked one on the Dock while Nimbra is closed (macos/DockTile).
 mkdir -p "$APP/Contents/Resources/AppIcons"
 cp assets/app-icons/*.png "$APP/Contents/Resources/AppIcons/"
@@ -117,8 +117,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Nimbra</string>
-  <key>CFBundleDisplayName</key><string>Nimbra</string>
+  <key>CFBundleName</key><string>Mail</string>
+  <key>CFBundleDisplayName</key><string>Mail</string>
   <!-- The languages Nimbra speaks (locales/), so macOS's own panels (open, save, the
        permission prompts) are in the user's language when it is one of them. -->
   <key>CFBundleDevelopmentRegion</key><string>en</string>
@@ -138,7 +138,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHumanReadableCopyright</key><string>© 2026 Luan Gjokaj</string>
   <key>LSFileQuarantineEnabled</key><true/>
   <key>NSUserActivityTypes</key><array><string>INSendMessageIntent</string></array>
-  <key>NSContactsUsageDescription</key><string>Nimbra reads your contacts on this Mac to suggest addresses, find people in search and show their photos. Your contacts stay on this Mac and are never sent anywhere.</string>
+  <key>NSContactsUsageDescription</key><string>Mail reads your contacts on this Mac to suggest addresses, find people in search and show their photos. Your contacts stay on this Mac and are never sent anywhere.</string>
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
@@ -147,7 +147,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
       <key>CFBundleTypeRole</key><string>Editor</string>
     </dict>
     <dict>
-      <key>CFBundleURLName</key><string>Nimbra Email Link</string>
+      <key>CFBundleURLName</key><string>Mail Email Link</string>
       <key>CFBundleURLSchemes</key><array><string>nimbra</string></array>
       <key>CFBundleTypeRole</key><string>Viewer</string>
     </dict>

@@ -5,29 +5,29 @@ system-update-checking = Verifica aggiornamenti…
 # Linux: while the system installs the newer version.
 system-update-installing = Aggiornamento…
 # $version is the new version's number, as "1.4.0".
-system-update-ready = Nimbra { $version } è pronto.
-system-update-available = Nimbra { $version } è disponibile.
-system-update-current = Nimbra è aggiornato.
+system-update-ready = Mail { $version } è pronto.
+system-update-available = Mail { $version } è disponibile.
+system-update-current = Mail è aggiornato.
 system-update-check-failed = Impossibile verificare gli aggiornamenti.
 # $error is one of the system-update-error messages below, or the system's own words.
 system-update-check-failed-notice = Impossibile verificare gli aggiornamenti: { $error }.
 system-update-install-failed = Impossibile aggiornare.
-system-update-install-failed-notice = Impossibile aggiornare Nimbra: { $error }.
+system-update-install-failed-notice = Impossibile aggiornare Mail: { $error }.
 # The update's card.
 system-update-card-checking = Verifica aggiornamenti…
 system-update-card-current = Già aggiornato
-system-update-card-ready = Nimbra { $version } è pronto. Riavvia per aggiornare.
+system-update-card-ready = Mail { $version } è pronto. Riavvia per aggiornare.
 
 # Why an update could not be checked or installed, after "Couldn’t check for updates: ".
 system-update-error-bad-version = la versione dell’aggiornamento non è valida
 system-update-error-not-ours = l’aggiornamento non proviene dalle release di Nimbra
 system-update-error-no-checksum = l’aggiornamento non ha un checksum valido
 system-update-error-not-here = questa build non si aggiorna da sola
-system-update-error-not-bundle = non in esecuzione da Nimbra.app
+system-update-error-not-bundle = non in esecuzione da Mail.app
 system-update-error-asking = richiesta della versione più recente
 system-update-error-reading = lettura della versione più recente
 system-update-error-no-folder = nessuna cartella
-system-update-error-folder = Nimbra non può aggiornarsi in { $folder }
+system-update-error-folder = Mail non può aggiornarsi in { $folder }
 system-update-error-no-home = nessuna cartella Inizio
 system-update-error-making-folder = creazione della cartella dell’aggiornamento
 system-update-error-too-large = l’aggiornamento è troppo grande
@@ -39,11 +39,11 @@ system-update-error-quarantine = rimozione della quarantena dell’aggiornamento
 system-update-error-system-installs = questo sistema installa gli aggiornamenti da solo
 system-update-error-downloading = download dell’aggiornamento
 system-update-error-saving = salvataggio dell’aggiornamento
-system-update-error-not-deb = solo il Nimbra installato dal .deb può installare aggiornamenti
+system-update-error-not-deb = solo il Mail installato dal .deb può installare aggiornamenti
 system-update-error-reaching-system = contatto con il sistema
 system-update-error-not-in-source = Nimbra { $version } non è ancora nella sorgente dei pacchetti. Riprova tra qualche minuto
-system-update-error-not-installed = il sistema non ha installato Nimbra { $version }
-system-update-error-no-packagekit = PackageKit non è disponibile ({ $error }). Aggiorna Nimbra da Aggiornamenti software
+system-update-error-not-installed = il sistema non ha installato Mail { $version }
+system-update-error-no-packagekit = PackageKit non è disponibile ({ $error }). Aggiorna Mail da Aggiornamenti software
 system-update-error-asking-packagekit = richiesta a PackageKit
 system-update-error-listening-packagekit = ascolto di PackageKit
 system-update-error-asking-packagekit-to = richiesta a PackageKit di { $method }
@@ -55,9 +55,9 @@ system-update-error-reaching-packagekit = contatto con PackageKit
 # A mailto: link opened from another app.
 system-mailto-invalid = Questo link email non è valido.
 system-mailto-busy = Completa o chiudi il messaggio che stai scrivendo, poi apri di nuovo il link.
-system-link-not-found = Nimbra non ha trovato quell’email nei tuoi account.
-system-link-not-understood = Nimbra non può aprire quel link.
-system-eml-unreadable = Nimbra non può aprire { $name }: non è un’email che Nimbra sa leggere.
+system-link-not-found = Mail non ha trovato quell’email nei tuoi account.
+system-link-not-understood = Mail non può aprire quel link.
+system-eml-unreadable = Mail non può aprire { $name }: non è un’email che Mail sa leggere.
 system-eml-too-big = { $name } è troppo grande per essere aperto come email.
 
 # The buttons of a new mail's notification, and what is said when one could not be done.
@@ -72,26 +72,26 @@ system-notification-trash-failed = Impossibile eliminare il messaggio.
 # Quitting when the unsent mail cannot be saved, because the key it is locked with cannot be read.
 system-quit-would-lose =
     { $os ->
-        [macos] Nimbra non può conservare la posta non inviata: non riesce a leggere la sua chiave nel Portachiavi. Esci di nuovo per uscire e perderla.
-        [windows] Nimbra non può conservare la posta non inviata: non riesce a leggere la sua chiave in Gestione credenziali. Esci di nuovo per uscire e perderla.
-       *[linux] Nimbra non può conservare la posta non inviata: non riesce a leggere la sua chiave nel portachiavi. Esci di nuovo per uscire e perderla.
+        [macos] Mail non può conservare la posta non inviata: non riesce a leggere la sua chiave nel Portachiavi. Esci di nuovo per uscire e perderla.
+        [windows] Mail non può conservare la posta non inviata: non riesce a leggere la sua chiave in Gestione credenziali. Esci di nuovo per uscire e perderla.
+       *[linux] Mail non può conservare la posta non inviata: non riesce a leggere la sua chiave nel portachiavi. Esci di nuovo per uscire e perderla.
     }
 
 # Settings › General › Open at login: why it could not be turned on or off.
-system-login-item-needs-app = L’apertura al login funziona da Nimbra.app.
+system-login-item-needs-app = L’apertura al login funziona da Mail.app.
 system-login-item-needs-macos-13 = L’apertura al login richiede macOS 13 o successivo.
 system-login-item-unavailable = L’apertura al login non è disponibile.
-system-login-item-refused-macos = macOS non ha consentito a Nimbra di aprirsi al login. Controlla Impostazioni di Sistema › Generali › Elementi login.
+system-login-item-refused-macos = macOS non ha consentito a Mail di aprirsi al login. Controlla Impostazioni di Sistema › Generali › Elementi login.
 system-login-item-off-failed = Impossibile disattivare l’apertura al login.
 system-login-item-macos-only = Per ora l’apertura al login è disponibile solo su macOS.
 # Linux.
 system-login-item-no-settings-folder = Impossibile trovare la cartella delle impostazioni.
-system-login-item-no-program = Impossibile trovare il file del programma Nimbra.
+system-login-item-no-program = Impossibile trovare il file del programma Mail.
 system-login-item-save-failed = Impossibile salvare l’elemento di login.
 
 # Linux: making Nimbra the app for email links.
-system-mail-app-not-installed = Nimbra non è installato per questo desktop.
-system-mail-app-failed = Impossibile impostare Nimbra come app di posta predefinita.
+system-mail-app-not-installed = Mail non è installato per questo desktop.
+system-mail-app-failed = Impossibile impostare Mail come app di posta predefinita.
 
 # Windows: what the taskbar button's badge says to a screen reader; macOS: the menu bar icon's tooltip, under Nimbra. $n is the unread count.
 system-taskbar-unread = { $n } da leggere
@@ -106,8 +106,8 @@ system-about-changelog = Novità
 system-checking-too-slow = Il server di posta ci ha messo troppo a rispondere. Ricarica per riprovare.
 
 ## The tray icon's menu (Windows, Linux) and the menu bar icon's (macOS).
-tray-open = Apri Nimbra
+tray-open = Apri Mail
 tray-check = Controlla posta
-tray-quit = Esci da Nimbra
-tray-still-running = Nimbra è ancora attivo
-tray-still-running-detail = Controlla la posta e ti avvisa. Apri di nuovo Nimbra per far tornare la finestra, o premi { -mod }Q al suo interno per uscire.
+tray-quit = Esci da Mail
+tray-still-running = Mail è ancora attivo
+tray-still-running-detail = Controlla la posta e ti avvisa. Apri di nuovo Mail per far tornare la finestra, o premi { -mod }Q al suo interno per uscire.

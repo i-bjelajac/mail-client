@@ -56,6 +56,45 @@ fn every_interface_size_up_to_200_is_offered_and_picked_as_saved() {
 }
 
 #[test]
+fn the_sidebar_is_flat_and_a_touch_darker_than_the_window() {
+    use crate::theme::{Colors, Theme};
+    assert!(crate::display_prefs::opaque_sidebar());
+    for colors in Colors::ALL.into_iter().filter(|c| *c != Colors::Custom) {
+        for dark in [false, true] {
+            let t = Theme::of_colors(colors, dark);
+            let step = t.surface.l - t.sidebar.l;
+            assert_eq!(t.sidebar.a, 1.);
+            assert!(
+                (0.01..0.05).contains(&step),
+                "{colors:?}, dark: {dark}: {step}"
+            );
+        }
+    }
+}
+
+#[test]
+fn the_font_is_a_list_and_one_not_installed_is_kept_but_not_drawn() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, _, nimbra, cx) = launched_with(&mut app, &[server_with("me@work.example", "w1")]);
+    let (_settings, mut scx) = open_appearance(&nimbra, cx);
+    let tree = A11yTree::of(&mut scx);
+    let list = tree.expect("ComboBox", &t!("settings-font"));
+    assert_eq!(list.value(), Some(t!("settings-font-default").as_ref()));
+    // From a backup made on a computer that has it.
+    let gone = crate::ui_font::FontPrefs {
+        family: Some("A Font Nobody Has".into()),
+    };
+    nimbra.update(cx, |n, cx| n.set_ui_font(gone.clone(), cx));
+    assert_eq!(crate::ui_font::current(), gone);
+    assert_eq!(crate::ui_font::family(), crate::theme::SANS);
+    redraw(&mut scx);
+    let tree = A11yTree::of(&mut scx);
+    let list = tree.expect("ComboBox", &t!("settings-font"));
+    assert_eq!(list.value(), Some(t!("settings-font-default").as_ref()));
+    nimbra.update(cx, |n, cx| n.set_ui_font(Default::default(), cx));
+}
+
+#[test]
 fn the_systems_text_size_and_contrast_are_followed_unless_chosen_otherwise() {
     let mut app = gpui::TestAppContext::single();
     let (_one, _, nimbra, cx) = launched_with(&mut app, &[server_with("me@work.example", "w1")]);

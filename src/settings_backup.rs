@@ -28,6 +28,7 @@ const QUICK_ACTIONS: &str = "quick_actions";
 const SWIPES: &str = "swipes";
 const SIDEBAR: &str = "sidebar";
 const APP_ICON: &str = "app_icon";
+const APP_ICON_PICTURE: &str = "app_icon_picture";
 const LIST: &str = "list";
 const SCROLLBARS: &str = "scrollbars";
 const TRAY: &str = "tray";
@@ -35,6 +36,7 @@ const SAVING: &str = "saving";
 const AI: &str = "ai";
 const NOTES: &str = "notes";
 const DISPLAY: &str = "display";
+const FONT: &str = "font";
 
 /// The stores the accounts' filters are kept in (`Nimbra::filter_stores`).
 struct FilterStores {
@@ -98,6 +100,7 @@ impl Nimbra {
             swipes: Some(self.swipes),
             sidebar: Some(self.sidebar_prefs),
             icon: Some(crate::app_icon::current().to_string()),
+            icon_picture: crate::app_icon::custom::for_backup(),
             list: Some(self.look),
             scrollbars: Some(crate::scrollbars::ScrollbarPrefs {
                 shown: crate::scrollbars::shown(),
@@ -110,6 +113,7 @@ impl Nimbra {
                 prefs: crate::display_prefs::current(),
                 interface_size: Some(crate::ui::interface_size(self.settings.interface_zoom)),
             }),
+            font: Some(crate::ui_font::current()),
         })?;
         backup::export_with(&self.settings, app, |id| {
             filters.get(id).cloned().unwrap_or_default()
@@ -180,6 +184,13 @@ impl Nimbra {
         if let Some(prefs) = part.sidebar {
             self.set_sidebar_prefs(prefs, cx);
         }
+        // The picture first: the icon picked may be it.
+        if let Some(picture) = part.icon_picture
+            && let Some(icon) = crate::app_icon::custom::from_backup(&picture)
+            && crate::app_icon::custom::keep(icon).is_ok()
+        {
+            crate::app_icon::choose_custom();
+        }
         if let Some(icon) = part.icon {
             crate::app_icon::choose(&icon);
         }
@@ -208,6 +219,9 @@ impl Nimbra {
                 self.set_interface_zoom(size, cx);
             }
             self.set_display_prefs(display.prefs, cx);
+        }
+        if let Some(font) = part.font {
+            self.set_ui_font(font, cx);
         }
         // The Dock's and the menu bar's counts, with what they count, as the file has them.
         self.badge_changed(cx);
@@ -589,6 +603,8 @@ struct AppPart {
     swipes: Option<crate::swipe::Swipes>,
     sidebar: Option<crate::sidebar_prefs::SidebarPrefs>,
     icon: Option<String>,
+    /// The picture chosen as the icon, a PNG in Base64 (`app_icon::custom`).
+    icon_picture: Option<String>,
     /// Settings › Appearance: the list's layout and Inbox zero (`list_look.rs`).
     list: Option<crate::list_look::ListLook>,
     scrollbars: Option<crate::scrollbars::ScrollbarPrefs>,
@@ -603,6 +619,8 @@ struct AppPart {
     /// Settings › Appearance: the system's text size followed, the contrast, and the
     /// interface size as picked (`display_prefs.rs`).
     display: Option<DisplayPart>,
+    /// Settings › Appearance › Font (`ui_font.rs`).
+    font: Option<crate::ui_font::FontPrefs>,
 }
 
 /// The app's part of Appearance that follows the system's display settings.
@@ -629,6 +647,7 @@ fn app_values(
         (SWIPES, json(&part.swipes)?),
         (SIDEBAR, json(&part.sidebar)?),
         (APP_ICON, json(&part.icon)?),
+        (APP_ICON_PICTURE, json(&part.icon_picture)?),
         (LIST, json(&part.list)?),
         (SCROLLBARS, json(&part.scrollbars)?),
         (TRAY, json(&part.tray)?),
@@ -636,6 +655,7 @@ fn app_values(
         (AI, json(&part.ai)?),
         (NOTES, json(&part.notes)?),
         (DISPLAY, json(&part.display)?),
+        (FONT, json(&part.font)?),
     ];
     Ok(parts
         .into_iter()
@@ -664,6 +684,7 @@ fn app_part(app: &std::collections::BTreeMap<String, serde_json::Value>) -> AppP
         swipes: read(app, SWIPES),
         sidebar: read(app, SIDEBAR),
         icon: read(app, APP_ICON),
+        icon_picture: read(app, APP_ICON_PICTURE),
         list: read(app, LIST),
         scrollbars: read(app, SCROLLBARS),
         tray: read(app, TRAY),
@@ -671,6 +692,7 @@ fn app_part(app: &std::collections::BTreeMap<String, serde_json::Value>) -> AppP
         ai: read(app, AI),
         notes: read(app, NOTES),
         display: read(app, DISPLAY),
+        font: read(app, FONT),
     }
 }
 
@@ -1116,6 +1138,7 @@ mod tests {
             swipes: Some(crate::swipe::Swipes::default()),
             sidebar: Some(crate::sidebar_prefs::SidebarPrefs::default()),
             icon: Some("night".into()),
+            icon_picture: Some("iVBORw0KGgo=".into()),
             list: Some(crate::list_look::ListLook {
                 no_split: true,
                 density: crate::list_look::Density::Compact,
@@ -1148,6 +1171,9 @@ mod tests {
                     contrast: crate::display_prefs::Contrast::Increased,
                 },
                 interface_size: Some(200),
+            }),
+            font: Some(crate::ui_font::FontPrefs {
+                family: Some("Avenir".into()),
             }),
         }
     }

@@ -72,12 +72,12 @@ sidebar-demo-accounts = Munka · 3 fiók
 sidebar-update-restart = Újraindítás
 sidebar-update-install = Frissítés
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = A Nimbra { $version } készen áll
-sidebar-update-available = Elérhető: Nimbra { $version }
-sidebar-update-restart-detail = A frissítéshez indítsa újra a Nimbrát
+sidebar-update-ready = A Mail { $version } készen áll
+sidebar-update-available = Elérhető: Mail { $version }
+sidebar-update-restart-detail = A frissítéshez indítsa újra a Mailt
 sidebar-update-install-detail = A frissítés telepítése
 # $version is the version just installed.
-sidebar-just-updated = Frissítve: Nimbra { $version }
+sidebar-just-updated = Frissítve: Mail { $version }
 sidebar-read-changelog = A változásnapló elolvasása
 sidebar-open-release-notes = A kiadási megjegyzések megnyitása
 sidebar-dismiss = Elvetés

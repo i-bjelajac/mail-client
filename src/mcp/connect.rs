@@ -115,7 +115,7 @@ impl App {
     /// Adds Nimbra to its settings (or brings its entry up to date). Blocking.
     pub fn connect(self) -> Result<(), String> {
         let file = self.settings_file().ok_or("no home folder")?;
-        let (program, args) = command().ok_or("can't tell where Nimbra is installed")?;
+        let (program, args) = command().ok_or("can't tell where Mail is installed")?;
         add_server(&file, &program, &args)
     }
 
@@ -163,7 +163,7 @@ fn read(file: &Path) -> Result<Map<String, Value>, String> {
         Ok(bytes) => match serde_json::from_slice::<Value>(&bytes) {
             Ok(Value::Object(map)) => Ok(map),
             _ => Err(format!(
-                "{} isn't settings Nimbra can read, so it was left as it is",
+                "{} isn't settings Mail can read, so it was left as it is",
                 file.display()
             )),
         },

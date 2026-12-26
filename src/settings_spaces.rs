@@ -633,7 +633,7 @@ impl SettingsWindow {
                 }
                 rows.extend(faces.iter().map(|face| face().into_any_element()));
                 let card = div()
-                    .font_family(crate::theme::SANS)
+                    .font_family(crate::ui_font::family())
                     .text_size(dp(13.))
                     .line_height(dp(18.))
                     .text_color(t.text)

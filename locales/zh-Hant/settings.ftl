@@ -35,7 +35,7 @@ settings-search-empty = 沒有相符的設定
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = 一份關於 Nimbra 運作狀況的報告，可協助解決問題，例如帳號一直無法載入完成。報告在這部電腦上產生，在你寄出或拷貝之前不會傳送到任何地方。地址、密碼和登入資訊都會隱藏，也不包含你的任何郵件。
+settings-diagnostics-detail = 一份關於 Mail 運作狀況的報告，可協助解決問題，例如帳號一直無法載入完成。報告在這部電腦上產生，在你寄出或拷貝之前不會傳送到任何地方。地址、密碼和登入資訊都會隱藏，也不包含你的任何郵件。
 settings-diagnostics-making = 正在產生報告…
 settings-diagnostics-email = 寄給客服
 # { $address } is support's email address.
@@ -46,7 +46,7 @@ settings-diagnostics-log = 顯示記錄檔
 settings-diagnostics-refresh = 重新整理
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = 一份關於 Nimbra 運作狀況的報告，可協助解決問題，例如帳號一直無法載入完成。報告在這部電腦上產生，在你寄出或拷貝之前不會傳送到任何地方。
+settings-diagnostics-intro = 一份關於 Mail 運作狀況的報告，可協助解決問題，例如帳號一直無法載入完成。報告在這部電腦上產生，在你寄出或拷貝之前不會傳送到任何地方。
 settings-diagnostics-private = 地址、密碼和登入資訊都會隱藏，也不包含你的任何郵件。
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = 報告產生於
@@ -106,7 +106,7 @@ settings-diagnostics-wrap = 自動換行
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = 清除記錄
 settings-diagnostics-clear-title = 要清除記錄嗎？
-settings-diagnostics-clear-detail = 這部電腦上的 Nimbra 記錄將被清空，新的記錄從現在開始。此動作無法復原。
+settings-diagnostics-clear-detail = 這部電腦上的 Mail 記錄將被清空，新的記錄從現在開始。此動作無法復原。
 settings-diagnostics-clear-confirm = 清除
 settings-diagnostics-clear-failed = 無法清除記錄。
 
@@ -126,16 +126,16 @@ settings-blocked-count-none = 無
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS 未將 Nimbra 設為預設郵件應用程式。請稍後再試一次。
-        [windows] Windows 未將 Nimbra 設為預設郵件應用程式。請稍後再試一次。
-       *[linux] 你的系統未將 Nimbra 設為預設郵件應用程式。請稍後再試一次。
+        [macos] macOS 未將 Mail 設為預設郵件應用程式。請稍後再試一次。
+        [windows] Windows 未將 Mail 設為預設郵件應用程式。請稍後再試一次。
+       *[linux] 你的系統未將 Mail 設為預設郵件應用程式。請稍後再試一次。
     }
 
 # The dialog before removing an account.
 settings-sign-out = 登出
 # { $email } is the account's address.
 settings-sign-out-title = 要登出 { $email } 嗎？
-settings-sign-out-detail = Nimbra 會登出此帳號，並從這部{ -device }刪除其郵件和你為郵件新增的備註。伺服器上的郵件和你的其他帳號都會保持不變。
+settings-sign-out-detail = Mail 會登出此帳號，並從這部{ -device }刪除其郵件和你為郵件新增的備註。伺服器上的郵件和你的其他帳號都會保持不變。
 # Under it, when the account still has something waiting; { $n } is how many.
 settings-sign-out-unsent = 有 { $n } 封郵件尚未寄出。登出後將被刪除。
 settings-sign-out-changes = 有 { $n } 項變更尚未同步到伺服器。登出後將會遺失。
@@ -149,7 +149,7 @@ settings-account-last-on = 至少有一個帳號保持啟用
 
 # Settings › General
 
-settings-login = 登入時打開 Nimbra
+settings-login = 登入時打開 Mail
 settings-check-every = 收取新郵件
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } 秒
@@ -169,17 +169,17 @@ settings-save-ask-detail = 每個檔案都會詢問，從「{ $folder }」開始
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] 在選單列中顯示 Nimbra
-       *[other] 將 Nimbra 保留在系統匣中
+        [macos] 在選單列中顯示 Mail
+       *[other] 將 Mail 保留在系統匣中
     }
 settings-tray-detail =
     { $os ->
-        [macos] 透過選單列中的圖像打開 Nimbra、收取郵件或結束。
-       *[other] 關閉視窗後，Nimbra 會繼續在系統匣中執行，收取郵件並通知你。從系統匣圖像的選單中結束。
+        [macos] 透過選單列中的圖像打開 Mail、收取郵件或結束。
+       *[other] 關閉視窗後，Mail 會繼續在系統匣中執行，收取郵件並通知你。從系統匣圖像的選單中結束。
     }
 # Linux, on a desktop with no tray (GNOME without an extension): in place of the two above.
-settings-tray-none = 讓 Nimbra 在背景繼續執行
-settings-tray-none-detail = 關閉視窗後，Nimbra 會繼續執行，收取郵件並通知你。再次打開 Nimbra 可恢復視窗，在視窗中按 { -mod }Q 可結束。
+settings-tray-none = 讓 Mail 在背景繼續執行
+settings-tray-none-detail = 關閉視窗後，Mail 會繼續執行，收取郵件並通知你。再次打開 Mail 可恢復視窗，在視窗中按 { -mod }Q 可結束。
 settings-auto-update = 自動更新
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
@@ -191,7 +191,7 @@ settings-auto-update-detail =
     }
 settings-mail-app = 預設郵件應用程式
 settings-mail-app-make-default = 設為預設
-settings-mail-app-windows = 將開啟 Windows 設定，請在其中選擇 Nimbra 作為電子郵件應用程式。
+settings-mail-app-windows = 將開啟 Windows 設定，請在其中選擇 Mail 作為電子郵件應用程式。
 
 # Settings › Accounts
 
@@ -226,7 +226,7 @@ settings-theme-light = 淺色
 settings-theme-dark = 深色
 settings-colors = 顏色
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Mail
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -269,7 +269,7 @@ settings-custom-hex-detail = 十六進位顏色，或從下列選擇
 settings-custom-low-contrast = 部分文字在其背景上可能難以閱讀
 settings-custom-send = 傳送
 settings-interface-size = 介面大小
-settings-interface-size-detail = Nimbra 視窗中的所有內容（{ -alt }{ -mod }+ 和 { -alt }{ -mod }−）
+settings-interface-size-detail = Mail 視窗中的所有內容（{ -alt }{ -mod }+ 和 { -alt }{ -mod }−）
 settings-follow-text-size = 跟隨系統文字大小
 settings-follow-text-size-detail = 介面大小會隨系統輔助使用設定中的文字大小一起變大
 settings-text-size = 郵件文字大小
@@ -341,23 +341,9 @@ settings-text-size-back-to-default = 回到預設
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = 自動
-settings-app-icon-nimbra-light = Nimbra 淺色
-settings-app-icon-nimbra-dark = Nimbra 深色
-settings-app-icon-daybreak = 破曉
-settings-app-icon-borealis = 極光
-settings-app-icon-ember = 餘燼
-settings-app-icon-tide = 潮汐
-settings-app-icon-graphite = 石墨
-settings-app-icon-paper = 紙張
-settings-app-icon-full-moon = 滿月
-settings-app-icon-synthwave = 合成波
-settings-app-icon-sakura = 櫻花
-settings-app-icon-spectrum = 光譜
-settings-app-icon-luxe = 奢華
-settings-app-icon-blue-moon = 藍月
-settings-app-icon-lunar-tide = 月潮
-settings-app-icon-starlight = 星光
-settings-app-icon-detail = 顯示在{ -dock }中，Nimbra 關閉時也會顯示。
+settings-app-icon-nimbra-light = Mail 淺色
+settings-app-icon-nimbra-dark = Mail 深色
+settings-app-icon-detail = 顯示在{ -dock }中，Mail 關閉時也會顯示。
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -435,13 +421,13 @@ settings-addresses-default-detail = 在此帳號和「所有收件匣」中，�
 settings-addresses-remove = 移除地址
 settings-addresses-unaligned = Gmail 會從自己的伺服器寄出此地址的郵件，因此部分收件人可能會將其視為垃圾郵件。請在 Gmail 中改用此地址自己的 SMTP 伺服器寄出，或將 Gmail 加入其網域的 SPF 和 DKIM。
 settings-addresses-add-gmail = 加入地址
-settings-addresses-add-gmail-detail = Gmail 會先確認地址屬於你。準備就緒後，Nimbra 就會自動取得。
+settings-addresses-add-gmail-detail = Gmail 會先確認地址屬於你。準備就緒後，Mail 就會自動取得。
 settings-addresses-open-gmail = 打開 Gmail 設定
 settings-addresses-add = 加入
 # Under the card of addresses.
 settings-addresses-caption-gmail = 這些地址來自 Gmail 的「以這個地址寄送郵件」，並與其保持同步。地址必須先在 Gmail 中確認，Gmail 才會從該地址寄信。
-settings-addresses-caption-jmap = 請先在服務供應商的設定中將地址加入為身分。準備就緒後，Nimbra 就會自動取得；手動輸入的地址只有在某個身分涵蓋時才會用來寄信。
-settings-addresses-caption-other = 請先在你的郵件服務供應商設定此地址。Nimbra 會透過此帳號的伺服器從該地址寄信；如果伺服器不認得此地址，可能會拒絕郵件，或改用你自己的地址寄出。
+settings-addresses-caption-jmap = 請先在服務供應商的設定中將地址加入為身分。準備就緒後，Mail 就會自動取得；手動輸入的地址只有在某個身分涵蓋時才會用來寄信。
+settings-addresses-caption-other = 請先在你的郵件服務供應商設定此地址。Mail 會透過此帳號的伺服器從該地址寄信；如果伺服器不認得此地址，可能會拒絕郵件，或改用你自己的地址寄出。
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = 這不是電子郵件地址。
 settings-addresses-own-address = 這是帳號本身的地址。
@@ -461,7 +447,7 @@ settings-signatures-account = 每個帳號都有自己的簽名，以及所有�
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = 每個帳號最多可有 { $n } 個簽名。
 settings-signature-new = 新增簽名
-settings-signature-sent-with = 透過 Nimbra 傳送
+settings-signature-sent-with = 透過 Mail 傳送
 # Beside the default signature, and its badge.
 settings-signature-default = 預設
 settings-signature-make-default = 設為預設
@@ -509,7 +495,7 @@ settings-signature-picture-prompt = 選擇
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = 無法讀取該檔案。
 settings-signature-picture-too-large = 該檔案超過 10 MB。請選擇較小的檔案。
-settings-signature-picture-not-picture = Nimbra 無法使用該檔案。請選擇 PNG、JPEG、GIF 或 WebP 圖片。
+settings-signature-picture-not-picture = Mail 無法使用該檔案。請選擇 PNG、JPEG、GIF 或 WebP 圖片。
 settings-signature-picture-too-detailed = 這張圖片用於簽名太過複雜。簡單一點的標誌效果最好。
 settings-signature-picture-not-saved = 無法將圖片保存到這部{ -device }上。
 
@@ -557,37 +543,37 @@ settings-notify = 收到新郵件時通知我
 settings-mute-new-mail = 將新郵件通知設為靜音
 settings-mute-spaces = 將空間設為靜音
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = 已在「{ -notification-settings }」中為 Nimbra 關閉。
+settings-notifications-blocked = 已在「{ -notification-settings }」中為 Mail 關閉。
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = 傳送測試
 settings-notification-testing = 正在等待系統…
 settings-notification-failed = 無法傳送通知。請檢查系統設定。
 settings-guide-ask = 允許新郵件通知
-settings-guide-ask-detail = 你的 { -device } 會詢問是否允許 Nimbra 傳送通知給你。
+settings-guide-ask-detail = 你的 { -device } 會詢問是否允許 Mail 傳送通知給你。
 settings-guide-allow = 請求權限
 settings-guide-prompt = 正在等待權限
 settings-guide-prompt-detail = 在 { -os } 的通知請求中選擇「允許」。
 settings-guide-checking = 正在檢查通知設定…
-settings-guide-bundle = 打開 Nimbra.app 以設定通知。
+settings-guide-bundle = 打開 Mail.app 以設定通知。
 settings-guide-unavailable = 無法存取通知設定
-settings-guide-manual = 打開「系統設定 › 通知 › Nimbra」，然後返回這裡。
-settings-guide-blocked = 此 { -device } 上的 Nimbra 通知已關閉
+settings-guide-manual = 打開「系統設定 › 通知 › Mail」，然後返回這裡。
+settings-guide-blocked = 此 { -device } 上的 Mail 通知已關閉
 settings-guide-still-blocked = 系統設定中的通知仍為關閉
 settings-guide-still-quiet = 系統設定中的橫幅仍為關閉
-settings-guide-allow-detail = 在「系統設定 › 通知 › Nimbra」中開啟「允許通知」。返回這裡進行測試。
+settings-guide-allow-detail = 在「系統設定 › 通知 › Mail」中開啟「允許通知」。返回這裡進行測試。
 settings-guide-quiet = 橫幅已關閉
-settings-guide-banner-detail = 在「系統設定 › 通知 › Nimbra」中選擇「橫幅」或「提示」。返回這裡進行測試。
+settings-guide-banner-detail = 在「系統設定 › 通知 › Mail」中選擇「橫幅」或「提示」。返回這裡進行測試。
 settings-guide-open = 打開系統設定
 settings-guide-check = 再次檢查
 settings-guide-ready = 已允許通知
-settings-guide-sample = 這是來自 Nimbra 的測試通知。
+settings-guide-sample = 這是來自 Mail 的測試通知。
 settings-guide-test-detail = 傳送一則測試橫幅，不會用到你的任何郵件。
 settings-guide-confirm = 你看到測試橫幅了嗎？
 settings-guide-seen = 是，看到了
 settings-guide-not-seen = 否
 settings-guide-done = 通知運作正常
 settings-guide-missing = 檢查專注模式和橫幅設定
-settings-guide-focus = 在控制中心檢查專注模式是否將 Nimbra 靜音。在「系統設定 › 通知 › Nimbra」中選擇「橫幅」或「提示」。然後再試一次。
+settings-guide-focus = 在控制中心檢查專注模式是否將 Mail 靜音。在「系統設定 › 通知 › Mail」中選擇「橫幅」或「提示」。然後再試一次。
 settings-notify-about = 通知範圍
 settings-notify-inbox = 收件匣
 settings-notify-all-folders = 所有資料夾
@@ -600,7 +586,7 @@ settings-badge = 在 App 圖像上顯示標記
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = 在選單列中顯示未讀數量
-settings-menu-bar-count-off = 在「一般」中開啟「在選單列中顯示 Nimbra」後即可使用。
+settings-menu-bar-count-off = 在「一般」中開啟「在選單列中顯示 Mail」後即可使用。
 settings-badge-counts = 標記計數
 settings-badge-spaces = 計入標記的空間
 
@@ -625,7 +611,7 @@ settings-keep-years =
 settings-keep-everything = 全部
 settings-clear = 清除保存在這部{ -device }上的郵件
 settings-clear-detail = 你的郵件會保留在伺服器上，需要時會重新下載。
-settings-clear-detail-contacts = 你的郵件會保留在伺服器上，需要時會重新下載。Nimbra 從 Apple 聯絡人保存的資料也會刪除，並關閉 Apple 聯絡人。
+settings-clear-detail-contacts = 你的郵件會保留在伺服器上，需要時會重新下載。Mail 從 Apple 聯絡人保存的資料也會刪除，並關閉 Apple 聯絡人。
 settings-clear-button = 清除
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = 全部清除
@@ -644,13 +630,13 @@ settings-messages =
        *[other] { $count } 封郵件
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Mail · { $size }
 settings-storage-this-account = 此帳號 · { $size }
 settings-storage-other-accounts = 其他帳號 · { $size }
 settings-storage-other-apps = 其他 App · { $size }
 settings-storage-free = 可用 · { $free }，共 { $total }
 settings-usage-counts = 匿名使用次數統計
-settings-usage-counts-detail = 每次啟動會送出一次計數，附帶 App 和 { -os } 的版本：沒有 ID、沒有地址，也不含任何郵件相關資訊。這能讓我們知道有多少人在使用 Nimbra。
+settings-usage-counts-detail = 每次啟動會送出一次計數，附帶 App 和 { -os } 的版本：沒有 ID、沒有地址，也不含任何郵件相關資訊。這能讓我們知道有多少人在使用 Mail。
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = 磁碟上加密
 settings-fact-encrypted-detail =
@@ -667,7 +653,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = 密碼和登入資訊永遠不會寫入檔案。
 settings-fact-scopes = 只取所需
-settings-fact-scopes-detail = Nimbra 只要求讀取、整理和寄送的權限。永久刪除時才會另外詢問一次。
+settings-fact-scopes-detail = Mail 只要求讀取、整理和寄送的權限。永久刪除時才會另外詢問一次。
 settings-fact-safe = 安全地顯示郵件
 settings-fact-safe-detail = 指令碼永遠不會執行，連結會在你的瀏覽器中打開。遠端圖片可能會讓寄件人知道你打開了郵件，是否載入由你在「設定 › 閱讀」中決定。
 settings-shortcuts-how = 按一下快速鍵即可更改。按 Esc 取消。
@@ -766,7 +752,7 @@ settings-mailbox-use-spam = 用作垃圾郵件
 settings-account-sign-in = 登入
 settings-account-change-servers = 變更伺服器
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = 收件 { $incoming }，寄件 { $outgoing }。變更伺服器或密碼後，Nimbra 會先檢查再儲存。
+settings-account-servers-detail = 收件 { $incoming }，寄件 { $outgoing }。變更伺服器或密碼後，Mail 會先檢查再儲存。
 settings-account-token-detail = 使用 Fastmail 的 API 權杖登入。舊權杖失效時請新增一個。
 settings-account-password-detail = 使用密碼或 API 金鑰登入。
 settings-account-sign-in-microsoft = 在瀏覽器中使用 Microsoft 登入。
@@ -792,10 +778,10 @@ settings-account-clear-detail = 約可釋放 { $size }。郵件仍保留在伺�
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = 正在載入…
-settings-assistants-on = 允許助理使用 Nimbra
+settings-assistants-on = 允許助理使用 Mail
 settings-assistants-on-detail = Claude、Cursor 和其他支援 MCP 的 App 可以存取你在下方允許的帳號。在你為帳號選擇權限等級之前，不會分享任何內容。
 settings-assistants-accounts = 帳號
-settings-assistants-live = 正在使用 Nimbra
+settings-assistants-live = 正在使用 Mail
 settings-assistants-off = 關閉
 settings-assistants-read = 讀取
 settings-assistants-triage = 整理
@@ -805,7 +791,7 @@ settings-assistants-off-detail = 助理無法查看此帳號。
 settings-assistants-read-detail = 助理可以搜尋並閱讀此帳號的郵件和附件。
 settings-assistants-triage-detail = 還可以封存、丟到垃圾桶、加上星號或標籤，以及標示為已讀或未讀。
 settings-assistants-drafts-detail = 還可以撰寫草稿。草稿只會儲存在「草稿」中。
-settings-assistants-send-detail = 還可以要求寄出草稿。Nimbra 會逐封顯示給你確認，只有你同意才會寄出。
+settings-assistants-send-detail = 還可以要求寄出草稿。Mail 會逐封顯示給你確認，只有你同意才會寄出。
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = 這部{ -device }上的檔案
 settings-assistants-files-label = 附加到草稿
@@ -821,15 +807,15 @@ settings-assistants-files-any-warning = 即使是郵件叫它這樣做，助理�
 # The button of the system's folder picker.
 settings-assistants-files-choose = 允許
 settings-assistants-connect-title = 連線助理
-settings-assistants-claude-code = 在終端機中執行一次這個指令，即可將 Nimbra 加入 Claude Code。
+settings-assistants-claude-code = 在終端機中執行一次這個指令，即可將 Mail 加入 Claude Code。
 settings-assistants-copy = 拷貝
 settings-assistants-copied = 已拷貝。請貼到助理要求的位置。
 settings-assistants-connect = 連線
 settings-assistants-disconnect = 中斷連線
-settings-assistants-connected = { $name } 已連線至 Nimbra。
-settings-assistants-not-connected = 將 Nimbra 加入 { $name } 的設定。
+settings-assistants-connected = { $name } 已連線至 Mail。
+settings-assistants-not-connected = 將 Mail 加入 { $name } 的設定。
 settings-assistants-not-installed = 這部電腦尚未設定 { $name }。
-settings-assistants-restart-app = 已連線。重新啟動該 App 即可在其中看到 Nimbra。
+settings-assistants-restart-app = 已連線。重新啟動該 App 即可在其中看到 Mail。
 settings-assistants-removed = 已中斷連線。
 settings-assistants-status-connected = 已連線
 settings-assistants-status-ready = 未連線
@@ -867,9 +853,9 @@ settings-assistants-was-refused = 已拒絕
 settings-assistants-failed = 失敗
 settings-assistants-facts = 隱私權與安全
 settings-assistants-fact-provider-title = 你的郵件會傳送給助理的供應商
-settings-assistants-fact-provider = 助理讀取的郵件會依該供應商的條款處理。Nimbra 絕不會用你的郵件來訓練。
+settings-assistants-fact-provider = 助理讀取的郵件會依該供應商的條款處理。Mail 絕不會用你的郵件來訓練。
 settings-assistants-fact-send-title = 每封郵件都由你核准
-settings-assistants-fact-send = 未經你在 Nimbra 中同意，不會寄出任何郵件；寄出後的幾秒內你仍可還原。
+settings-assistants-fact-send = 未經你在 Mail 中同意，不會寄出任何郵件；寄出後的幾秒內你仍可還原。
 settings-assistants-fact-never-title = 有些事永遠不允許
 settings-assistants-fact-never = 助理永遠無法永久刪除郵件、變更設定，也無法看到你的登入資訊。只有經你同意，它們才能加入或刪除篩選器。
 settings-assistants-fact-injection-title = 郵件可能夾帶指令
@@ -886,7 +872,7 @@ settings-smime-import-prompt = 輸入
 settings-smime-import-button = 輸入
 settings-smime-cancel = 取消
 settings-smime-password = { $file } 的密碼
-settings-smime-password-detail = 輸出該檔案時使用的密碼。Nimbra 會將憑證保存在{ -secrets }中，從不保存檔案或其密碼。
+settings-smime-password-detail = 輸出該檔案時使用的密碼。Mail 會將憑證保存在{ -secrets }中，從不保存檔案或其密碼。
 settings-smime-password-placeholder = 密碼
 settings-smime-issued = 由 { $issuer } 發行，有效期限至 { $date }
 settings-smime-remove = 移除
@@ -895,7 +881,7 @@ settings-smime-remove-detail = 在你重新輸入之前，為它加密的郵件�
 settings-smime-sign = 簽署新郵件
 settings-smime-sign-detail = 收件人可以看到郵件來自你且未經變更。
 settings-smime-encrypt = 加密新郵件
-settings-smime-encrypt-detail = 只有擁有憑證的收件人才能閱讀。收件人寄給你簽署的郵件後，Nimbra 就會有其憑證。
+settings-smime-encrypt-detail = 只有擁有憑證的收件人才能閱讀。收件人寄給你簽署的郵件後，Mail 就會有其憑證。
 settings-smime-unreadable = 無法讀取該檔案。
 settings-smime-wrong-password = 此密碼無法打開檔案。
 settings-smime-no-key = 檔案中有憑證，但沒有私密金鑰。請連同金鑰重新輸出。
@@ -913,7 +899,7 @@ settings-openpgp-import-prompt = 輸入
 settings-openpgp-import-button = 輸入
 settings-openpgp-cancel = 取消
 settings-openpgp-passphrase = { $file } 的密碼片語
-settings-openpgp-passphrase-detail = 此金鑰受密碼片語保護。Nimbra 只會詢問一次，並將金鑰保存在{ -secrets }中，從不保存檔案或其密碼片語。
+settings-openpgp-passphrase-detail = 此金鑰受密碼片語保護。Mail 只會詢問一次，並將金鑰保存在{ -secrets }中，從不保存檔案或其密碼片語。
 settings-openpgp-passphrase-placeholder = 密碼片語
 settings-openpgp-fingerprint = 指紋 { $fingerprint }
 settings-openpgp-details = { $algorithm }，建立於 { $created }
@@ -938,7 +924,7 @@ settings-openpgp-scheme-detail = 此帳號同時有 S/MIME 憑證和 OpenPGP 金
 settings-openpgp-sign = 用 OpenPGP 簽署新郵件
 settings-openpgp-sign-detail = 收件人可以看到郵件來自你且未經變更。
 settings-openpgp-encrypt = 用 OpenPGP 加密新郵件
-settings-openpgp-encrypt-detail = 只有 Nimbra 擁有其 OpenPGP 金鑰的收件人才能閱讀。
+settings-openpgp-encrypt-detail = 只有 Mail 擁有其 OpenPGP 金鑰的收件人才能閱讀。
 settings-openpgp-unreadable = 該檔案不是 OpenPGP 金鑰。
 settings-openpgp-wrong-passphrase = 此密碼片語無法解鎖金鑰。
 settings-openpgp-no-secret = 這是公開金鑰。請輸入私密金鑰，以便簽署和閱讀加密郵件。
@@ -947,10 +933,10 @@ settings-openpgp-unusable = 此金鑰已過期、已被撤銷，或無法使用�
 settings-openpgp-keychain = 無法將金鑰儲存到{ -secrets }。
 settings-openpgp-not-created = 無法建立金鑰：{ $error }
 settings-openpgp-people = 他人的 OpenPGP 金鑰
-settings-openpgp-people-detail = Nimbra 用這些金鑰為寄給他人的郵件加密，並核對他們的簽章。
+settings-openpgp-people-detail = Mail 用這些金鑰為寄給他人的郵件加密，並核對他們的簽章。
 settings-openpgp-people-import-title = 輸入公開金鑰
 settings-openpgp-people-empty = 尚無金鑰
-settings-openpgp-people-empty-detail = 當你輸入金鑰、在撰寫郵件時找到金鑰，或從郵件中加入金鑰時，Nimbra 會加入它。
+settings-openpgp-people-empty-detail = 當你輸入金鑰、在撰寫郵件時找到金鑰，或從郵件中加入金鑰時，Mail 會加入它。
 settings-openpgp-people-added =
     { $count ->
        *[other] 已加入 { $count } 把金鑰。
@@ -969,7 +955,7 @@ settings-openpgp-verify-ask = 與 { $address } 核對此指紋
 settings-openpgp-verify-detail = 請對方當面或在通話中把他們的指紋唸給你聽。只有每一組都相符時，才標示為已驗證。
 settings-openpgp-mark-verified = 標示為已驗證
 settings-openpgp-remove-key-ask = 要移除 { $address } 的金鑰嗎？
-settings-openpgp-remove-key-detail = 在 Nimbra 再次擁有對方的金鑰之前，無法加密寄給 { $address } 的郵件。
+settings-openpgp-remove-key-detail = 在 Mail 再次擁有對方的金鑰之前，無法加密寄給 { $address } 的郵件。
 settings-notes = 備註
 settings-row-notes = 在列表中顯示備註
 settings-row-notes-detail = 在列表中每封郵件下方顯示其備註。
@@ -980,7 +966,7 @@ settings-note-color-detail = 用於列表和已開啟郵件中的備註。
 settings-filters-what = 在新郵件送達時加以整理。
 settings-filters-none = 沒有篩選器
 settings-filters-how = 若要建立篩選器，請在郵件的 ⋯ 選單中選擇「篩選類似郵件」，或選擇「新增篩選器」。
-settings-filters-when = 篩選器會自動整理新郵件。Nimbra 關閉期間收到的郵件會在下次啟動 Nimbra 時整理。篩選器儲存在這台電腦上。
+settings-filters-when = 篩選器會自動整理新郵件。Mail 關閉期間收到的郵件會在下次啟動 Mail 時整理。篩選器儲存在這台電腦上。
 settings-filter-new = 新增篩選器
 settings-filter-edit = 編輯篩選器
 settings-filter-edit-button = 編輯

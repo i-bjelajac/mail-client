@@ -102,7 +102,7 @@ mod unix {
             );
         }
         if UnixStream::connect(path).is_ok() {
-            anyhow::bail!("another Nimbra is already listening there");
+            anyhow::bail!("another Mail is already listening there");
         }
         let _ = std::fs::remove_file(path);
         // Closed to others before it takes its name: bound under a short name of this
@@ -362,7 +362,7 @@ mod windows_pipe {
             let security = Security(only_this_user()?);
             // The first instance, so another program can't have made the pipe first.
             let first = make(&name, &security, true)
-                .context("another Nimbra is already listening for assistants")?;
+                .context("another Mail is already listening for assistants")?;
             Ok(Listener {
                 name,
                 security,

@@ -30,14 +30,14 @@ To build the Mac app:
 
 ```sh
 ./scripts/bundle-macos.sh
-open target/bundle/Nimbra.app
+open target/bundle/Mail.app
 ```
 
-This builds the release binary and wraps it in `Nimbra.app` with the app icon. It needs Xcode 26 or newer. The script signs the app with your Developer ID or Apple Development certificate if one is in the keychain (override with `NIMBRA_SIGN_IDENTITY`). Signing matters for day-to-day use: macOS ties Keychain permission to the app's signature, so an unsigned build asks for the Keychain after every rebuild. For development, `./scripts/run-dev.sh` builds, signs and runs the debug binary the same way.
+This builds the release binary and wraps it in `Mail.app` with the app icon. It needs Xcode 26 or newer. The script signs the app with your Developer ID or Apple Development certificate if one is in the keychain (override with `NIMBRA_SIGN_IDENTITY`). Signing matters for day-to-day use: macOS ties Keychain permission to the app's signature, so an unsigned build asks for the Keychain after every rebuild. For development, `./scripts/run-dev.sh` builds, signs and runs the debug binary the same way.
 
 GPUI is built with the `runtime_shaders` feature, so Xcode's Metal toolchain is not required.
 
-Apple Contacts works only from the bundled, signed `Nimbra.app`: macOS asks for Contacts only on behalf of an app whose Info.plist has `NSContactsUsageDescription`, and the hardened runtime needs the `com.apple.security.personal-information.addressbook` entitlement (`scripts/entitlements.plist`, applied by `scripts/sign-macos.sh`). A bare `cargo run` binary has neither, so Settings shows Apple Contacts as not available on this Mac, as it does on Linux.
+Apple Contacts works only from the bundled, signed `Mail.app`: macOS asks for Contacts only on behalf of an app whose Info.plist has `NSContactsUsageDescription`, and the hardened runtime needs the `com.apple.security.personal-information.addressbook` entitlement (`scripts/entitlements.plist`, applied by `scripts/sign-macos.sh`). A bare `cargo run` binary has neither, so Settings shows Apple Contacts as not available on this Mac, as it does on Linux.
 
 New-mail notifications show the sender's picture in place of the app's icon, as in Messages, only in a build signed with the Communication Notifications entitlement. That entitlement comes from a provisioning profile: in the Apple Developer portal, turn on Communication Notifications for the `com.riangle.nimbra` App ID, make a Developer ID provisioning profile for it, and point `NIMBRA_PROVISIONING_PROFILE` at the downloaded `.provisionprofile` when running `scripts/bundle-macos.sh` (or `scripts/sign-macos.sh`). The script embeds it and adds the entitlement. Without it the picture shows beside the notification's text instead.
 
@@ -91,21 +91,21 @@ modules, brought in by name in `src/main.rs`. Changes to how mail is fetched, ke
 - `src/wallpaper.rs`, `src/wallpaper_windows.rs`, `src/blur.rs`: the sidebar's glass (see [Sidebar glass](#sidebar-glass))
 - `src/ui.rs`, `src/input.rs`: shared building blocks and the text field
 - `src/i18n.rs`, `locales/`: the languages Nimbra speaks: every word the app shows is a Fluent message in `locales/<id>/` (English in `en-US`), drawn with `t!("key")`; `build.rs` builds the files in (see [Translations](../CONTRIBUTING.md#translations))
-- `assets/`: the app icon, bundled Geist fonts (with italics) and Instrument Serif (only for Inbox zero's Classic look) (OFL), the wordmark outlined from Instrument Serif and Lucide-style icons
+- `assets/`: the app icon, bundled Geist fonts (Geist Mono for times and keys; Geist, with italics, only where the system font is not used: everywhere but macOS) and Instrument Serif (only for Inbox zero's Classic look) (OFL), the wordmark outlined from Instrument Serif and Lucide-style icons
 
 Code that differs between macOS, Windows and other systems sits behind one module per capability; see [Platforms](platforms.md).
 
 ## Sidebar glass
 
+The glass is off: `display_prefs::SIDEBAR_GLASS` is `false`, so the sidebar is flat, a touch darker than the window (`theme::beside`). What follows is how it works when that is `true`.
+
 The sidebar is glass over the desktop picture. `src/wallpaper.rs` puts a native layer with the desktop picture, blurred, under the app's drawing, placed where the picture is on screen, so the glass shows the desktop and never another app's window; macOS moves it with the window, so it never lags. Under it, `src/blur.rs` still asks the window server for a backdrop blur, because GPUI's own blurred window mode did not blur on macOS 27. That call is a private API: fine for now, but a risk for App Store review. On Linux a Wayland window can't know where it is on the screen, so the desktop blurs what is behind the sidebar (`ext-background-effect-v1`, or KDE's older protocol); on X11, or where the desktop has no blur or it is off, the sidebar is solid. On Windows the window is opaque, and `src/wallpaper_windows.rs` draws the glass itself: each monitor's desktop picture, blurred once and small, laid faintly over the sidebar's colour where the picture is on screen, and drawn again as the window moves.
 
 ## App icon
 
-The icon source is `assets/AppIcon.icon`, an Icon Composer document (layers plus `icon.json`); the same file works for iOS. It is designed in Figma (🎨 Brand · App icon), as "Icon 1 · Square · Light" and "· Dark", each built from the AppIcon/Fill, Glow, Corona, Eclipse and Flap components. Every layer is a full 1024×1024 picture with its colours and its shading in it, so no layer is glass: Icon Composer only gives the icon the system's shape, edge and shadow.
+The icon source is `assets/AppIcon.icon`, an Icon Composer document (`envelope.svg` plus `icon.json`); the same file works for iOS. It is a plain envelope on a gradient: white on violet in Default, lavender on near-black in Dark, and in Clear and Tinted the envelope alone, in white. Nothing in it is glass: Icon Composer only gives the icon the system's shape, edge and shadow.
 
-`icon.json` gives it all of macOS's appearances. Default is the light icon (a soft lavender backdrop, the flap in ink) and Dark the violet one with the lavender flap: a layer that differs in Dark has a `-dark` twin (`flap-dark.png`, `backdrop-dark.png` and so on) shown only there. Clear and Tinted show only the mark: the flap and the corona around the disc, in white.
-
-To take a new design from Figma, export each layer as a 1024 px PNG with its transparency (`backdrop`, `glow`, `corona`, `eclipse`, `flap`) into `default-light/` and `default-dark/`, and each alternate as `<key>.png` (1024 px, square), then run `scripts/app-icons.py --import <folder>`. Without `--import` it writes `icon.json` and renders the default's pictures again: the Dock's (below), Settings › About's `assets/app-icon.png` and `app-icon-dark.png` (192 px), `assets/windows/nimbra.ico` and the listings' `.github/assets/app-icon-512.png`. It needs Xcode's Icon Composer and ImageMagick. Then run `scripts/linux-icons.sh` for Linux.
+Its shape and colours are set at the top of `scripts/app-icons.py`. Change them there and run the script: it writes the document and renders the Dock's pictures (below), Settings › About's `assets/app-icon.png` and `app-icon-dark.png` (192 px), the small ones the search panel, the Linux tray and the sidebar's Settings row use (`assets/app-icon-36.png` and `app-icon-56.png`, and `-dark`), `assets/windows/nimbra.ico`, the README's `.github/assets/icon-light.png` and `icon-dark.png` (256 px) and the listings' `.github/assets/app-icon-512.png`. It needs Xcode's Icon Composer and ImageMagick. Then run `scripts/linux-icons.sh` for Linux. The menu bar's icon, `assets/tray-macos.png`, is the envelope alone in black (48 by 36 px, shown at half that), which macOS colours; the script does not make it.
 
 Render a preview from the command line (`--rendition` takes `Default`, `Dark`, `ClearLight`, `ClearDark`, `TintedLight` or `TintedDark`):
 
@@ -115,11 +115,9 @@ Render a preview from the command line (`--rendition` takes `Default`, `Dark`, `
   --platform macOS --rendition Default --width 512 --height 512 --scale 1
 ```
 
-The search panel, the Linux tray and the sidebar's Settings row use flat icons, without the system's glass, which is noise that small: `assets/app-icon-36.png` and `app-icon-56.png` (and `-dark`), the Figma boards exported as PNG, cut to the icon's shape and shrunk smoothly. The README shows `.github/assets/icon-light.png` and `icon-dark.png`, exported from Figma the same way at 256 px.
+### Light, dark or automatic
 
-### Alternate icons
-
-Settings › Appearance › App Icon offers fourteen alternates beside the default (`src/app_icon.rs`). They are designed in Figma (🎨 Brand · App icon › Alternate app icons), each a single 1024 px picture, and rendered to `assets/app-icons/<key>.png` (512 px, the icon 412 px in the middle, the Dock's margin around it) by `scripts/app-icons.py --import`, which puts each picture in a throwaway Icon Composer document so it gets the system's shape and edge. The pictures are not kept in the repository: export them again to render the alternates again. A picked icon is set as the Dock icon while the app runs. While it is closed, the Dock tile plug-in (`macos/DockTile`, built into `Contents/PlugIns` by `scripts/bundle-macos.sh` and signed before the app) shows it: it reads the choice from the app's preferences (`DockIcon`) and the picture from `Contents/Resources/AppIcons`, and the app tells it of a change with a distributed notification. Finder still shows the bundle's own icon. A Dock that ran before the plug-in was installed may need `killall Dock` to load it.
+Settings › Appearance › App Icon offers the icon following the system's style, or always in its light or its dark look (`src/app_icon.rs`). The two looks are `assets/app-icons/nimbra-light.png` and `nimbra-dark.png` (512 px, the icon 412 px in the middle, the Dock's margin around it), rendered by `scripts/app-icons.py`. A picked icon is set as the Dock icon while the app runs. While it is closed, the Dock tile plug-in (`macos/DockTile`, built into `Contents/PlugIns` by `scripts/bundle-macos.sh` and signed before the app) shows it: it reads the choice from the app's preferences (`DockIcon`) and the picture from `Contents/Resources/AppIcons`, and the app tells it of a change with a distributed notification. Finder still shows the bundle's own icon. A Dock that ran before the plug-in was installed may need `killall Dock` to load it.
 
 ## Desktop widgets
 

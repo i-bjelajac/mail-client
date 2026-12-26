@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Wysyłanie…
-sending-recovery-incomplete = Nimbra nie mogła sprawdzić wszystkich oczekujących wiadomości. Zanim wyślesz ponownie, zajrzyj do folderów Wysłane i Wersje robocze.
+sending-recovery-incomplete = Mail nie mógł sprawdzić wszystkich oczekujących wiadomości. Zanim wyślesz ponownie, zajrzyj do folderów Wysłane i Wersje robocze.
 sending-sent = Wiadomość wysłana.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Wysłano oczekującą wiadomość „{ $subject }”.
@@ -72,7 +72,7 @@ sending-called-back =
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Wiadomość
 sending-quoted-subject = Wiadomość „{ $subject }”
-sending-quit-writing = { $what } była w trakcie pisania, gdy Nimbra została zamknięta.
-sending-quit-unscheduled = { $what } nie została zaplanowana przed zamknięciem Nimbry.
+sending-quit-writing = { $what } była w trakcie pisania, gdy Mail został zamknięty.
+sending-quit-unscheduled = { $what } nie została zaplanowana przed zamknięciem Maila.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Jest zapisana lokalnie i trafi do wersji roboczych, gdy serwer odpowie.

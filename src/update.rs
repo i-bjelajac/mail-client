@@ -1,6 +1,6 @@
 //! Nimbra's own updates. A release build checks `nimbra.me/releases/latest.json` a minute
 //! after it opens and then every few hours. When there is a newer version it downloads the
-//! disk image, checks it, and keeps the new Nimbra.app ready in its caches; the sidebar then
+//! disk image, checks it, and keeps the new Mail.app ready in its caches; the sidebar then
 //! offers a restart, and the new app takes the old one's place when Nimbra quits.
 //!
 //! Nothing in the manifest is trusted on its own. The disk image must match its SHA-256,
@@ -232,11 +232,11 @@ pub enum Found {
     Available(String),
 }
 
-/// The installed Nimbra.app this process runs from.
+/// The installed Mail.app this process runs from.
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
 pub fn bundle() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?.canonicalize().ok()?;
-    // …/Nimbra.app/Contents/MacOS/nimbra
+    // …/Mail.app/Contents/MacOS/nimbra
     let app = exe.parent()?.parent()?.parent()?.to_path_buf();
     (app.extension().is_some_and(|e| e == "app")).then_some(app)
 }
@@ -250,7 +250,7 @@ fn work_dir() -> Option<PathBuf> {
 /// The new app, once it is downloaded and checked.
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
 fn staged_app() -> Option<PathBuf> {
-    Some(work_dir()?.join("Nimbra.app"))
+    Some(work_dir()?.join("Mail.app"))
 }
 
 /// The version waiting in the caches, if one is (and it is newer than this one).
@@ -261,10 +261,10 @@ pub fn staged() -> Option<String> {
 
 /// The version of the app waiting in `work`, if it is newer than this one. Only an app that
 /// passed every check is there by that name (`promote`); one cut short by a quit or crash
-/// is still `Nimbra.app.partial`, and never counts.
+/// is still `Mail.app.partial`, and never counts.
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
 fn staged_in(work: &Path) -> Option<String> {
-    let version = version_of(&work.join("Nimbra.app"))?;
+    let version = version_of(&work.join("Mail.app"))?;
     newer(&version, env!("CARGO_PKG_VERSION")).then_some(version)
 }
 
@@ -544,10 +544,10 @@ fn fetch_and_unpack(
     // Copied and checked under another name: only once every check has passed is it the
     // app ready to install (`promote`), so a quit or crash on the way leaves nothing that
     // counts as ready (`staged`).
-    let staged = work.join("Nimbra.app.partial");
+    let staged = work.join("Mail.app.partial");
     let _ = std::fs::remove_dir_all(&staged);
     let copied = run(Command::new("/usr/bin/ditto")
-        .arg(mount.join("Nimbra.app"))
+        .arg(mount.join("Mail.app"))
         .arg(&staged));
     let _ = run(Command::new("/usr/bin/hdiutil")
         .args(["detach", "-quiet", "-force"])
@@ -579,7 +579,7 @@ fn fetch_and_unpack(
         .args(["-d", "-r", "com.apple.quarantine"])
         .arg(&staged))
     .with_context(|| t!("system-update-error-quarantine"))?;
-    promote(&staged, &work.join("Nimbra.app"))
+    promote(&staged, &work.join("Mail.app"))
 }
 
 /// The version in an app's Info.plist.
@@ -822,12 +822,12 @@ mod tests {
     fn an_update_cut_short_before_its_checks_is_never_ready() {
         let work = work("cut-short");
         // Copied, or half copied, when the app quit: its checks never ran.
-        app(&work.join("Nimbra.app.partial"), "999.0.0");
+        app(&work.join("Mail.app.partial"), "999.0.0");
         assert_eq!(staged_in(&work), None);
         // Checked: now it is the one ready.
-        promote(&work.join("Nimbra.app.partial"), &work.join("Nimbra.app")).unwrap();
+        promote(&work.join("Mail.app.partial"), &work.join("Mail.app")).unwrap();
         assert_eq!(staged_in(&work).as_deref(), Some("999.0.0"));
-        assert!(!work.join("Nimbra.app.partial").exists());
+        assert!(!work.join("Mail.app.partial").exists());
         let _ = std::fs::remove_dir_all(&work);
     }
 
@@ -835,9 +835,9 @@ mod tests {
     #[test]
     fn a_checked_update_takes_the_place_of_one_ready_before() {
         let work = work("replaced");
-        app(&work.join("Nimbra.app"), "998.0.0");
-        app(&work.join("Nimbra.app.partial"), "999.0.0");
-        promote(&work.join("Nimbra.app.partial"), &work.join("Nimbra.app")).unwrap();
+        app(&work.join("Mail.app"), "998.0.0");
+        app(&work.join("Mail.app.partial"), "999.0.0");
+        promote(&work.join("Mail.app.partial"), &work.join("Mail.app")).unwrap();
         assert_eq!(staged_in(&work).as_deref(), Some("999.0.0"));
         let _ = std::fs::remove_dir_all(&work);
     }

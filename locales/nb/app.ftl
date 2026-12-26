@@ -8,20 +8,20 @@ app-settings-window = Innstillinger
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra kunne ikke lese påloggingen din fra { -secrets }. Ingenting ble slettet, og du er fortsatt pålogget. Prøv igjen, og gi tilgang hvis { $os ->
+app-keychain-refused = Mail kunne ikke lese påloggingen din fra { -secrets }. Ingenting ble slettet, og du er fortsatt pålogget. Prøv igjen, og gi tilgang hvis { $os ->
         [linux] skrivebordet
        *[other] { -os }
     } spør.
 app-keychain-waiting = { $os ->
         [linux] Skrivebordet
        *[other] { -os }
-    } ber kanskje om passordet ditt eller om tillatelse, kanskje bak et annet vindu. Nimbra fortsetter så snart den har fått svar.
-app-store-unavailable = Nimbra kunne ikke åpne det som er lagret på denne { -device }. Ingenting ble slettet. Gi tilgang til { $os ->
+    } ber kanskje om passordet ditt eller om tillatelse, kanskje bak et annet vindu. Mail fortsetter så snart den har fått svar.
+app-store-unavailable = Mail kunne ikke åpne det som er lagret på denne { -device }. Ingenting ble slettet. Gi tilgang til { $os ->
         [macos] nøkkelringen
         [windows] Legitimasjonsbehandling
        *[linux] nøkkelringen
-    } og åpne Nimbra på nytt.
-app-keyring-unavailable = Nimbra kan ikke lagre eller lese påloggingen din: nøkkelringen startet ikke. Installer eller start en som tilbyr Secret Service, for eksempel GNOME Keyring, KWallet eller KeePassXC, og prøv igjen.
+    } og åpne Mail på nytt.
+app-keyring-unavailable = Mail kan ikke lagre eller lese påloggingen din: nøkkelringen startet ikke. Installer eller start en som tilbyr Secret Service, for eksempel GNOME Keyring, KWallet eller KeePassXC, og prøv igjen.
 
 ## Mailbox names, as titles.
 
@@ -62,7 +62,7 @@ app-list-changed = Listen endret seg i mellomtiden, så ingenting ble gjort.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Påloggingen for { $whose } er utløpt. Bytt til den for å koble til igjen.
 app-another-sign-in-expired = Påloggingen for en annen konto er utløpt. Bytt til den for å koble til igjen.
-app-portable-unguarded = Nimbra klarte ikke å gjøre mappene sine på denne disken private. Andre som bruker denne PC-en, kan åpne og endre dem.
+app-portable-unguarded = Mail klarte ikke å gjøre mappene sine på denne disken private. Andre som bruker denne PC-en, kan åpne og endre dem.
 app-microsoft-expired = Microsoft-påloggingen din er utløpt. Logg på igjen for å fortsette.
 app-password-refused = Tjeneren godtar ikke lenger passordet til denne kontoen. Logg på igjen for å fortsette.
 app-token-refused = Tjeneren godtar ikke lenger API-tokenet til denne kontoen. Logg på igjen for å fortsette.
@@ -79,7 +79,7 @@ app-delete-forever-body = De slettes fra tjeneren for godt. Dette kan ikke angre
 app-delete-forever = Slett permanent
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Tillat { $name }?
-app-allow-assistant-body = { $name } vil bruke Nimbras assistentverktøy. Den når bare kontoene du slår på i Innstillinger › Assistenter MCP, og Nimbra spør deg før noe sendes. E-post den leser, går til assistentens leverandør.
+app-allow-assistant-body = { $name } vil bruke Mails assistentverktøy. Den når bare kontoene du slår på i Innstillinger › Assistenter MCP, og Mail spør deg før noe sendes. E-post den leser, går til assistentens leverandør.
 app-allow-assistant = Tillat
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Sende for { $name }?
@@ -100,7 +100,7 @@ app-assistant-filter-body = { $name } vil legge til dette filteret i { $account 
 app-assistant-filter-delete-title = La { $name } slette et filter?
 app-assistant-filter-delete-body = { $name } vil slette dette filteret fra { $account }. E-post det allerede har sortert, blir der den er.
 app-full-access-title = Én tillatelse til
-app-full-access-body = Permanent sletting krever full e-posttilgang fra Google, som Nimbra ikke ber om før det trengs. Google åpnes i nettleseren slik at du kan gi tillatelse; ingenting slettes før du gjør det.
+app-full-access-body = Permanent sletting krever full e-posttilgang fra Google, som Mail ikke ber om før det trengs. Google åpnes i nettleseren slik at du kan gi tillatelse; ingenting slettes før du gjør det.
 app-full-access-continue = Fortsett i nettleseren
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -143,7 +143,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Logg på igjen
 app-status-sign-in = Logg på
-app-status-microsoft-ended = Microsoft avsluttet påloggingen for denne kontoen. Nimbra åpner Microsoft i nettleseren så du kan logge på igjen.
+app-status-microsoft-ended = Microsoft avsluttet påloggingen for denne kontoen. Mail åpner Microsoft i nettleseren så du kan logge på igjen.
 app-status-waiting-microsoft = Venter på Microsoft
 app-status-waiting-google = Venter på Google
 app-status-finish-in-browser = Fullfør påloggingen i nettleseren, og kom så tilbake hit.
@@ -154,7 +154,7 @@ app-status-own-servers = E-posttjeneren godtar ikke lenger passordet til denne k
 app-status-connect = Koble til innboksen din
 app-status-first-gmail = Legg til Gmail med et app-passord fra Google-kontoen din, eller en hvilken som helst annen adresse. E-posten din blir på denne { -device }, kryptert.
 app-status-add-gmail = Legg til Gmail
-app-status-google = Nimbra åpner Google i nettleseren for pålogging. Den kan lese og arkivere e-posten din og sende det du skriver. Før e-post slettes permanent, ber Google deg om tillatelse.
+app-status-google = Mail åpner Google i nettleseren for pålogging. Den kan lese og arkivere e-posten din og sende det du skriver. Før e-post slettes permanent, ber Google deg om tillatelse.
 app-status-connect-gmail = Koble til Gmail
 app-status-failed = Noe gikk galt
 app-status-try-again = Prøv igjen
@@ -165,7 +165,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Henter innboksen din
 app-status-few-seconds = Dette tar noen sekunder.
-app-welcome-private = Nimbra logger på hos leverandøren din. E-posten din blir på denne { -device }, kryptert.
+app-welcome-private = Mail logger på hos leverandøren din. E-posten din blir på denne { -device }, kryptert.
 app-status-other-address = Bruk en annen adresse
 app-google-before = Logget på med Google før?
 app-use-google-sign-in = Bruk Google-pålogging
@@ -207,8 +207,8 @@ app-diagnostics-body =
 
 app-contacts-about = Foreslår adresser, finner personer i søk og viser bildene deres, fra kontaktene på denne Macen. Ingenting sendes noe sted.
 app-contacts-restricted = Apple Kontakter er ikke tilgjengelig på denne Macen.
-app-contacts-denied = Nimbra har ikke lov til å lese kontaktene dine. Du kan gi tillatelse i Systeminnstillinger.
-app-contacts-not-asked = Nimbra trenger tillatelsen din for å lese kontaktene dine.
+app-contacts-denied = Mail har ikke lov til å lese kontaktene dine. Du kan gi tillatelse i Systeminnstillinger.
+app-contacts-not-asked = Mail trenger tillatelsen din for å lese kontaktene dine.
 app-contacts-waiting = Venter på at macOS skal be deg om tilgang.
 app-contacts-not-read = Kontaktene dine kunne ikke leses.
 app-contacts-reading = Leser kontaktene dine.
@@ -256,8 +256,8 @@ app-downloads = Nedlastinger
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = E-posttjeneren bruker litt tid på å svare: en stor postboks kan ta noen minutter første gang. Nimbra fortsetter å prøve av seg selv; du trenger ikke gjøre noe.
-app-loading-rate-limited = E-posttjenesten ba Nimbra om å roe ned et øyeblikk. Den fortsetter å prøve av seg selv; du trenger ikke gjøre noe.
+app-loading-slow = E-posttjeneren bruker litt tid på å svare: en stor postboks kan ta noen minutter første gang. Mail fortsetter å prøve av seg selv; du trenger ikke gjøre noe.
+app-loading-rate-limited = E-posttjenesten ba Mail om å roe ned et øyeblikk. Den fortsetter å prøve av seg selv; du trenger ikke gjøre noe.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -268,7 +268,7 @@ app-cooldown-left = Prøver igjen om { $time }
 app-cooldown-now = Prøver igjen…
 # The notification when that starts.
 app-cooldown-title = Synkronisering satt på pause
-app-cooldown-body = { $account } har nådd grensen til e-posttjenesten sin. Nimbra prøver igjen av seg selv om { $time }.
+app-cooldown-body = { $account } har nådd grensen til e-posttjenesten sin. Mail prøver igjen av seg selv om { $time }.
 
 ## For screen readers: the main window's panes.
 

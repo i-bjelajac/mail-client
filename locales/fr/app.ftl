@@ -8,20 +8,20 @@ app-settings-window = Réglages
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra n’a pas pu lire votre connexion dans { -secrets }. Rien n’a été supprimé et votre session reste ouverte. Réessayez, et autorisez l’accès si { $os ->
+app-keychain-refused = Mail n’a pas pu lire votre connexion dans { -secrets }. Rien n’a été supprimé et votre session reste ouverte. Réessayez, et autorisez l’accès si { $os ->
         [linux] votre bureau
        *[other] { -os }
     } vous le demande.
 app-keychain-waiting = { $os ->
         [linux] Votre bureau
        *[other] { -os }
-    } vous demande peut-être votre mot de passe ou une autorisation, parfois derrière une autre fenêtre. Nimbra continue dès qu’il a une réponse.
-app-store-unavailable = Nimbra n’a pas pu ouvrir ce qu’il conserve sur votre { -device }. Rien n’a été supprimé. Autorisez l’accès { $os ->
+    } vous demande peut-être votre mot de passe ou une autorisation, parfois derrière une autre fenêtre. Mail continue dès qu’il a une réponse.
+app-store-unavailable = Mail n’a pas pu ouvrir ce qu’il conserve sur votre { -device }. Rien n’a été supprimé. Autorisez l’accès { $os ->
         [macos] au trousseau
         [windows] au Gestionnaire d’identification
        *[linux] au trousseau de connexion
-    } et rouvrez Nimbra.
-app-keyring-unavailable = Nimbra ne peut ni enregistrer ni lire votre connexion : le trousseau de connexion n’a pas démarré. Installez ou démarrez un trousseau qui offre le Secret Service, comme GNOME Keyring, KWallet ou KeePassXC, puis réessayez.
+    } et rouvrez Mail.
+app-keyring-unavailable = Mail ne peut ni enregistrer ni lire votre connexion : le trousseau de connexion n’a pas démarré. Installez ou démarrez un trousseau qui offre le Secret Service, comme GNOME Keyring, KWallet ou KeePassXC, puis réessayez.
 
 ## Mailbox names, as titles.
 
@@ -64,7 +64,7 @@ app-list-changed = La liste a changé entre-temps, rien n’a donc été fait.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = La connexion de { $whose } a expiré. Passez à ce compte pour vous reconnecter.
 app-another-sign-in-expired = La connexion d’un autre compte a expiré. Passez à ce compte pour vous reconnecter.
-app-portable-unguarded = Nimbra n’a pas pu rendre ses dossiers privés sur ce lecteur. Les autres personnes qui utilisent ce PC peuvent les ouvrir et les modifier.
+app-portable-unguarded = Mail n’a pas pu rendre ses dossiers privés sur ce lecteur. Les autres personnes qui utilisent ce PC peuvent les ouvrir et les modifier.
 app-microsoft-expired = Votre connexion Microsoft a expiré. Reconnectez-vous pour continuer.
 app-password-refused = Le serveur n’accepte plus le mot de passe de ce compte. Reconnectez-vous pour continuer.
 app-token-refused = Le serveur n’accepte plus le jeton d’API de ce compte. Reconnectez-vous pour continuer.
@@ -81,7 +81,7 @@ app-delete-forever-body = Elles sont supprimées du serveur pour de bon. Cette a
 app-delete-forever = Supprimer définitivement
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Autoriser { $name } ?
-app-allow-assistant-body = { $name } souhaite utiliser les outils d’assistant de Nimbra. Il ne peut accéder qu’aux comptes que vous activez dans Réglages › Assistants MCP, et Nimbra vous demande avant tout envoi. Le courrier qu’il lit est transmis au fournisseur de cet assistant.
+app-allow-assistant-body = { $name } souhaite utiliser les outils d’assistant de Mail. Il ne peut accéder qu’aux comptes que vous activez dans Réglages › Assistants MCP, et Mail vous demande avant tout envoi. Le courrier qu’il lit est transmis au fournisseur de cet assistant.
 app-allow-assistant = Autoriser
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Envoyer pour { $name } ?
@@ -102,7 +102,7 @@ app-assistant-filter-body = { $name } souhaite ajouter ce filtre à { $account }
 app-assistant-filter-delete-title = Autoriser { $name } à supprimer un filtre ?
 app-assistant-filter-delete-body = { $name } souhaite supprimer ce filtre de { $account }. Les e-mails déjà triés restent où ils sont.
 app-full-access-title = Une autorisation de plus
-app-full-access-body = La suppression définitive demande l’accès complet de Google à votre courrier, que Nimbra ne demande qu’en cas de besoin. Google s’ouvre dans votre navigateur pour l’autoriser ; rien n’est supprimé avant votre accord.
+app-full-access-body = La suppression définitive demande l’accès complet de Google à votre courrier, que Mail ne demande qu’en cas de besoin. Google s’ouvre dans votre navigateur pour l’autoriser ; rien n’est supprimé avant votre accord.
 app-full-access-continue = Continuer dans le navigateur
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -145,7 +145,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Se reconnecter
 app-status-sign-in = Se connecter
-app-status-microsoft-ended = Microsoft a mis fin à la connexion de ce compte. Nimbra ouvre Microsoft dans votre navigateur pour vous reconnecter.
+app-status-microsoft-ended = Microsoft a mis fin à la connexion de ce compte. Mail ouvre Microsoft dans votre navigateur pour vous reconnecter.
 app-status-waiting-microsoft = En attente de Microsoft
 app-status-waiting-google = En attente de Google
 app-status-finish-in-browser = Terminez la connexion dans votre navigateur, puis revenez ici.
@@ -156,7 +156,7 @@ app-status-own-servers = Le serveur de messagerie n’accepte plus le mot de pas
 app-status-connect = Connectez votre boîte de réception
 app-status-first-gmail = Ajoutez Gmail avec un mot de passe d’application de votre compte Google, ou toute autre adresse. Votre courrier reste sur votre { -device }, chiffré.
 app-status-add-gmail = Ajouter Gmail
-app-status-google = Nimbra ouvre Google dans votre navigateur pour vous connecter. Il peut lire et archiver votre courrier, et envoyer ce que vous écrivez. Avant de supprimer définitivement des messages, il demande d’abord votre autorisation à Google.
+app-status-google = Mail ouvre Google dans votre navigateur pour vous connecter. Il peut lire et archiver votre courrier, et envoyer ce que vous écrivez. Avant de supprimer définitivement des messages, il demande d’abord votre autorisation à Google.
 app-status-connect-gmail = Connecter Gmail
 app-status-failed = Un problème est survenu
 app-status-try-again = Réessayer
@@ -167,7 +167,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Récupération de votre boîte de réception
 app-status-few-seconds = Cela prend quelques secondes.
-app-welcome-private = Nimbra se connecte auprès de votre fournisseur. Votre courrier reste sur votre { -device }, chiffré.
+app-welcome-private = Mail se connecte auprès de votre fournisseur. Votre courrier reste sur votre { -device }, chiffré.
 app-status-other-address = Utiliser une autre adresse
 app-google-before = Déjà connecté avec Google ?
 app-use-google-sign-in = Se connecter avec Google
@@ -209,8 +209,8 @@ app-diagnostics-body =
 
 app-contacts-about = Suggère des adresses, trouve des personnes dans la recherche et affiche leurs photos, à partir des contacts de ce Mac. Rien n’est envoyé nulle part.
 app-contacts-restricted = Contacts Apple n’est pas disponible sur ce Mac.
-app-contacts-denied = Nimbra n’est pas autorisé à lire vos contacts. Vous pouvez l’autoriser dans Réglages Système.
-app-contacts-not-asked = Nimbra a besoin de votre autorisation pour lire vos contacts.
+app-contacts-denied = Mail n’est pas autorisé à lire vos contacts. Vous pouvez l’autoriser dans Réglages Système.
+app-contacts-not-asked = Mail a besoin de votre autorisation pour lire vos contacts.
 app-contacts-waiting = En attente de la demande d’accès de macOS.
 app-contacts-not-read = Vos contacts n’ont pas pu être lus.
 app-contacts-reading = Lecture de vos contacts.
@@ -258,8 +258,8 @@ app-downloads = Téléchargements
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Le serveur de messagerie met du temps à répondre : une grande boîte peut prendre quelques minutes la première fois. Nimbra continue d’essayer de lui-même ; vous n’avez rien à faire.
-app-loading-rate-limited = Le service de messagerie a demandé à Nimbra de ralentir un instant. Il continue d’essayer de lui-même ; vous n’avez rien à faire.
+app-loading-slow = Le serveur de messagerie met du temps à répondre : une grande boîte peut prendre quelques minutes la première fois. Mail continue d’essayer de lui-même ; vous n’avez rien à faire.
+app-loading-rate-limited = Le service de messagerie a demandé à Mail de ralentir un instant. Il continue d’essayer de lui-même ; vous n’avez rien à faire.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -270,7 +270,7 @@ app-cooldown-left = Nouvel essai dans { $time }
 app-cooldown-now = Nouvel essai…
 # The notification when that starts.
 app-cooldown-title = Synchronisation suspendue
-app-cooldown-body = { $account } a atteint la limite de son service de messagerie. Nimbra réessaie de lui-même dans { $time }.
+app-cooldown-body = { $account } a atteint la limite de son service de messagerie. Mail réessaie de lui-même dans { $time }.
 
 ## For screen readers: the main window's panes.
 

@@ -25,8 +25,8 @@ icon_size = 128
 text_size = 13
 arrange_by = None
 icon_locations = {
-    "Nimbra.app": (165, 190),
+    "Mail.app": (165, 190),
     "Applications": (495, 190),
 }
-# "Nimbra", not "Nimbra.app" (unless Finder is set to show every extension).
-hide_extension = ["Nimbra.app"]
+# "Mail", not "Mail.app" (unless Finder is set to show every extension).
+hide_extension = ["Mail.app"]

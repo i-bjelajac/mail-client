@@ -124,7 +124,7 @@ impl Nimbra {
         // app's language and as wide as there, All on the active look; Unread without its
         // count, not known yet.
         let filter = |name, label: String| {
-            let width = 9. + 16. + 6. + text_width(&label, 13.5, crate::theme::SANS, cx) + 9.;
+            let width = 9. + 16. + 6. + text_width(&label, 13.5, crate::ui_font::family(), cx) + 9.;
             (name, label, width)
         };
         let options = [

@@ -9,9 +9,13 @@
 - **Templates for messages you write often.** The Templates button beside Attach files saves a message, with its formatting and pictures, and starts others from it. Rename or delete them in Settings › Composing. Backing up your settings keeps your templates, and importing adds them to the ones you have. Thanks, [kwinchester531](https://github.com/kwinchester531).
 - **Start a new message from Nimbra's icon on Linux.** Right-click the icon in the dock or the app grid and choose New Message.
 - **Quick actions run several steps with one key.** Mark read, star, label, set a reminder, then archive or move, on one conversation or all those you selected. Make them in Settings › Shortcuts. One Undo takes the whole action back. Thanks, [kurrat](https://github.com/kurrat).
+- **Use your own picture as the app icon on the Mac.** In Settings › Appearance › App Icon, Choose picture… makes any picture the icon in the Dock and Finder. Backing up your settings keeps it.
+- **Pick the interface's font.** In Settings › Appearance, Font lists every font installed on your computer. Formatted emails keep their own fonts.
 
 ### Changed
 
+- **Initials sit on a flat color.** People without a picture have one bright, solid color behind their initials, not a gradient. A color you picked for someone is used as it is, or slightly darker where white letters need it.
+- **The sidebar is flat.** It is a solid color, a touch darker than the rest of the window in every theme, and the desktop no longer shows through it. Custom colors keep the sidebar color you picked.
 - **See which account each color belongs to.** With Account colors on, each account's picture in the sidebar has a ring in the color of its emails' bar. Right-click an account to change its color or edit it. Automatic colors now come in an order that is easier to tell apart, so an account you chose no color for may change once. Thanks, [corentinclichy](https://github.com/corentinclichy).
 - **Minor UI improvements and consistency in Settings.** Deleting a Space now shows a trash icon, and Esc and Enter answer its question.
 

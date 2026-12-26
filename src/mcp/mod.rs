@@ -123,10 +123,10 @@ fn filter_answer<E>(answer: Result<Result<bool, oneshot::Canceled>, E>) -> Resul
     match answer {
         Ok(Ok(true)) => Ok(()),
         Ok(Ok(false)) => {
-            Err("Nimbra can't ask the user about it right now: try again in a moment".into())
+            Err("Mail can't ask the user about it right now: try again in a moment".into())
         }
-        Ok(Err(_)) => Err("the user didn't agree (declined in Nimbra)".into()),
-        Err(_) => Err("the user didn't answer in Nimbra, so nothing was changed".into()),
+        Ok(Err(_)) => Err("the user didn't agree (declined in Mail)".into()),
+        Err(_) => Err("the user didn't answer in Mail, so nothing was changed".into()),
     }
 }
 
@@ -170,7 +170,7 @@ pub async fn accounts() -> Result<Vec<Linked>, String> {
     integration::post(Event::McpAccounts(answer));
     match tokio::time::timeout(ACCOUNTS_WAIT, answered).await {
         Ok(Ok(accounts)) => Ok(accounts),
-        _ => Err("Nimbra is busy: try again in a moment".into()),
+        _ => Err("Mail is busy: try again in a moment".into()),
     }
 }
 
@@ -181,7 +181,7 @@ pub async fn on_screen() -> Result<OnScreen, String> {
     integration::post(Event::McpOnScreen(answer));
     match tokio::time::timeout(ACCOUNTS_WAIT, answered).await {
         Ok(Ok(shown)) => Ok(shown),
-        _ => Err("Nimbra is busy: try again in a moment".into()),
+        _ => Err("Mail is busy: try again in a moment".into()),
     }
 }
 

@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Versturen…
-sending-recovery-incomplete = Nimbra kon niet alle wachtende berichten controleren. Kijk in Verstuurd en Concepten voordat je opnieuw verstuurt.
+sending-recovery-incomplete = Mail kon niet alle wachtende berichten controleren. Kijk in Verstuurd en Concepten voordat je opnieuw verstuurt.
 sending-sent = Bericht verstuurd.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = “{ $subject }” verstuurd, dat stond te wachten.
-sending-copy-later = Nimbra bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.
-sending-copy-unconfirmed = Nimbra kon niet controleren of Verstuurd een kopie heeft.
-sending-copy-no-sent = Dit account heeft geen map Verstuurd, dus Nimbra bewaart een kopie. Kies er een in Instellingen › Accounts, dan zet Nimbra die daar.
+sending-copy-later = Mail bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.
+sending-copy-unconfirmed = Mail kon niet controleren of Verstuurd een kopie heeft.
+sending-copy-no-sent = Dit account heeft geen map Verstuurd, dus Mail bewaart een kopie. Kies er een in Instellingen › Accounts, dan zet Mail die daar.
 sending-choose-sent = Kies map Verstuurd
 
 # Send, while the From address is changing and the files are still being moved.
@@ -23,7 +23,7 @@ sending-not-sent-error = Niet verstuurd: { $error }
 
 # Offline
 sending-offline-queued = Je bent offline. Het bericht wordt verstuurd zodra de verbinding terug is.
-sending-offline-not-kept = Je bent offline en het bericht kan niet op deze { -device } worden bewaard. Stop Nimbra niet voordat het verstuurd is.
+sending-offline-not-kept = Je bent offline en het bericht kan niet op deze { -device } worden bewaard. Stop Mail niet voordat het verstuurd is.
 sending-busy-queued = De mailserver is even druk. Het bericht wordt zo verstuurd.
 
 # Back online after waiting. { $unsure } is "yes" when the message may already have gone
@@ -68,7 +68,7 @@ sending-called-back =
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Een bericht
 sending-quoted-subject = “{ $subject }”
-sending-quit-writing = { $what } werd geschreven toen Nimbra stopte.
-sending-quit-unscheduled = { $what } was nog niet gepland toen Nimbra stopte.
+sending-quit-writing = { $what } werd geschreven toen Mail stopte.
+sending-quit-unscheduled = { $what } was nog niet gepland toen Mail stopte.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Het is lokaal bewaard en gaat naar Concepten zodra de server antwoordt.

@@ -330,13 +330,8 @@ fn to_view((x, y): (f32, f32), zoom: f32) -> (f32, f32) {
     (x * zoom, y * zoom)
 }
 
-/// The editor page with a fresh nonce, the bundled fonts and its words in the language
-/// shown.
+/// The editor page with a fresh nonce and its words in the language shown.
 fn page(nonce: &str) -> String {
-    use base64::Engine as _;
-    use base64::engine::general_purpose::STANDARD;
-    static REGULAR: &[u8] = include_bytes!("../assets/fonts/Geist-Regular.ttf");
-    static BOLD: &[u8] = include_bytes!("../assets/fonts/Geist-SemiBold.ttf");
     // Filled in last, so nothing in a translation is taken for one of the page's own marks.
     let words = [
         ("__BODY_PLACEHOLDER__", t!("compose-body-placeholder")),
@@ -407,8 +402,6 @@ fn page(nonce: &str) -> String {
     ];
     let page = include_str!("editor.html")
         .replace("__NONCE__", nonce)
-        .replace("__REGULAR__", &STANDARD.encode(REGULAR))
-        .replace("__BOLD__", &STANDARD.encode(BOLD))
         .replace(
             "__MAC__",
             if cfg!(target_os = "macos") {

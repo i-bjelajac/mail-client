@@ -2720,13 +2720,13 @@ impl Nimbra {
     ) {
         if self.is_demo() {
             let _ = asked.answer.send(Err(
-                "Nimbra is showing sample mail: nothing can be sent".into()
+                "Mail is showing sample mail: nothing can be sent".into()
             ));
             return;
         }
         if self.confirm.is_some() {
             let _ = asked.answer.send(Err(
-                "Nimbra is asking the user something else: try again in a moment".into(),
+                "Mail is asking the user something else: try again in a moment".into(),
             ));
             return;
         }
@@ -2810,7 +2810,7 @@ impl Nimbra {
     /// account, and the assistant hears it was not sent (the user sends it, or not).
     pub(super) fn edit_for_assistant(&mut self, send: Arc<AssistantSend>, cx: &mut Context<Self>) {
         send.answer.give(Err(
-            "Not sent: the user opened the message in Nimbra's composer to edit it and send it themselves.".into(),
+            "Not sent: the user opened the message in Mail's composer to edit it and send it themselves.".into(),
         ));
         let d = &send.draft;
         // `mail::Draft` is not `Clone`: the sheet shares it, so the composer gets a copy.
@@ -2838,7 +2838,7 @@ impl Nimbra {
     pub(super) fn send_for_assistant(&mut self, send: Arc<AssistantSend>, cx: &mut Context<Self>) {
         let answer = |why: String| send.answer.give(Err(why));
         let Some(client) = self.client_for(Some(&send.account)) else {
-            return answer("that account isn't connected in Nimbra right now".into());
+            return answer("that account isn't connected in Mail right now".into());
         };
         let store = if send.account == self.account_id {
             self.store.clone()
@@ -2871,10 +2871,10 @@ impl Nimbra {
             .detach();
         let hold = crate::outbox::undo_delay(self.settings.undo_send);
         send.answer.give(Ok(if hold.is_zero() {
-            "Sent: the user said yes in Nimbra.".to_string()
+            "Sent: the user said yes in Mail.".to_string()
         } else {
             format!(
-                "Queued: the user said yes in Nimbra. It goes out in {} seconds unless they press Undo.",
+                "Queued: the user said yes in Mail. It goes out in {} seconds unless they press Undo.",
                 hold.as_secs()
             )
         }));
@@ -2961,7 +2961,7 @@ mod tests {
         let text = scheduled_notice("tomorrow at 9:00 AM");
         assert_eq!(
             text,
-            "Scheduled for tomorrow at 9:00 AM. Keep Nimbra open to send it."
+            "Scheduled for tomorrow at 9:00 AM. Keep Mail open to send it."
         );
         assert!(!text.contains('—'));
     }

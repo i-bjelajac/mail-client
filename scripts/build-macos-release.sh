@@ -2,7 +2,7 @@
 # Builds a Mac release into dist/: ./scripts/build-macos-release.sh [--skip-intel] [--prebuilt]
 #
 # The version is Cargo.toml's. In order, stopping at the first problem:
-#   1. builds Nimbra.app, signs it for distribution, notarizes and staples it
+#   1. builds Mail.app, signs it for distribution, notarizes and staples it
 #   2. packs Nimbra-<version>.dmg, signs, notarizes and staples that too, and a copy
 #      named Nimbra.dmg, and latest.json: the update feed nimbra.me/releases/latest.json serves
 #   3. the same for Intel Macs: Nimbra-Intel-<version>.dmg, a copy named Nimbra-Intel.dmg,
@@ -63,7 +63,7 @@ PY
 # into the disk image $2.
 release_dmg() {
   local target="$1" dmg="$2" app arch
-  if [ -n "$target" ]; then app="target/bundle-$target/Nimbra.app"; else app=target/bundle/Nimbra.app; fi
+  if [ -n "$target" ]; then app="target/bundle-$target/Mail.app"; else app=target/bundle/Mail.app; fi
   if [ "$PREBUILT" = 1 ]; then
     [ -d "$app" ] || fail "No $app to sign (--prebuilt)."
     ./scripts/sign-macos.sh "$app"

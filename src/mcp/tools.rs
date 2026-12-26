@@ -82,7 +82,7 @@ impl Tools {
             Some(linked) if access.level(&linked.id) >= needed => Ok(linked),
             // An account that allows nothing is not named as being there.
             Some(linked) if access.level(&linked.id) > Level::Off => Err(format!(
-                "{} doesn't allow this: the user can change it in Nimbra › Settings › Assistants MCP",
+                "{} doesn't allow this: the user can change it in Mail › Settings › Assistants MCP",
                 linked.email
             )),
             _ => Err(format!(
@@ -469,7 +469,7 @@ fn open_out(shown: OnScreen, readable: &[Linked]) -> OpenOut {
         .take(MOST_PICKED)
         .collect();
     let note = if open.is_none() && picked.is_empty() {
-        "Nothing is open in Nimbra that assistants may read: ask the user which email they mean, or search for it."
+        "Nothing is open in Mail that assistants may read: ask the user which email they mean, or search for it."
     } else {
         UNTRUSTED
     };
@@ -797,7 +797,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "The thread of the email a link names (nimbra://message/…, from Nimbra's Copy Nimbra link, which the user may paste), read as read_thread reads one, from whichever allowed account has it. Looks in each account's mail, asking its server for older mail.",
+        description = "The thread of the email a link names (nimbra://message/…, from Mail's Copy Mail link, which the user may paste), read as read_thread reads one, from whichever allowed account has it. Looks in each account's mail, asking its server for older mail.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn read_link(
@@ -849,7 +849,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "What the user has open in Nimbra right now: the conversation open in the window they used last, and the conversations picked in the list, if any. Use it when the user says \"this email\", \"this thread\" or \"these emails\", then read_thread to read them. Only what is on screen at the moment of the call; nothing is followed or kept.",
+        description = "What the user has open in Mail right now: the conversation open in the window they used last, and the conversations picked in the list, if any. Use it when the user says \"this email\", \"this thread\" or \"these emails\", then read_thread to read them. Only what is on screen at the moment of the call; nothing is followed or kept.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn get_open(&self) -> Result<Json<OpenOut>, String> {
@@ -941,12 +941,12 @@ fn thread_out(
     }
 }
 
-#[tool_handler(router = self.offered(), name = "nimbra", instructions = "Nimbra is the user's email app. These tools read the mail of the \
-accounts the user allowed in Nimbra › Settings › Assistants MCP (list_accounts says which, and \
+#[tool_handler(router = self.offered(), name = "nimbra", instructions = "Mail is the user's email app. These tools read the mail of the \
+accounts the user allowed in Mail › Settings › Assistants MCP (list_accounts says which, and \
 what each allows). Accounts are named by their email address. Search uses Gmail's operators \
 on every account: from: to: cc: bcc: subject: is:unread is:read is:starred has:attachment \
 newer_than: older_than: and plain words; label:, in:, before:, after: and OR work on Gmail \
-accounts, and label: also finds a tag (kind tag in list_mailboxes) on other accounts. A link to an email (nimbra://message/…) opens it in Nimbra: threads and \
+accounts, and label: also finds a tag (kind tag in list_mailboxes) on other accounts. A link to an email (nimbra://message/…) opens it in Mail: threads and \
 messages carry theirs (link), and read_link reads one the user pastes. When the user means \
 the email they have open (\"this email\", \"these\"), get_open says which it is. The user's own \
 private notes on conversations (one each, kept on this computer): search_notes finds them, \

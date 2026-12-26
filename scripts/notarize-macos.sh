@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Notarizes a signed Nimbra.app or disk image with Apple and staples the ticket to it,
+# Notarizes a signed Mail.app or disk image with Apple and staples the ticket to it,
 # so it opens on any Mac without a warning, even offline.
 # Signs in to Apple with an App Store Connect API key when NIMBRA_NOTARY_KEY (the .p8
 # file), NIMBRA_NOTARY_KEY_ID and NIMBRA_NOTARY_ISSUER are set, as the release workflow

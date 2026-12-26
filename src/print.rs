@@ -1,8 +1,8 @@
 //! The printed page: a whole conversation or one message, laid out by Nimbra (the Figma
 //! file's "Print" frames) and handed to the hidden print web view.
 //!
-//! The page is always light. Its own type is the app's (Geist and Geist Mono, embedded as
-//! `data:` fonts, since the web view cannot see the app's fonts), and its masthead the
+//! The page is always light. Its own type is the system's, with Geist Mono (embedded as
+//! a `data:` font, since the web view cannot see the app's fonts), and its masthead the
 //! outlined wordmark the About page shows. Each
 //! email in its original HTML sits in a shadow root of its own, so its CSS styles only that
 //! email: not Nimbra's headers, and not the other emails of the conversation. The same
@@ -37,8 +37,8 @@ pub struct Message<'a> {
     /// Who sent it, when the header has no sender (sample mail).
     pub sender: String,
     pub initials: String,
-    /// The avatar's gradient (`Tone::stops`).
-    pub tone: (u32, u32),
+    /// The avatar's colour (`Tone::color`), as `0xRRGGBB`.
+    pub tone: u32,
     /// When it was sent, written out.
     pub date: String,
     pub body: Body<'a>,
@@ -54,7 +54,7 @@ pub struct Page<'a> {
     /// Where the message sits in its thread: (place, of how many), oldest first.
     pub place: (usize, usize),
     pub messages: Vec<Message<'a>>,
-    /// "Printed from Nimbra on …".
+    /// "Printed from Mail on …".
     pub printed: String,
     /// Remote images may load (the reading view shows them).
     pub images: bool,
@@ -79,12 +79,12 @@ pub fn ready(answer: &str) -> Option<(u64, bool)> {
     Some((job.parse().ok()?, attached.parse::<u32>().ok()? > 0))
 }
 
-/// The masthead's "Nimbra": the app's outlined wordmark, inline, in the page's ink.
+/// The masthead's "Mail": the app's outlined wordmark, inline, in the page's ink.
 fn wordmark() -> String {
     include_str!("../assets/icons/wordmark.svg")
         .replacen(
             "<svg ",
-            "<svg class=\"np-word\" role=\"img\" aria-label=\"Nimbra\" ",
+            "<svg class=\"np-word\" role=\"img\" aria-label=\"Mail\" ",
             1,
         )
         .replacen("fill=\"#000\"", "fill=\"#17161c\"", 1)
@@ -159,7 +159,7 @@ pub fn document(page: &Page) -> String {
 
 /// A message in a conversation: avatar, sender, recipients and date over its text.
 fn compact(m: &Message, images: bool) -> String {
-    let (a, b) = m.tone;
+    let tone = m.tone;
     let from = &m.header.from;
     let address = if from.address.is_empty() || from.name.is_empty() {
         String::new()
@@ -181,7 +181,7 @@ fn compact(m: &Message, images: bool) -> String {
     let wide = matches!(m.body, Body::Html(_));
     format!(
         "<article class=\"np-msg\"><div class=\"np-head\">\
-         <span class=\"np-av\" style=\"background:linear-gradient(135deg,#{a:06x},#{b:06x})\">{}</span>\
+         <span class=\"np-av\" style=\"background:#{tone:06x}\">{}</span>\
          <div class=\"np-who\"><div><span class=\"np-name\">{}</span>{address}</div>{to}</div>\
          <time class=\"np-date\">{}</time></div>\
          <div class=\"np-body{}\">{}{}</div></article>",
@@ -441,38 +441,15 @@ pub(crate) fn esc(text: &str) -> String {
         .replace('"', "&quot;")
 }
 
-/// The app's fonts as `@font-face` rules with `data:` sources, made once.
+/// The app's mono font as an `@font-face` rule with a `data:` source, made once.
 fn fonts() -> &'static str {
     static FONTS: OnceLock<String> = OnceLock::new();
     FONTS.get_or_init(|| {
-        let faces: [(&str, u16, &[u8]); 4] = [
-            (
-                "Geist",
-                400,
-                include_bytes!("../assets/fonts/Geist-Regular.ttf"),
-            ),
-            (
-                "Geist",
-                500,
-                include_bytes!("../assets/fonts/Geist-Medium.ttf"),
-            ),
-            (
-                "Geist",
-                600,
-                include_bytes!("../assets/fonts/Geist-SemiBold.ttf"),
-            ),
-            (
-                "Geist Mono",
-                500,
-                include_bytes!("../assets/fonts/GeistMono-Medium.ttf"),
-            ),
-        ];
-        faces
-            .iter()
-            .map(|(family, weight, bytes)| {
-                crate::webview::font_face(family, &weight.to_string(), bytes)
-            })
-            .collect()
+        crate::webview::font_face(
+            "Geist Mono",
+            "500",
+            include_bytes!("../assets/fonts/GeistMono-Medium.ttf"),
+        )
     })
 }
 
@@ -495,14 +472,14 @@ const PAPER: &str = "@page{margin:40pt 44pt}";
 const STYLE: &str = "\
 :root{color-scheme:light only;-webkit-print-color-adjust:exact;print-color-adjust:exact}\
 html,body{background:#fff}\
-body{margin:0;font:14px/1.5 Geist,-apple-system,'Helvetica Neue',sans-serif;color:#17161c;\
+body{margin:0;font:14px/1.5 -apple-system,'Helvetica Neue',sans-serif;color:#17161c;\
 -webkit-font-smoothing:antialiased;overflow-wrap:break-word}\
 .np-mast{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;\
 border-bottom:1px solid #dcdae0;margin-bottom:28px}\
 .np-word{display:block;height:16px;width:auto}\
 .np-kind{font:500 10px/1.4 'Geist Mono',ui-monospace,monospace;letter-spacing:.06em;\
 text-transform:uppercase;color:#8c8a95}\
-.np-subject{font:600 24px/30px Geist,-apple-system,'Helvetica Neue',sans-serif;margin:0;\
+.np-subject{font:600 24px/30px -apple-system,'Helvetica Neue',sans-serif;margin:0;\
 color:#17161c;text-wrap:balance;break-after:avoid}\
 .np-people{font-size:12px;color:#8c8a95;margin-top:6px}\
 .np-thread{margin-top:4px}\
@@ -510,7 +487,7 @@ color:#17161c;text-wrap:balance;break-after:avoid}\
 .np-msg:first-child{border-top:0}\
 .np-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;break-inside:avoid;\
 break-after:avoid}\
-.np-av{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font:600 11px/28px Geist,\
+.np-av{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font:600 11px/28px -apple-system,\
 sans-serif;text-align:center;letter-spacing:.02em}\
 .np-who{flex:1;min-width:0;line-height:1.35}\
 .np-name{font-weight:600;font-size:13px}\
@@ -552,7 +529,7 @@ color:#8c8a95;break-inside:avoid}";
 /// styling of its own (`webview::DEFAULTS`), at zero specificity so the email's own rules
 /// win, and nothing that changes how its tables size their columns.
 const MAIL: &str = ":host{display:block;color:#17161c;overflow-wrap:break-word;\
-font:14px/1.5 Geist,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;\
+font:14px/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;\
 color-scheme:light only}\
 :where(pre,code,tt){font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92em}";
 
@@ -582,7 +559,7 @@ mod tests {
             scope,
             place: (1, messages.len()),
             messages,
-            printed: "Printed from Nimbra".into(),
+            printed: "Printed from Mail".into(),
             images: false,
         }
     }
@@ -611,7 +588,7 @@ mod tests {
                     header: &a,
                     sender: "Maya".into(),
                     initials: "M".into(),
-                    tone: (0x9b8cff, 0x5b47e0),
+                    tone: 0x6350e0,
                     date: "Tue".into(),
                     body: Body::Blocks(&text),
                 },
@@ -619,7 +596,7 @@ mod tests {
                     header: &b,
                     sender: "ben".into(),
                     initials: "B".into(),
-                    tone: (0, 0),
+                    tone: 0,
                     date: "Wed".into(),
                     body: Body::Html(html),
                 },
@@ -631,7 +608,7 @@ mod tests {
         assert!(doc.contains("Q4 &lt;roadmap&gt;"));
         assert!(doc.contains("Hi &lt;both&gt;"));
         assert!(doc.contains("Maya, ben@example.com"), "participants");
-        assert!(doc.contains("linear-gradient(135deg,#9b8cff,#5b47e0)"));
+        assert!(doc.contains("background:#6350e0"));
         assert!(doc.contains("<meta name=\"nimbra-print\" content=\"7\">"));
         // Its HTML in a shadow root of its own, full width.
         assert!(doc.contains(
@@ -654,7 +631,7 @@ mod tests {
                 header: &h,
                 sender: "Maya".into(),
                 initials: "M".into(),
-                tone: (0, 0),
+                tone: 0,
                 date: "Tue, 24 Nov 2026".into(),
                 body: Body::Blocks(&text),
             }],
@@ -816,7 +793,7 @@ fn print_sample() {
             header,
             sender,
             initials,
-            tone: tone.stops(),
+            tone: tone.color(),
             date: "Tue, Nov 24, 2026 at 9:12 AM".into(),
             body: match html.filter(|_| original) {
                 Some(html) => Body::Html(html),
@@ -839,7 +816,7 @@ fn print_sample() {
             scope,
             place: (count - chosen[0], count),
             messages: chosen.iter().map(|&i| message(i, original)).collect(),
-            printed: "Printed from Nimbra on Sat, Nov 28, 2026 at 2:32 PM".into(),
+            printed: "Printed from Mail on Sat, Nov 28, 2026 at 2:32 PM".into(),
             images: false,
         };
         std::fs::write(dir.join(format!("{name}.html")), document(&page)).unwrap();
