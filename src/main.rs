@@ -1055,7 +1055,7 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                 )
             },
             |window, cx| {
-                // Where Geist's capitals sit in a line, so avatars centre their initials. Not
+                // Where the font's capitals sit in a line, so avatars centre their initials. Not
                 // before the window is made: it waits for the system's fonts (Linux).
                 crate::ui::measure_capitals(cx);
                 blur::apply(window, crate::ui::sidebar_blur());

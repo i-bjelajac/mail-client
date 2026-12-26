@@ -1316,12 +1316,17 @@ fn deeper(rgb: u32) -> u32 {
 /// How much of a control shows while it can do nothing.
 pub const DISABLED: f32 = 0.5;
 
+/// The app's font: the Mac's own (San Francisco), by GPUI's name for it. Elsewhere the bundled
+/// Geist, as GPUI has no system font to give on Linux.
+#[cfg(target_os = "macos")]
+pub const SANS: &str = ".SystemUIFont";
+#[cfg(not(target_os = "macos"))]
 pub const SANS: &str = "Geist";
 pub const MONO: &str = "Geist Mono";
 pub const SERIF: &str = "Instrument Serif";
 
 /// The serif of Inbox zero's Classic look (Settings › Appearance), and nothing else: the
-/// rest of the app is set in Geist. Instrument Serif has only the Latin alphabet (with
+/// rest of the app is set in `SANS`. Instrument Serif has only the Latin alphabet (with
 /// Hungarian's ő ű and Romanian's ș ț): Cyrillic, Greek and the Chinese, Japanese and
 /// Korean scripts get a serif of each system that has them (on a system without it, GPUI
 /// falls back to its own).

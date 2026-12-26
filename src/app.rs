@@ -5143,7 +5143,7 @@ fn balance_title(text: &str, size: f32, width: f32, cx: &App) -> String {
     out
 }
 
-/// An open email's subject: Geist in semibold, its lines balanced by `balance_title`.
+/// An open email's subject: `SANS` in semibold, its lines balanced by `balance_title`.
 fn subject_title(text: impl IntoElement, size: f32, color: Hsla) -> Div {
     div()
         .font_family(crate::theme::SANS)
@@ -5210,7 +5210,7 @@ fn empty_line(line: impl IntoElement, color: Hsla) -> Div {
         .child(line)
 }
 
-/// A big title: a page's, a sheet's or an empty pane's, in Geist semibold at `size`.
+/// A big title: a page's, a sheet's or an empty pane's, in `SANS` semibold at `size`.
 fn title_text(text: &str, size: f32, color: Hsla) -> Div {
     div()
         .font_family(crate::theme::SANS)

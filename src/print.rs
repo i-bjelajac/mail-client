@@ -1,8 +1,8 @@
 //! The printed page: a whole conversation or one message, laid out by Nimbra (the Figma
 //! file's "Print" frames) and handed to the hidden print web view.
 //!
-//! The page is always light. Its own type is the app's (Geist and Geist Mono, embedded as
-//! `data:` fonts, since the web view cannot see the app's fonts), and its masthead the
+//! The page is always light. Its own type is the system's, with Geist Mono (embedded as
+//! a `data:` font, since the web view cannot see the app's fonts), and its masthead the
 //! outlined wordmark the About page shows. Each
 //! email in its original HTML sits in a shadow root of its own, so its CSS styles only that
 //! email: not Nimbra's headers, and not the other emails of the conversation. The same
@@ -441,38 +441,15 @@ pub(crate) fn esc(text: &str) -> String {
         .replace('"', "&quot;")
 }
 
-/// The app's fonts as `@font-face` rules with `data:` sources, made once.
+/// The app's mono font as an `@font-face` rule with a `data:` source, made once.
 fn fonts() -> &'static str {
     static FONTS: OnceLock<String> = OnceLock::new();
     FONTS.get_or_init(|| {
-        let faces: [(&str, u16, &[u8]); 4] = [
-            (
-                "Geist",
-                400,
-                include_bytes!("../assets/fonts/Geist-Regular.ttf"),
-            ),
-            (
-                "Geist",
-                500,
-                include_bytes!("../assets/fonts/Geist-Medium.ttf"),
-            ),
-            (
-                "Geist",
-                600,
-                include_bytes!("../assets/fonts/Geist-SemiBold.ttf"),
-            ),
-            (
-                "Geist Mono",
-                500,
-                include_bytes!("../assets/fonts/GeistMono-Medium.ttf"),
-            ),
-        ];
-        faces
-            .iter()
-            .map(|(family, weight, bytes)| {
-                crate::webview::font_face(family, &weight.to_string(), bytes)
-            })
-            .collect()
+        crate::webview::font_face(
+            "Geist Mono",
+            "500",
+            include_bytes!("../assets/fonts/GeistMono-Medium.ttf"),
+        )
     })
 }
 
@@ -495,14 +472,14 @@ const PAPER: &str = "@page{margin:40pt 44pt}";
 const STYLE: &str = "\
 :root{color-scheme:light only;-webkit-print-color-adjust:exact;print-color-adjust:exact}\
 html,body{background:#fff}\
-body{margin:0;font:14px/1.5 Geist,-apple-system,'Helvetica Neue',sans-serif;color:#17161c;\
+body{margin:0;font:14px/1.5 -apple-system,'Helvetica Neue',sans-serif;color:#17161c;\
 -webkit-font-smoothing:antialiased;overflow-wrap:break-word}\
 .np-mast{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;\
 border-bottom:1px solid #dcdae0;margin-bottom:28px}\
 .np-word{display:block;height:16px;width:auto}\
 .np-kind{font:500 10px/1.4 'Geist Mono',ui-monospace,monospace;letter-spacing:.06em;\
 text-transform:uppercase;color:#8c8a95}\
-.np-subject{font:600 24px/30px Geist,-apple-system,'Helvetica Neue',sans-serif;margin:0;\
+.np-subject{font:600 24px/30px -apple-system,'Helvetica Neue',sans-serif;margin:0;\
 color:#17161c;text-wrap:balance;break-after:avoid}\
 .np-people{font-size:12px;color:#8c8a95;margin-top:6px}\
 .np-thread{margin-top:4px}\
@@ -510,7 +487,7 @@ color:#17161c;text-wrap:balance;break-after:avoid}\
 .np-msg:first-child{border-top:0}\
 .np-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;break-inside:avoid;\
 break-after:avoid}\
-.np-av{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font:600 11px/28px Geist,\
+.np-av{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font:600 11px/28px -apple-system,\
 sans-serif;text-align:center;letter-spacing:.02em}\
 .np-who{flex:1;min-width:0;line-height:1.35}\
 .np-name{font-weight:600;font-size:13px}\
@@ -552,7 +529,7 @@ color:#8c8a95;break-inside:avoid}";
 /// styling of its own (`webview::DEFAULTS`), at zero specificity so the email's own rules
 /// win, and nothing that changes how its tables size their columns.
 const MAIL: &str = ":host{display:block;color:#17161c;overflow-wrap:break-word;\
-font:14px/1.5 Geist,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;\
+font:14px/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;\
 color-scheme:light only}\
 :where(pre,code,tt){font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92em}";
 
