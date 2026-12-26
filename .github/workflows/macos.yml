@@ -5,7 +5,7 @@ name: macOS release
 #
 #   gh attestation verify Nimbra-<version>.dmg --repo nimbra-mail/desktop
 #
-# `build` compiles Nimbra.app for Apple silicon and for Intel Macs, unsigned, in a job that
+# `build` compiles Mail.app for Apple silicon and for Intel Macs, unsigned, in a job that
 # has no signing key: the crates' build scripts run here. `sign` signs both with the
 # Developer ID, has Apple notarize and staple them and their disk images (the same scripts a
 # local release runs: scripts/build-macos-release.sh), and attests the disk images. `publish`
@@ -62,7 +62,7 @@ jobs:
           rustup toolchain install stable --profile minimal
           rustup default stable
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
-      - name: Build Nimbra.app (Apple silicon, then Intel)
+      - name: Build Mail.app (Apple silicon, then Intel)
         env:
           NIMBRA_RELEASE: "1"
           NIMBRA_SKIP_SIGN: "1"
@@ -74,7 +74,7 @@ jobs:
           ./scripts/bundle-macos.sh
           NIMBRA_MAC_TARGET=x86_64-apple-darwin ./scripts/bundle-macos.sh
           # A tarball keeps the bundles' permissions and links as they are.
-          tar -czf apps.tar.gz target/bundle/Nimbra.app target/bundle-x86_64-apple-darwin/Nimbra.app
+          tar -czf apps.tar.gz target/bundle/Mail.app target/bundle-x86_64-apple-darwin/Mail.app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nimbra-macos-apps

@@ -580,7 +580,7 @@ impl Conversation for Acp<'_> {
                 },
                 "clientInfo": {
                     "name": "nimbra",
-                    "title": "Nimbra",
+                    "title": "Mail",
                     "version": env!("CARGO_PKG_VERSION"),
                 },
             }),
@@ -612,7 +612,7 @@ impl Conversation for Acp<'_> {
                     _ => json!({
                         "jsonrpc": "2.0",
                         "id": id,
-                        "error": { "code": -32601, "message": "Nimbra gives no tools and asks nothing." },
+                        "error": { "code": -32601, "message": "Mail gives no tools and asks nothing." },
                     }),
                 };
                 say(answer.to_string());

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the desktop widgets (macos/Widgets) into a Nimbra.app: the program macOS starts to
+# Builds the desktop widgets (macos/Widgets) into a Mail.app: the program macOS starts to
 # draw them, and the small library the app has them drawn again with. For both kinds of Mac.
 # Called by bundle-macos.sh; signed with the app, by sign-macos.sh.
 set -euo pipefail
@@ -40,8 +40,8 @@ cat > "$WIDGETS/Contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
   <key>CFBundleIdentifier</key><string>com.riangle.nimbra.widgets</string>
-  <key>CFBundleName</key><string>Nimbra</string>
-  <key>CFBundleDisplayName</key><string>Nimbra</string>
+  <key>CFBundleName</key><string>Mail</string>
+  <key>CFBundleDisplayName</key><string>Mail</string>
   <key>CFBundleExecutable</key><string>NimbraWidgets</string>
   <key>CFBundlePackageType</key><string>XPC!</string>
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>

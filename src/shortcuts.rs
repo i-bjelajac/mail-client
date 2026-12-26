@@ -1142,7 +1142,7 @@ impl Preset {
 
     pub fn name(self) -> &'static str {
         match self {
-            Preset::Nimbra => "Nimbra",
+            Preset::Nimbra => "Mail",
             Preset::Gmail => "Gmail",
             Preset::AppleMail => "Apple Mail",
             Preset::Outlook => "Outlook",

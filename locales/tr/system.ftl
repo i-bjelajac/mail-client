@@ -5,29 +5,29 @@ system-update-checking = Güncellemeler denetleniyor…
 # Linux: while the system installs the newer version.
 system-update-installing = Güncelleniyor…
 # $version is the new version's number, as "1.4.0".
-system-update-ready = Nimbra { $version } hazır.
-system-update-available = Nimbra { $version } kullanılabilir.
-system-update-current = Nimbra güncel.
+system-update-ready = Mail { $version } hazır.
+system-update-available = Mail { $version } kullanılabilir.
+system-update-current = Mail güncel.
 system-update-check-failed = Güncellemeler denetlenemedi.
 # $error is one of the system-update-error messages below, or the system's own words.
 system-update-check-failed-notice = Güncellemeler denetlenemedi: { $error }.
 system-update-install-failed = Güncellenemedi.
-system-update-install-failed-notice = Nimbra güncellenemedi: { $error }.
+system-update-install-failed-notice = Mail güncellenemedi: { $error }.
 # The update's card.
 system-update-card-checking = Güncellemeler denetleniyor…
 system-update-card-current = Zaten güncel
-system-update-card-ready = Nimbra { $version } hazır. Güncellemek için yeniden başlatın.
+system-update-card-ready = Mail { $version } hazır. Güncellemek için yeniden başlatın.
 
 # Why an update could not be checked or installed, after "Couldn’t check for updates: ".
 system-update-error-bad-version = güncellemenin sürüm numarası geçerli değil
 system-update-error-not-ours = güncelleme Nimbra’nın sürümlerinden değil
 system-update-error-no-checksum = güncellemenin geçerli bir sağlama toplamı yok
 system-update-error-not-here = bu sürüm kendini güncellemez
-system-update-error-not-bundle = Nimbra.app’ten çalışmıyor
+system-update-error-not-bundle = Mail.app’ten çalışmıyor
 system-update-error-asking = en yeni sürüm sorulurken
 system-update-error-reading = en yeni sürüm okunurken
 system-update-error-no-folder = klasör yok
-system-update-error-folder = Nimbra, { $folder } konumunda kendini güncelleyemiyor
+system-update-error-folder = Mail, { $folder } konumunda kendini güncelleyemiyor
 system-update-error-no-home = ana klasör yok
 system-update-error-making-folder = güncelleme klasörü oluşturulurken
 system-update-error-too-large = güncelleme çok büyük
@@ -39,11 +39,11 @@ system-update-error-quarantine = güncellemenin karantinası kaldırılırken
 system-update-error-system-installs = bu sistem güncellemeleri kendisi yükler
 system-update-error-downloading = güncelleme indirilirken
 system-update-error-saving = güncelleme kaydedilirken
-system-update-error-not-deb = güncellemeleri yalnızca .deb ile kurulan Nimbra yükleyebilir
+system-update-error-not-deb = güncellemeleri yalnızca .deb ile kurulan Mail yükleyebilir
 system-update-error-reaching-system = sisteme ulaşılırken
 system-update-error-not-in-source = Nimbra { $version } henüz paket kaynağında yok. Birkaç dakika sonra yeniden deneyin
-system-update-error-not-installed = sistem Nimbra { $version } sürümünü yüklemedi
-system-update-error-no-packagekit = PackageKit kullanılamıyor ({ $error }). Nimbra’yı Yazılım Güncelleyici’den güncelleyin
+system-update-error-not-installed = sistem Mail { $version } sürümünü yüklemedi
+system-update-error-no-packagekit = PackageKit kullanılamıyor ({ $error }). Mail’i Yazılım Güncelleyici’den güncelleyin
 system-update-error-asking-packagekit = PackageKit’e sorulurken
 system-update-error-listening-packagekit = PackageKit dinlenirken
 system-update-error-asking-packagekit-to = PackageKit’ten { $method } istenirken
@@ -55,9 +55,9 @@ system-update-error-reaching-packagekit = PackageKit’e ulaşılırken
 # A mailto: link opened from another app.
 system-mailto-invalid = Bu e-posta bağlantısı geçerli değil.
 system-mailto-busy = Yazdığınız iletiyi bitirin veya kapatın, sonra bağlantıyı yeniden açın.
-system-link-not-found = Nimbra bu e-postayı hesaplarınızda bulamadı.
-system-link-not-understood = Nimbra bu bağlantıyı açamıyor.
-system-eml-unreadable = Nimbra { $name } dosyasını açamıyor: Nimbra'nın okuyabildiği bir e-posta değil.
+system-link-not-found = Mail bu e-postayı hesaplarınızda bulamadı.
+system-link-not-understood = Mail bu bağlantıyı açamıyor.
+system-eml-unreadable = Mail { $name } dosyasını açamıyor: Mail'in okuyabildiği bir e-posta değil.
 system-eml-too-big = { $name } bir e-posta olarak açılamayacak kadar büyük.
 
 # The buttons of a new mail's notification, and what is said when one could not be done.
@@ -72,26 +72,26 @@ system-notification-trash-failed = İleti silinemedi.
 # Quitting when the unsent mail cannot be saved, because the key it is locked with cannot be read.
 system-quit-would-lose =
     { $os ->
-        [macos] Nimbra gönderilmemiş postalarınızı tutamıyor: Anahtar Zinciri’ndeki anahtarını okuyamıyor. Çıkıp postaları kaybetmek için yeniden çıkın.
-        [windows] Nimbra gönderilmemiş postalarınızı tutamıyor: Kimlik Bilgileri Yöneticisi’ndeki anahtarını okuyamıyor. Çıkıp postaları kaybetmek için yeniden çıkın.
-       *[linux] Nimbra gönderilmemiş postalarınızı tutamıyor: anahtarlıktaki anahtarını okuyamıyor. Çıkıp postaları kaybetmek için yeniden çıkın.
+        [macos] Mail gönderilmemiş postalarınızı tutamıyor: Anahtar Zinciri’ndeki anahtarını okuyamıyor. Çıkıp postaları kaybetmek için yeniden çıkın.
+        [windows] Mail gönderilmemiş postalarınızı tutamıyor: Kimlik Bilgileri Yöneticisi’ndeki anahtarını okuyamıyor. Çıkıp postaları kaybetmek için yeniden çıkın.
+       *[linux] Mail gönderilmemiş postalarınızı tutamıyor: anahtarlıktaki anahtarını okuyamıyor. Çıkıp postaları kaybetmek için yeniden çıkın.
     }
 
 # Settings › General › Open at login: why it could not be turned on or off.
-system-login-item-needs-app = Girişte açma, Nimbra.app’ten çalışır.
+system-login-item-needs-app = Girişte açma, Mail.app’ten çalışır.
 system-login-item-needs-macos-13 = Girişte açma için macOS 13 veya üstü gerekir.
 system-login-item-unavailable = Girişte açma kullanılamıyor.
-system-login-item-refused-macos = macOS, Nimbra’nın girişte açılmasına izin vermedi. Sistem Ayarları › Genel › Giriş Öğeleri’ni kontrol edin.
+system-login-item-refused-macos = macOS, Mail’in girişte açılmasına izin vermedi. Sistem Ayarları › Genel › Giriş Öğeleri’ni kontrol edin.
 system-login-item-off-failed = Girişte açma kapatılamadı.
 system-login-item-macos-only = Girişte açma şimdilik yalnızca macOS’te kullanılabilir.
 # Linux.
 system-login-item-no-settings-folder = Ayarlar klasörünüz bulunamadı.
-system-login-item-no-program = Nimbra’nın program dosyası bulunamadı.
+system-login-item-no-program = Mail’in program dosyası bulunamadı.
 system-login-item-save-failed = Giriş öğesi kaydedilemedi.
 
 # Linux: making Nimbra the app for email links.
-system-mail-app-not-installed = Nimbra bu masaüstü için yüklü değil.
-system-mail-app-failed = Nimbra varsayılan posta uygulaması yapılamadı.
+system-mail-app-not-installed = Mail bu masaüstü için yüklü değil.
+system-mail-app-failed = Mail varsayılan posta uygulaması yapılamadı.
 
 # Windows: what the taskbar button's badge says to a screen reader; macOS: the menu bar icon's tooltip, under Nimbra. $n is the unread count.
 system-taskbar-unread = { $n } okunmamış
@@ -106,8 +106,8 @@ system-about-changelog = Değişiklik günlüğü
 system-checking-too-slow = Posta sunucusunun yanıt vermesi çok uzun sürdü. Yeniden denemek için yenileyin.
 
 ## The tray icon's menu (Windows, Linux) and the menu bar icon's (macOS).
-tray-open = Nimbra’yı Aç
+tray-open = Mail’i Aç
 tray-check = Yeni Postaları Denetle
-tray-quit = Nimbra’dan Çık
-tray-still-running = Nimbra hâlâ çalışıyor
-tray-still-running-detail = Yeni postaları denetler ve sizi bilgilendirir. Pencereyi geri getirmek için Nimbra’yı yeniden açın, çıkmak için pencerede { -mod }Q tuşlarına basın.
+tray-quit = Mail’den Çık
+tray-still-running = Mail hâlâ çalışıyor
+tray-still-running-detail = Yeni postaları denetler ve sizi bilgilendirir. Pencereyi geri getirmek için Mail’i yeniden açın, çıkmak için pencerede { -mod }Q tuşlarına basın.

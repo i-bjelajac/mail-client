@@ -27,17 +27,15 @@ pub const NOT_TRUSTED: u8 = 4;
 #[allow(dead_code)]
 pub fn refusal(code: u8) -> &'static str {
     match code {
-        TURNED_OFF => {
-            "assistants are turned off: turn them on in Nimbra › Settings › Assistants MCP"
-        }
+        TURNED_OFF => "assistants are turned off: turn them on in Mail › Settings › Assistants MCP",
         UNKNOWN_VERSION => {
-            "this helper doesn't match the installed Nimbra: update Nimbra, then reconnect the assistant"
+            "this helper doesn't match the installed Mail: update Mail, then reconnect the assistant"
         }
         NOT_ALLOWED => {
-            "Nimbra didn't allow this assistant (it can be allowed in Settings › Assistants MCP)"
+            "Mail didn't allow this assistant (it can be allowed in Settings › Assistants MCP)"
         }
-        NOT_TRUSTED => "Nimbra didn't trust the process that connected",
-        _ => "Nimbra refused the connection",
+        NOT_TRUSTED => "Mail didn't trust the process that connected",
+        _ => "Mail refused the connection",
     }
 }
 

@@ -534,7 +534,7 @@ pub async fn authorize() -> Option<bool> {
 pub async fn start_notifications(test: bool) {
     let allowed = authorize().await;
     if should_test(test, allowed) {
-        show("test", "Nimbra", &t!("app-mailbox-notify-test"), true);
+        show("test", "Mail", &t!("app-mailbox-notify-test"), true);
     }
 }
 
@@ -672,7 +672,7 @@ pub async fn send_test(sound: bool) -> TestStatus {
     let (done, answer) = futures::channel::oneshot::channel();
     submit(
         "test",
-        "Nimbra",
+        "Mail",
         &t!("settings-guide-sample"),
         sound,
         None,

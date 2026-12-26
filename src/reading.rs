@@ -213,7 +213,7 @@ fn quarantine(file: &std::fs::File, _: &std::path::Path) {
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |since| since.as_secs());
-    let value = format!("0081;{now:08x};Nimbra;");
+    let value = format!("0081;{now:08x};Mail;");
     // SAFETY: `file` keeps the descriptor open for the call, the name is NUL-terminated and
     // `value` lives through the call with exactly `value.len()` bytes.
     let failed = unsafe {

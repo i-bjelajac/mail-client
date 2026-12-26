@@ -311,12 +311,12 @@ pub fn apply_zoom(window: &mut Window) {
 
 use crate::theme::{MONO, Theme, Tone, c, gradient};
 
-/// Nimbra's name as its logo: Instrument Serif's letters, outlined (so the font is not
+/// The app's name, Mail, as its logo: Instrument Serif's letters, outlined (so the font is not
 /// shipped for it), as the About page shows it.
 pub fn wordmark(color: Hsla) -> Svg {
     svg()
         .path("icons/wordmark.svg")
-        .w(dp(114.))
+        .w(dp(66.))
         .h(dp(33.))
         .flex_none()
         .text_color(color)

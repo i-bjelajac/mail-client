@@ -54,7 +54,7 @@ pub struct Page<'a> {
     /// Where the message sits in its thread: (place, of how many), oldest first.
     pub place: (usize, usize),
     pub messages: Vec<Message<'a>>,
-    /// "Printed from Nimbra on …".
+    /// "Printed from Mail on …".
     pub printed: String,
     /// Remote images may load (the reading view shows them).
     pub images: bool,
@@ -79,12 +79,12 @@ pub fn ready(answer: &str) -> Option<(u64, bool)> {
     Some((job.parse().ok()?, attached.parse::<u32>().ok()? > 0))
 }
 
-/// The masthead's "Nimbra": the app's outlined wordmark, inline, in the page's ink.
+/// The masthead's "Mail": the app's outlined wordmark, inline, in the page's ink.
 fn wordmark() -> String {
     include_str!("../assets/icons/wordmark.svg")
         .replacen(
             "<svg ",
-            "<svg class=\"np-word\" role=\"img\" aria-label=\"Nimbra\" ",
+            "<svg class=\"np-word\" role=\"img\" aria-label=\"Mail\" ",
             1,
         )
         .replacen("fill=\"#000\"", "fill=\"#17161c\"", 1)
@@ -559,7 +559,7 @@ mod tests {
             scope,
             place: (1, messages.len()),
             messages,
-            printed: "Printed from Nimbra".into(),
+            printed: "Printed from Mail".into(),
             images: false,
         }
     }
@@ -816,7 +816,7 @@ fn print_sample() {
             scope,
             place: (count - chosen[0], count),
             messages: chosen.iter().map(|&i| message(i, original)).collect(),
-            printed: "Printed from Nimbra on Sat, Nov 28, 2026 at 2:32 PM".into(),
+            printed: "Printed from Mail on Sat, Nov 28, 2026 at 2:32 PM".into(),
             images: false,
         };
         std::fs::write(dir.join(format!("{name}.html")), document(&page)).unwrap();

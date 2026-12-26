@@ -35,7 +35,7 @@ settings-search-empty = Keine passenden Einstellungen
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = Ein Bericht darüber, wie es Nimbra geht, als Hilfe bei einem Problem, etwa einem Konto, das nicht fertig lädt. Er entsteht auf diesem Computer und geht nirgendwohin, bis du ihn sendest oder kopierst. Adressen, Passwörter und Anmeldungen sind verborgen, und keine deiner E-Mails ist darin.
+settings-diagnostics-detail = Ein Bericht darüber, wie es Mail geht, als Hilfe bei einem Problem, etwa einem Konto, das nicht fertig lädt. Er entsteht auf diesem Computer und geht nirgendwohin, bis du ihn sendest oder kopierst. Adressen, Passwörter und Anmeldungen sind verborgen, und keine deiner E-Mails ist darin.
 settings-diagnostics-making = Bericht wird erstellt …
 settings-diagnostics-email = Per E-Mail an den Support
 # { $address } is support's email address.
@@ -46,7 +46,7 @@ settings-diagnostics-log = Protokolldatei zeigen
 settings-diagnostics-refresh = Aktualisieren
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = Ein Bericht darüber, wie es Nimbra geht, als Hilfe bei einem Problem, etwa einem Konto, das nicht fertig lädt. Er entsteht auf diesem Computer und geht nirgendwohin, bis du ihn sendest oder kopierst.
+settings-diagnostics-intro = Ein Bericht darüber, wie es Mail geht, als Hilfe bei einem Problem, etwa einem Konto, das nicht fertig lädt. Er entsteht auf diesem Computer und geht nirgendwohin, bis du ihn sendest oder kopierst.
 settings-diagnostics-private = Adressen, Passwörter und Anmeldungen sind verborgen, und keine deiner E-Mails ist darin.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Bericht erstellt
@@ -111,7 +111,7 @@ settings-diagnostics-wrap = Zeilen umbrechen
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Protokoll leeren
 settings-diagnostics-clear-title = Protokoll leeren?
-settings-diagnostics-clear-detail = Das Protokoll von Nimbra auf diesem Computer wird geleert, neue Zeilen beginnen ab jetzt. Das kann nicht rückgängig gemacht werden.
+settings-diagnostics-clear-detail = Das Protokoll von Mail auf diesem Computer wird geleert, neue Zeilen beginnen ab jetzt. Das kann nicht rückgängig gemacht werden.
 settings-diagnostics-clear-confirm = Leeren
 settings-diagnostics-clear-failed = Das Protokoll konnte nicht geleert werden.
 
@@ -131,16 +131,16 @@ settings-blocked-count-none = Keine
 # A notice when the system refused to make Nimbra the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS hat Nimbra nicht zur Standard-Mail-App gemacht. Versuch es gleich noch einmal.
-        [windows] Windows hat Nimbra nicht zur Standard-Mail-App gemacht. Versuch es gleich noch einmal.
-       *[linux] Dein System hat Nimbra nicht zur Standard-Mail-App gemacht. Versuch es gleich noch einmal.
+        [macos] macOS hat Mail nicht zur Standard-Mail-App gemacht. Versuch es gleich noch einmal.
+        [windows] Windows hat Mail nicht zur Standard-Mail-App gemacht. Versuch es gleich noch einmal.
+       *[linux] Dein System hat Mail nicht zur Standard-Mail-App gemacht. Versuch es gleich noch einmal.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Abmelden
 # { $email } is the account's address.
 settings-sign-out-title = Von { $email } abmelden?
-settings-sign-out-detail = Nimbra meldet sich ab und löscht die E-Mails des Kontos und deine Notizen dazu von diesem { -device }. Die E-Mails auf dem Server und deine anderen Konten bleiben, wie sie sind.
+settings-sign-out-detail = Mail meldet sich ab und löscht die E-Mails des Kontos und deine Notizen dazu von diesem { -device }. Die E-Mails auf dem Server und deine anderen Konten bleiben, wie sie sind.
 # Under it, when the account still has something waiting; { $n } is how many.
 settings-sign-out-unsent =
     { $n ->
@@ -166,7 +166,7 @@ settings-account-last-on = Mindestens ein Konto bleibt eingeschaltet
 
 # Settings › General
 
-settings-login = Nimbra bei der Anmeldung öffnen
+settings-login = Mail bei der Anmeldung öffnen
 settings-check-every = Nach neuen E-Mails sehen
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } s
@@ -183,17 +183,17 @@ settings-save-ask-detail = Fragt bei jeder Datei, beginnend in { $folder }.
 # Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Nimbra in der Menüleiste zeigen
-       *[other] Nimbra im Infobereich behalten
+        [macos] Mail in der Menüleiste zeigen
+       *[other] Mail im Infobereich behalten
     }
 settings-tray-detail =
     { $os ->
-        [macos] Öffne Nimbra, sieh nach neuen E-Mails oder beende Nimbra über das Symbol in der Menüleiste.
-       *[other] Wenn du das Fenster schließt, läuft Nimbra im Infobereich weiter, sieht nach neuen E-Mails und benachrichtigt dich. Beenden kannst du es über das Menü des Symbols.
+        [macos] Öffne Mail, sieh nach neuen E-Mails oder beende Mail über das Symbol in der Menüleiste.
+       *[other] Wenn du das Fenster schließt, läuft Mail im Infobereich weiter, sieht nach neuen E-Mails und benachrichtigt dich. Beenden kannst du es über das Menü des Symbols.
     }
 # Linux, on a desktop with no tray (GNOME without an extension): in place of the two above.
-settings-tray-none = Nimbra im Hintergrund weiterlaufen lassen
-settings-tray-none-detail = Wenn du das Fenster schließt, läuft Nimbra weiter, sieht nach neuen E-Mails und benachrichtigt dich. Öffne Nimbra erneut, um das Fenster zurückzuholen, oder drücke darin { -mod }Q, um Nimbra zu beenden.
+settings-tray-none = Mail im Hintergrund weiterlaufen lassen
+settings-tray-none-detail = Wenn du das Fenster schließt, läuft Mail weiter, sieht nach neuen E-Mails und benachrichtigt dich. Öffne Mail erneut, um das Fenster zurückzuholen, oder drücke darin { -mod }Q, um Mail zu beenden.
 settings-auto-update = Automatisch aktualisieren
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
 # Windows' on Nimbra's GitHub releases, Linux's package source).
@@ -205,7 +205,7 @@ settings-auto-update-detail =
     }
 settings-mail-app = Standard-Mail-App
 settings-mail-app-make-default = Als Standard
-settings-mail-app-windows = Öffnet die Windows-Einstellungen, in denen du Nimbra für E-Mail wählst.
+settings-mail-app-windows = Öffnet die Windows-Einstellungen, in denen du Mail für E-Mail wählst.
 
 # Settings › Accounts
 
@@ -240,7 +240,7 @@ settings-theme-light = Hell
 settings-theme-dark = Dunkel
 settings-colors = Farben
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Mail
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -283,7 +283,7 @@ settings-custom-hex-detail = Eine Hex-Farbe oder eine dieser
 settings-custom-low-contrast = Mancher Text ist auf seinem Hintergrund schwer lesbar
 settings-custom-send = Senden
 settings-interface-size = Größe der Oberfläche
-settings-interface-size-detail = Alles in Nimbras Fenstern ({ -alt }{ -mod }+ und { -alt }{ -mod }−)
+settings-interface-size-detail = Alles in Mails Fenstern ({ -alt }{ -mod }+ und { -alt }{ -mod }−)
 settings-follow-text-size = Textgröße des Systems folgen
 settings-follow-text-size-detail = Die Größe der Oberfläche wächst mit der Textgröße aus den Bedienungshilfen des Systems
 settings-text-size = Textgröße der E-Mails
@@ -355,9 +355,9 @@ settings-text-size-back-to-default = Zurück zu Standard
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automatisch
-settings-app-icon-nimbra-light = Nimbra Hell
-settings-app-icon-nimbra-dark = Nimbra Dunkel
-settings-app-icon-detail = Wird { -dock } angezeigt, auch wenn Nimbra geschlossen ist.
+settings-app-icon-nimbra-light = Mail Hell
+settings-app-icon-nimbra-dark = Mail Dunkel
+settings-app-icon-detail = Wird { -dock } angezeigt, auch wenn Mail geschlossen ist.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -436,13 +436,13 @@ settings-addresses-default-detail = Neue Nachrichten beginnen mit dieser Adresse
 settings-addresses-remove = Adresse entfernen
 settings-addresses-unaligned = Gmail sendet sie über eigene Server, daher halten manche Empfänger sie vielleicht für Spam. Sende sie in Gmail über ihren eigenen SMTP-Server, oder nimm Gmail in SPF und DKIM ihrer Domain auf.
 settings-addresses-add-gmail = Adresse hinzufügen
-settings-addresses-add-gmail-detail = Gmail prüft zuerst, ob sie dir gehört. Nimbra übernimmt sie, sobald sie bereit ist.
+settings-addresses-add-gmail-detail = Gmail prüft zuerst, ob sie dir gehört. Mail übernimmt sie, sobald sie bereit ist.
 settings-addresses-open-gmail = Gmail-Einstellungen öffnen
 settings-addresses-add = Hinzufügen
 # Under the card of addresses.
 settings-addresses-caption-gmail = Diese stammen aus „E-Mail senden als“ in Gmail und bleiben damit abgeglichen. Gmail sendet von einer Adresse erst, wenn sie dort bestätigt wurde.
-settings-addresses-caption-jmap = Lege eine Adresse zuerst in den Einstellungen deines Anbieters als Identität an. Nimbra übernimmt sie, sobald sie bereit ist, und sendet von einer eingegebenen Adresse nur, wenn eine Identität sie abdeckt.
-settings-addresses-caption-other = Richte die Adresse zuerst bei deinem E-Mail-Anbieter ein. Nimbra sendet von ihr über den Server dieses Kontos, und ein Server, der sie nicht kennt, lehnt die Nachricht vielleicht ab oder sendet sie von deiner eigenen Adresse.
+settings-addresses-caption-jmap = Lege eine Adresse zuerst in den Einstellungen deines Anbieters als Identität an. Mail übernimmt sie, sobald sie bereit ist, und sendet von einer eingegebenen Adresse nur, wenn eine Identität sie abdeckt.
+settings-addresses-caption-other = Richte die Adresse zuerst bei deinem E-Mail-Anbieter ein. Mail sendet von ihr über den Server dieses Kontos, und ein Server, der sie nicht kennt, lehnt die Nachricht vielleicht ab oder sendet sie von deiner eigenen Adresse.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Das ist keine E-Mail-Adresse.
 settings-addresses-own-address = Das ist die eigene Adresse des Kontos.
@@ -462,7 +462,7 @@ settings-signatures-account = Jedes Konto hat seine Signaturen und alle, die mit
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = Ein Konto kann { $n } Signaturen haben.
 settings-signature-new = Neue Signatur
-settings-signature-sent-with = Gesendet mit Nimbra
+settings-signature-sent-with = Gesendet mit Mail
 # Beside the default signature, and its badge.
 settings-signature-default = Standard
 settings-signature-make-default = Als Standard
@@ -510,7 +510,7 @@ settings-signature-picture-prompt = Auswählen
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Die Datei konnte nicht gelesen werden.
 settings-signature-picture-too-large = Diese Datei ist größer als 10 MB. Wähle eine kleinere.
-settings-signature-picture-not-picture = Nimbra kann diese Datei nicht verwenden. Wähle ein Bild im Format PNG, JPEG, GIF oder WebP.
+settings-signature-picture-not-picture = Mail kann diese Datei nicht verwenden. Wähle ein Bild im Format PNG, JPEG, GIF oder WebP.
 settings-signature-picture-too-detailed = Dieses Bild ist für eine Signatur zu detailreich. Ein einfacheres Logo eignet sich am besten.
 settings-signature-picture-not-saved = Das Bild konnte nicht auf diesem { -device } gespeichert werden.
 
@@ -559,37 +559,37 @@ settings-notify = Bei neuen E-Mails benachrichtigen
 settings-mute-new-mail = Benachrichtigungen für neue E-Mails stummschalten
 settings-mute-spaces = Bereiche stummschalten
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Für Nimbra ausgeschaltet in { -notification-settings }.
+settings-notifications-blocked = Für Mail ausgeschaltet in { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Test senden
 settings-notification-testing = Warten auf das System …
 settings-notification-failed = Mitteilung konnte nicht gesendet werden. Prüfe deine Systemeinstellungen.
 settings-guide-ask = Mitteilungen für neue E-Mails erlauben
-settings-guide-ask-detail = Dein { -device } fragt, ob Nimbra dir Mitteilungen senden darf.
+settings-guide-ask-detail = Dein { -device } fragt, ob Mail dir Mitteilungen senden darf.
 settings-guide-allow = Erlaubnis anfragen
 settings-guide-prompt = Warten auf die Erlaubnis
 settings-guide-prompt-detail = Wähle „Erlauben“ in der Anfrage von { -os }.
 settings-guide-checking = Mitteilungseinstellungen werden geprüft …
-settings-guide-bundle = Öffne Nimbra.app, um Mitteilungen einzurichten.
+settings-guide-bundle = Öffne Mail.app, um Mitteilungen einzurichten.
 settings-guide-unavailable = Kein Zugriff auf die Mitteilungseinstellungen
-settings-guide-manual = Öffne Systemeinstellungen › Mitteilungen › Nimbra und kehre dann hierher zurück.
-settings-guide-blocked = Mitteilungen für Nimbra sind auf diesem { -device } aus
+settings-guide-manual = Öffne Systemeinstellungen › Mitteilungen › Mail und kehre dann hierher zurück.
+settings-guide-blocked = Mitteilungen für Mail sind auf diesem { -device } aus
 settings-guide-still-blocked = Mitteilungen sind in den Systemeinstellungen noch aus
 settings-guide-still-quiet = Banner sind in den Systemeinstellungen noch aus
-settings-guide-allow-detail = Schalte in Systemeinstellungen › Mitteilungen › Nimbra „Mitteilungen erlauben“ ein. Kehre zum Testen hierher zurück.
+settings-guide-allow-detail = Schalte in Systemeinstellungen › Mitteilungen › Mail „Mitteilungen erlauben“ ein. Kehre zum Testen hierher zurück.
 settings-guide-quiet = Banner sind aus
-settings-guide-banner-detail = Wähle in Systemeinstellungen › Mitteilungen › Nimbra „Banner“ oder „Hinweise“. Kehre zum Testen hierher zurück.
+settings-guide-banner-detail = Wähle in Systemeinstellungen › Mitteilungen › Mail „Banner“ oder „Hinweise“. Kehre zum Testen hierher zurück.
 settings-guide-open = Systemeinstellungen öffnen
 settings-guide-check = Erneut prüfen
 settings-guide-ready = Mitteilungen sind erlaubt
-settings-guide-sample = Dies ist eine Testmitteilung von Nimbra.
+settings-guide-sample = Dies ist eine Testmitteilung von Mail.
 settings-guide-test-detail = Sende ein Testbanner, ohne deine E-Mails zu verwenden.
 settings-guide-confirm = Hast du das Testbanner gesehen?
 settings-guide-seen = Ja, gesehen
 settings-guide-not-seen = Nein
 settings-guide-done = Mitteilungen funktionieren
 settings-guide-missing = Fokus und Bannereinstellungen prüfen
-settings-guide-focus = Prüfe im Kontrollzentrum, ob ein Fokus Nimbra stummschaltet. Wähle in Systemeinstellungen › Mitteilungen › Nimbra „Banner“ oder „Hinweise“. Versuche es dann erneut.
+settings-guide-focus = Prüfe im Kontrollzentrum, ob ein Fokus Mail stummschaltet. Wähle in Systemeinstellungen › Mitteilungen › Mail „Banner“ oder „Hinweise“. Versuche es dann erneut.
 settings-notify-about = Benachrichtigen für
 settings-notify-inbox = Posteingang
 settings-notify-all-folders = Alle Ordner
@@ -602,7 +602,7 @@ settings-badge = Kennzeichen am App-Symbol
 # macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Anzahl Ungelesener in der Menüleiste zeigen
-settings-menu-bar-count-off = Schalte dafür Nimbra in der Menüleiste zeigen unter Allgemein ein.
+settings-menu-bar-count-off = Schalte dafür Mail in der Menüleiste zeigen unter Allgemein ein.
 settings-badge-counts = Zähler im Kennzeichen
 settings-badge-spaces = Bereiche im Kennzeichen
 
@@ -630,7 +630,7 @@ settings-keep-years =
 settings-keep-everything = Alles
 settings-clear = Auf diesem { -device } gespeicherte E-Mails löschen
 settings-clear-detail = Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen.
-settings-clear-detail-contacts = Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Was Nimbra aus Apple Kontakte speichert, wird ebenfalls gelöscht, und Apple Kontakte wird ausgeschaltet.
+settings-clear-detail-contacts = Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Was Mail aus Apple Kontakte speichert, wird ebenfalls gelöscht, und Apple Kontakte wird ausgeschaltet.
 settings-clear-button = Löschen
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Alle löschen
@@ -651,13 +651,13 @@ settings-messages =
        *[other] { $count } Nachrichten
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Mail · { $size }
 settings-storage-this-account = Dieses Konto · { $size }
 settings-storage-other-accounts = Andere Konten · { $size }
 settings-storage-other-apps = Andere Apps · { $size }
 settings-storage-free = Frei · { $free } von { $total }
 settings-usage-counts = Anonyme Nutzungszählung
-settings-usage-counts-detail = Jeder Start sendet eine Zählung mit den Versionen der App und von { -os }: keine ID, keine Adresse, nichts über deine E-Mails. So wissen wir, wie viele Menschen Nimbra nutzen.
+settings-usage-counts-detail = Jeder Start sendet eine Zählung mit den Versionen der App und von { -os }: keine ID, keine Adresse, nichts über deine E-Mails. So wissen wir, wie viele Menschen Mail nutzen.
 # What Nimbra does to keep mail private, under the settings.
 settings-fact-encrypted = Verschlüsselt auf der Festplatte
 settings-fact-encrypted-detail =
@@ -674,7 +674,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Passwörter und Anmeldungen werden nie in eine Datei geschrieben.
 settings-fact-scopes = Nur, was nötig ist
-settings-fact-scopes-detail = Nimbra bittet ums Lesen, Ordnen und Senden. Für endgültiges Löschen fragt es einmal.
+settings-fact-scopes-detail = Mail bittet ums Lesen, Ordnen und Senden. Für endgültiges Löschen fragt es einmal.
 settings-fact-safe = E-Mails werden sicher angezeigt
 settings-fact-safe-detail = Skripte laufen nie, und Links öffnen sich in deinem Browser. Externe Bilder, die Absendern verraten können, dass du ihre E-Mail geöffnet hast, wählst du in Einstellungen › Lesen.
 settings-shortcuts-how = Klicke auf einen Kurzbefehl, um ihn zu ändern. Esc bricht ab.
@@ -773,7 +773,7 @@ settings-mailbox-use-spam = Als Spam verwenden
 settings-account-sign-in = Anmeldung
 settings-account-change-servers = Server ändern
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Eingang { $incoming }, Ausgang { $outgoing }. Ändere sie oder das Passwort: Nimbra prüft sie, bevor es sie übernimmt.
+settings-account-servers-detail = Eingang { $incoming }, Ausgang { $outgoing }. Ändere sie oder das Passwort: Mail prüft sie, bevor es sie übernimmt.
 settings-account-token-detail = Meldet sich mit einem API-Token von Fastmail an. Erstelle ein neues, wenn das alte nicht mehr funktioniert.
 settings-account-password-detail = Meldet sich mit seinem Passwort oder einem API-Schlüssel an.
 settings-account-sign-in-microsoft = Meldet sich bei Microsoft an, in deinem Browser.
@@ -799,10 +799,10 @@ settings-account-clear-detail = Gibt etwa { $size } frei. Die E-Mails bleiben au
 ## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
 
 settings-assistants-loading = Wird geladen…
-settings-assistants-on = Assistenten Nimbra nutzen lassen
+settings-assistants-on = Assistenten Mail nutzen lassen
 settings-assistants-on-detail = Claude, Cursor und andere Apps, die MCP sprechen, erreichen die Konten, die du unten erlaubst. Nichts wird geteilt, bis du für ein Konto eine Stufe wählst.
 settings-assistants-accounts = Konten
-settings-assistants-live = Nutzen Nimbra gerade
+settings-assistants-live = Nutzen Mail gerade
 settings-assistants-off = Aus
 settings-assistants-read = Lesen
 settings-assistants-triage = Ordnen
@@ -812,7 +812,7 @@ settings-assistants-off-detail = Assistenten sehen dieses Konto nicht.
 settings-assistants-read-detail = Assistenten können seine E-Mails und Anhänge durchsuchen und lesen.
 settings-assistants-triage-detail = Außerdem E-Mails archivieren, in den Papierkorb legen, mit Stern markieren, mit Labels versehen und als gelesen oder ungelesen markieren.
 settings-assistants-drafts-detail = Außerdem Entwürfe schreiben. Sie werden nur in den Entwürfen gespeichert.
-settings-assistants-send-detail = Außerdem darum bitten, einen Entwurf zu senden. Nimbra zeigt dir jede Nachricht, und nur dein Ja sendet sie.
+settings-assistants-send-detail = Außerdem darum bitten, einen Entwurf zu senden. Mail zeigt dir jede Nachricht, und nur dein Ja sendet sie.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Dateien auf diesem { -device }
 settings-assistants-files-label = An Entwürfe anhängen
@@ -828,15 +828,15 @@ settings-assistants-files-any-warning = Ein Assistent kann jede deiner Dateien a
 # The button of the system's folder picker.
 settings-assistants-files-choose = Erlauben
 settings-assistants-connect-title = Assistenten verbinden
-settings-assistants-claude-code = Führe dies einmal in einem Terminal aus, um Nimbra zu Claude Code hinzuzufügen.
+settings-assistants-claude-code = Führe dies einmal in einem Terminal aus, um Mail zu Claude Code hinzuzufügen.
 settings-assistants-copy = Kopieren
 settings-assistants-copied = Kopiert. Füge es dort ein, wo der Assistent danach fragt.
 settings-assistants-connect = Verbinden
 settings-assistants-disconnect = Trennen
-settings-assistants-connected = { $name } ist mit Nimbra verbunden.
-settings-assistants-not-connected = Fügt Nimbra zu den Einstellungen von { $name } hinzu.
+settings-assistants-connected = { $name } ist mit Mail verbunden.
+settings-assistants-not-connected = Fügt Mail zu den Einstellungen von { $name } hinzu.
 settings-assistants-not-installed = { $name } ist auf diesem Computer noch nicht eingerichtet.
-settings-assistants-restart-app = Verbunden. Starte die App neu, um Nimbra darin zu sehen.
+settings-assistants-restart-app = Verbunden. Starte die App neu, um Mail darin zu sehen.
 settings-assistants-removed = Getrennt.
 settings-assistants-status-connected = Verbunden
 settings-assistants-status-ready = Nicht verbunden
@@ -874,9 +874,9 @@ settings-assistants-was-refused = Abgelehnt
 settings-assistants-failed = Fehlgeschlagen
 settings-assistants-facts = Datenschutz und Sicherheit
 settings-assistants-fact-provider-title = Deine E-Mails gehen an den Anbieter des Assistenten
-settings-assistants-fact-provider = E-Mails, die ein Assistent liest, werden nach den Bedingungen dieses Anbieters verarbeitet. Nimbra trainiert nie mit deinen E-Mails.
+settings-assistants-fact-provider = E-Mails, die ein Assistent liest, werden nach den Bedingungen dieses Anbieters verarbeitet. Mail trainiert nie mit deinen E-Mails.
 settings-assistants-fact-send-title = Du gibst jede Nachricht frei
-settings-assistants-fact-send = Nichts wird ohne dein Ja in Nimbra gesendet, und danach kannst du es noch einige Sekunden lang rückgängig machen.
+settings-assistants-fact-send = Nichts wird ohne dein Ja in Mail gesendet, und danach kannst du es noch einige Sekunden lang rückgängig machen.
 settings-assistants-fact-never-title = Manches bleibt tabu
 settings-assistants-fact-never = Assistenten können nie E-Mails endgültig löschen, Einstellungen ändern oder deine Anmeldedaten sehen. Filter können sie nur mit deinem Ja hinzufügen oder löschen.
 settings-assistants-fact-injection-title = E-Mails können Anweisungen enthalten
@@ -893,7 +893,7 @@ settings-smime-import-prompt = Importieren
 settings-smime-import-button = Importieren
 settings-smime-cancel = Abbrechen
 settings-smime-password = Passwort für { $file }
-settings-smime-password-detail = Das Passwort, mit dem die Datei exportiert wurde. Nimbra bewahrt das Zertifikat in { -secrets } auf, nie die Datei oder ihr Passwort.
+settings-smime-password-detail = Das Passwort, mit dem die Datei exportiert wurde. Mail bewahrt das Zertifikat in { -secrets } auf, nie die Datei oder ihr Passwort.
 settings-smime-password-placeholder = Passwort
 settings-smime-issued = Ausgestellt von { $issuer }, gültig bis { $date }
 settings-smime-remove = Entfernen
@@ -902,7 +902,7 @@ settings-smime-remove-detail = Für dieses Zertifikat verschlüsselte E-Mails la
 settings-smime-sign = Neue Nachrichten signieren
 settings-smime-sign-detail = Empfänger sehen, dass die Nachricht von dir ist und nicht verändert wurde.
 settings-smime-encrypt = Neue Nachrichten verschlüsseln
-settings-smime-encrypt-detail = Nur Empfänger mit einem Zertifikat können sie lesen. Nimbra hat das Zertifikat eines Empfängers, sobald er dir eine signierte E-Mail schickt.
+settings-smime-encrypt-detail = Nur Empfänger mit einem Zertifikat können sie lesen. Mail hat das Zertifikat eines Empfängers, sobald er dir eine signierte E-Mail schickt.
 settings-smime-unreadable = Diese Datei konnte nicht gelesen werden.
 settings-smime-wrong-password = Mit diesem Passwort lässt sich die Datei nicht öffnen.
 settings-smime-no-key = Die Datei enthält ein Zertifikat, aber keinen privaten Schlüssel. Exportiere sie erneut mit ihrem Schlüssel.
@@ -920,7 +920,7 @@ settings-openpgp-import-prompt = Importieren
 settings-openpgp-import-button = Importieren
 settings-openpgp-cancel = Abbrechen
 settings-openpgp-passphrase = Passphrase für { $file }
-settings-openpgp-passphrase-detail = Dieser Schlüssel ist mit einer Passphrase geschützt. Nimbra fragt einmal danach und bewahrt den Schlüssel in { -secrets } auf, nie die Datei oder ihre Passphrase.
+settings-openpgp-passphrase-detail = Dieser Schlüssel ist mit einer Passphrase geschützt. Mail fragt einmal danach und bewahrt den Schlüssel in { -secrets } auf, nie die Datei oder ihre Passphrase.
 settings-openpgp-passphrase-placeholder = Passphrase
 settings-openpgp-fingerprint = Fingerabdruck { $fingerprint }
 settings-openpgp-details = { $algorithm }, erstellt am { $created }
@@ -945,7 +945,7 @@ settings-openpgp-scheme-detail = Dieses Konto hat ein S/MIME-Zertifikat und eine
 settings-openpgp-sign = Neue Nachrichten mit OpenPGP signieren
 settings-openpgp-sign-detail = Empfänger sehen, dass die Nachricht von dir ist und nicht verändert wurde.
 settings-openpgp-encrypt = Neue Nachrichten mit OpenPGP verschlüsseln
-settings-openpgp-encrypt-detail = Nur Empfänger, deren OpenPGP-Schlüssel Nimbra hat, können sie lesen.
+settings-openpgp-encrypt-detail = Nur Empfänger, deren OpenPGP-Schlüssel Mail hat, können sie lesen.
 settings-openpgp-unreadable = Diese Datei ist kein OpenPGP-Schlüssel.
 settings-openpgp-wrong-passphrase = Mit dieser Passphrase lässt sich der Schlüssel nicht entsperren.
 settings-openpgp-no-secret = Das ist ein öffentlicher Schlüssel. Importiere den geheimen Schlüssel, um zu signieren und verschlüsselte E-Mails zu lesen.
@@ -954,10 +954,10 @@ settings-openpgp-unusable = Dieser Schlüssel ist abgelaufen, wurde widerrufen o
 settings-openpgp-keychain = Der Schlüssel konnte nicht in { -secrets } gespeichert werden.
 settings-openpgp-not-created = Der Schlüssel konnte nicht erstellt werden: { $error }
 settings-openpgp-people = OpenPGP-Schlüssel anderer Personen
-settings-openpgp-people-detail = Die Schlüssel, mit denen Nimbra E-Mails an andere verschlüsselt und ihre Signaturen prüft.
+settings-openpgp-people-detail = Die Schlüssel, mit denen Mail E-Mails an andere verschlüsselt und ihre Signaturen prüft.
 settings-openpgp-people-import-title = Öffentlichen Schlüssel importieren
 settings-openpgp-people-empty = Noch keine Schlüssel
-settings-openpgp-people-empty-detail = Nimbra fügt einen hinzu, wenn du ihn importierst, ihn beim Schreiben findest oder ihn aus einer Nachricht hinzufügst.
+settings-openpgp-people-empty-detail = Mail fügt einen hinzu, wenn du ihn importierst, ihn beim Schreiben findest oder ihn aus einer Nachricht hinzufügst.
 settings-openpgp-people-added =
     { $count ->
         [one] { $count } Schlüssel hinzugefügt.
@@ -977,7 +977,7 @@ settings-openpgp-verify-ask = Vergleiche diesen Fingerabdruck mit { $address }
 settings-openpgp-verify-detail = Bitte die Person, dir ihren vorzulesen, persönlich oder bei einem Anruf. Markiere den Schlüssel nur als verifiziert, wenn jede Gruppe übereinstimmt.
 settings-openpgp-mark-verified = Als verifiziert markieren
 settings-openpgp-remove-key-ask = Schlüssel für { $address } entfernen?
-settings-openpgp-remove-key-detail = E-Mails an { $address } können erst wieder verschlüsselt werden, wenn Nimbra wieder einen Schlüssel für diese Adresse hat.
+settings-openpgp-remove-key-detail = E-Mails an { $address } können erst wieder verschlüsselt werden, wenn Mail wieder einen Schlüssel für diese Adresse hat.
 settings-notes = Notizen
 settings-row-notes = Notizen in der Liste anzeigen
 settings-row-notes-detail = Zeigt jede Notiz unter ihrer E-Mail in der Liste.
@@ -988,7 +988,7 @@ settings-note-color-detail = Für Notizen in der Liste und in geöffneten E-Mail
 settings-filters-what = Neue E-Mails beim Eingang sortieren.
 settings-filters-none = Keine Filter
 settings-filters-how = Wähle zum Erstellen „Ähnliche Nachrichten filtern“ im ⋯-Menü einer Nachricht oder „Neuer Filter“.
-settings-filters-when = Filter sortieren neue E-Mails automatisch. E-Mails, die eintreffen, während Nimbra geschlossen ist, werden beim nächsten Start von Nimbra sortiert. Filter werden auf diesem Computer gespeichert.
+settings-filters-when = Filter sortieren neue E-Mails automatisch. E-Mails, die eintreffen, während Mail geschlossen ist, werden beim nächsten Start von Mail sortiert. Filter werden auf diesem Computer gespeichert.
 settings-filter-new = Neuer Filter
 settings-filter-edit = Filter bearbeiten
 settings-filter-edit-button = Bearbeiten

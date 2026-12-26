@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Αποστολή…
-sending-recovery-incomplete = Το Nimbra δεν μπόρεσε να ελέγξει όλα τα μηνύματα σε αναμονή. Δείτε τα Απεσταλμένα και τα Πρόχειρα πριν στείλετε ξανά.
+sending-recovery-incomplete = Το Mail δεν μπόρεσε να ελέγξει όλα τα μηνύματα σε αναμονή. Δείτε τα Απεσταλμένα και τα Πρόχειρα πριν στείλετε ξανά.
 sending-sent = Το μήνυμα στάλθηκε.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Στάλθηκε το «{ $subject }», που περίμενε.
@@ -68,7 +68,7 @@ sending-called-back =
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Ένα μήνυμα
 sending-quoted-subject = «{ $subject }»
-sending-quit-writing = { $what } γραφόταν όταν έκλεισε το Nimbra.
-sending-quit-unscheduled = { $what } δεν είχε προγραμματιστεί πριν κλείσει το Nimbra.
+sending-quit-writing = { $what } γραφόταν όταν έκλεισε το Mail.
+sending-quit-unscheduled = { $what } δεν είχε προγραμματιστεί πριν κλείσει το Mail.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Αποθηκεύτηκε τοπικά και θα μπει στα Πρόχειρα μόλις απαντήσει ο διακομιστής.

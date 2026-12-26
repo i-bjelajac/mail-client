@@ -72,12 +72,12 @@ sidebar-demo-accounts = Praca · 3 konta
 sidebar-update-restart = Uruchom ponownie
 sidebar-update-install = Uaktualnij
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Nimbra { $version } jest gotowa
-sidebar-update-available = Dostępna jest Nimbra { $version }
-sidebar-update-restart-detail = Uruchom Nimbrę ponownie, aby uaktualnić
+sidebar-update-ready = Mail { $version } jest gotowy
+sidebar-update-available = Dostępny jest Mail { $version }
+sidebar-update-restart-detail = Uruchom Mail ponownie, aby uaktualnić
 sidebar-update-install-detail = Zainstaluj uaktualnienie
 # $version is the version just installed.
-sidebar-just-updated = Uaktualniono do Nimbry { $version }
+sidebar-just-updated = Uaktualniono do Maila { $version }
 sidebar-read-changelog = Przeczytaj listę zmian
 sidebar-open-release-notes = Otwórz informacje o wersji
 sidebar-dismiss = Zamknij

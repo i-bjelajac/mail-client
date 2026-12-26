@@ -111,7 +111,7 @@ pub fn install(labels: Labels) -> bool {
                 let _: () = msg_send![button, setImage: image];
                 let _: () = msg_send![image, release];
             }
-            let _: () = msg_send![button, setToolTip: ns_string("Nimbra")];
+            let _: () = msg_send![button, setToolTip: ns_string("Mail")];
         }
         let menu: *mut AnyObject = msg_send![class!(NSMenu), new];
         let empty = ns_string("");
@@ -174,9 +174,9 @@ pub fn set_count(count: u32, unread: &str) {
         let _: () = msg_send![button, setTitle: ns_string(&label)];
         let _: () = msg_send![button, setImagePosition: position];
         let tip = if label.is_empty() {
-            "Nimbra".to_string()
+            "Mail".to_string()
         } else {
-            format!("Nimbra\n{unread}")
+            format!("Mail\n{unread}")
         };
         let _: () = msg_send![button, setToolTip: ns_string(&tip)];
     }

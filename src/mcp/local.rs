@@ -53,8 +53,8 @@ pub const SETTING: &str = if cfg!(target_os = "macos") {
 /// What the assistant is told when the user allows no files.
 pub fn turned_off() -> String {
     format!(
-        "attaching files from this computer is off in Nimbra. Ask the user to allow it in \
-        Nimbra: {SETTING} (one folder, or any file). Until then, attach files from the \
+        "attaching files from this computer is off in Mail. Ask the user to allow it in \
+        Mail: {SETTING} (one folder, or any file). Until then, attach files from the \
         account's mail, or text files you write."
     )
 }
@@ -115,7 +115,7 @@ pub fn allowed(files: &Files, asked: &str, places: &Places, most: u64) -> Result
         return Err(format!("{asked} is not a file"));
     }
     let never = format!(
-        "{asked}: Nimbra never attaches files from there (hidden files and folders, and what \
+        "{asked}: Mail never attaches files from there (hidden files and folders, and what \
         the system and apps keep for themselves)"
     );
     if places.own.iter().any(|own| real.starts_with(own)) {
@@ -126,14 +126,14 @@ pub fn allowed(files: &Files, asked: &str, places: &Places, most: u64) -> Result
             let root = folder.canonicalize().map_err(|_| {
                 format!(
                     "the folder the user allows ({}) isn't there any more. Ask them to choose \
-                    it again in Nimbra: {SETTING}",
+                    it again in Mail: {SETTING}",
                     folder.display()
                 )
             })?;
             let Ok(inside) = real.strip_prefix(&root) else {
                 return Err(format!(
                     "{asked} is outside the folder the user allows ({}). Ask them to put the \
-                    file there, or to change {SETTING} in Nimbra",
+                    file there, or to change {SETTING} in Mail",
                     folder.display()
                 ));
             };

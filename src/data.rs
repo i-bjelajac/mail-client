@@ -960,7 +960,7 @@ fn sample_threads() -> Vec<Mail> {
             .into();
             // An HTML message with no styling of its own, to check the web view's defaults.
             m.html = Some(
-                "<p><b>3 issues</b> were assigned to you in <a href=\"https://example.com\">Nimbra</a>.</p>\
+                "<p><b>3 issues</b> were assigned to you in <a href=\"https://example.com\">Mail</a>.</p>\
                  <ol><li><b>NIM-214.</b> Command palette fuzzy matching, see <code>palette.rs</code></li>\
                  <li><b>NIM-219.</b> Snooze presets</li><li><b>NIM-223.</b> Keyboard hints overlap on narrow windows</li></ol>\
                  <p>Reply to this email directly or view it in Linear.</p>"
@@ -973,7 +973,7 @@ fn sample_threads() -> Vec<Mail> {
                 "Elena Brooks",
                 "EB",
                 Tone::Rose,
-                "Nimbra moodboard",
+                "Brand moodboard",
                 "Pulled a few references for the aurora wallpaper and the serif.",
                 "Wednesday",
             );

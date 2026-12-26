@@ -225,12 +225,7 @@ mod tests {
         let cx = app.add_empty_window();
         let (short, long) = cx.update(|window, _| {
             let toast = |button: &str| {
-                Toast::new(
-                    "Nimbra 0.1.78 is ready.",
-                    button,
-                    2000.,
-                    window.text_system(),
-                )
+                Toast::new("Mail 0.1.78 is ready.", button, 2000., window.text_system())
             };
             (toast("OK"), toast("Käynnistä uudelleen ja asenna päivitys"))
         });
@@ -251,11 +246,8 @@ mod tests {
                 (text.to_string().into(), button.to_string().into())
             };
             let cards = [
-                card("Nimbra 0.1.79 is ready. Restart to update.", "Restart"),
-                card(
-                    "Nimbra 0.1.79 is available.",
-                    "Aktualisieren und neu starten",
-                ),
+                card("Mail 0.1.79 is ready. Restart to update.", "Restart"),
+                card("Mail 0.1.79 is available.", "Aktualisieren und neu starten"),
                 card("Up to date.", "OK"),
             ];
             let each = cards

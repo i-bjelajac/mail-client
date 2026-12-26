@@ -114,7 +114,7 @@ fn suits(folders: bool, labels: &[String], move_to: Option<&str>) -> Result<(), 
 #[tool_router(router = filters_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Lists an account's filters: each a search that new mail must match and what Nimbra then does to it (archive, mark read, star, add labels, move to a folder, or trash). Kept on this computer.",
+        description = "Lists an account's filters: each a search that new mail must match and what Mail then does to it (archive, mark read, star, add labels, move to a folder, or trash). Kept on this computer.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn list_filters(
@@ -134,7 +134,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Makes a filter, as the user would in Nimbra › Settings › Filters: new mail arriving in the inbox after now that matches the search gets what it says done to it while Nimbra is open (mail already there is left as it is). label_ids add labels (Gmail, JMAP); move_to_id moves to one folder (Microsoft and other IMAP accounts; not a tag); both are ids list_mailboxes gives. Nimbra shows the user the filter, and only their yes makes it (waits up to 5 minutes). Needs the account's triage level.",
+        description = "Makes a filter, as the user would in Mail › Settings › Filters: new mail arriving in the inbox after now that matches the search gets what it says done to it while Mail is open (mail already there is left as it is). label_ids add labels (Gmail, JMAP); move_to_id moves to one folder (Microsoft and other IMAP accounts; not a tag); both are ids list_mailboxes gives. Mail shows the user the filter, and only their yes makes it (waits up to 5 minutes). Needs the account's triage level.",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -196,7 +196,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Deletes one of an account's filters (id from list_filters). Mail it already sorted stays where it is. Nimbra shows the user the filter, and only their yes deletes it (waits up to 5 minutes). Needs the account's triage level.",
+        description = "Deletes one of an account's filters (id from list_filters). Mail it already sorted stays where it is. Mail shows the user the filter, and only their yes deletes it (waits up to 5 minutes). Needs the account's triage level.",
         annotations(
             read_only_hint = false,
             destructive_hint = true,

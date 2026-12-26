@@ -576,7 +576,7 @@ fn app_menus() -> Vec<gpui::Menu> {
     vec![
         Menu {
             disabled: false,
-            name: "Nimbra".into(),
+            name: "Mail".into(),
             windows_menu: false,
             items: vec![
                 MenuItem::action(t!("menu-app-about-nimbra"), AboutNimbra),
@@ -1048,7 +1048,12 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                 window_background: crate::ui::main_window_background(),
                 window_min_size: Some(least),
                 ..crate::ui::app_window(
-                    "Nimbra",
+                    // Windows finds the window by this name (taskbar.rs, notify_windows.rs).
+                    if cfg!(target_os = "macos") {
+                        "Mail"
+                    } else {
+                        "Nimbra"
+                    },
                     window_bounds,
                     saved.map(|(display, _)| display),
                     18.,

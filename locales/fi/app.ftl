@@ -8,20 +8,20 @@ app-settings-window = Asetukset
 
 ## Where Nimbra keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra ei voinut lukea kirjautumistasi { -secrets }. Mitään ei poistettu, ja olet yhä kirjautuneena. Yritä uudelleen ja salli pääsy, jos { $os ->
+app-keychain-refused = Mail ei voinut lukea kirjautumistasi { -secrets }. Mitään ei poistettu, ja olet yhä kirjautuneena. Yritä uudelleen ja salli pääsy, jos { $os ->
         [linux] työpöytäsi
        *[other] { -os }
     } kysyy.
 app-keychain-waiting = { $os ->
         [linux] Työpöytäsi
        *[other] { -os }
-    } saattaa kysyä salasanaasi tai lupaa, ehkä toisen ikkunan takana. Nimbra jatkaa heti, kun se saa vastauksen.
-app-store-unavailable = Nimbra ei voinut avata tietoja, joita se säilyttää tässä { -device }. Mitään ei poistettu. Salli pääsy { $os ->
+    } saattaa kysyä salasanaasi tai lupaa, ehkä toisen ikkunan takana. Mail jatkaa heti, kun se saa vastauksen.
+app-store-unavailable = Mail ei voinut avata tietoja, joita se säilyttää tässä { -device }. Mitään ei poistettu. Salli pääsy { $os ->
         [macos] Avainnippuun
         [windows] Tunnistetietojen hallintaan
        *[linux] avainnippuun
-    } ja avaa Nimbra uudelleen.
-app-keyring-unavailable = Nimbra ei voi tallentaa eikä lukea kirjautumistasi: avainnippu ei käynnistynyt. Asenna tai käynnistä sellainen, joka tarjoaa Secret Servicen, kuten GNOME Keyring, KWallet tai KeePassXC, ja yritä uudelleen.
+    } ja avaa Mail uudelleen.
+app-keyring-unavailable = Mail ei voi tallentaa eikä lukea kirjautumistasi: avainnippu ei käynnistynyt. Asenna tai käynnistä sellainen, joka tarjoaa Secret Servicen, kuten GNOME Keyring, KWallet tai KeePassXC, ja yritä uudelleen.
 
 ## Mailbox names, as titles.
 
@@ -62,7 +62,7 @@ app-list-changed = Lista muuttui sillä välin, joten mitään ei tehty.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Tilin { $whose } kirjautuminen vanheni. Vaihda siihen, niin voit yhdistää uudelleen.
 app-another-sign-in-expired = Toisen tilin kirjautuminen vanheni. Vaihda siihen, niin voit yhdistää uudelleen.
-app-portable-unguarded = Nimbra ei voinut rajata tämän aseman kansioitaan vain sinun käyttöösi. Muut tämän tietokoneen käyttäjät voivat avata ja muuttaa niitä.
+app-portable-unguarded = Mail ei voinut rajata tämän aseman kansioitaan vain sinun käyttöösi. Muut tämän tietokoneen käyttäjät voivat avata ja muuttaa niitä.
 app-microsoft-expired = Microsoft-kirjautumisesi vanheni. Kirjaudu uudelleen jatkaaksesi.
 app-password-refused = Palvelin ei enää hyväksy tämän tilin salasanaa. Kirjaudu uudelleen jatkaaksesi.
 app-token-refused = Palvelin ei enää hyväksy tämän tilin API-tunnusta. Kirjaudu uudelleen jatkaaksesi.
@@ -79,7 +79,7 @@ app-delete-forever-body = Ne poistetaan palvelimelta lopullisesti. Tätä ei voi
 app-delete-forever = Poista pysyvästi
 # An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
 app-allow-assistant-title = Sallitaanko { $name }?
-app-allow-assistant-body = { $name } haluaa käyttää Nimbran avustajatyökaluja. Se pääsee vain tileille, jotka otat käyttöön kohdassa Asetukset › Avustajat MCP, ja Nimbra kysyy sinulta ennen kuin mitään lähetetään. Sen lukemat viestit menevät avustajan palveluntarjoajalle.
+app-allow-assistant-body = { $name } haluaa käyttää Mailin avustajatyökaluja. Se pääsee vain tileille, jotka otat käyttöön kohdassa Asetukset › Avustajat MCP, ja Mail kysyy sinulta ennen kuin mitään lähetetään. Sen lukemat viestit menevät avustajan palveluntarjoajalle.
 app-allow-assistant = Salli
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Lähetetäänkö { $name } -avustajan viesti?
@@ -100,7 +100,7 @@ app-assistant-filter-body = { $name } haluaa lisätä tämän suodattimen tilill
 app-assistant-filter-delete-title = Saako { $name } poistaa suodattimen?
 app-assistant-filter-delete-body = { $name } haluaa poistaa tämän suodattimen tililtä { $account }. Jo lajitellut viestit pysyvät paikoillaan.
 app-full-access-title = Vielä yksi lupa
-app-full-access-body = Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Nimbra ei pyydä ennen kuin sitä tarvitaan. Google avautuu selaimessa luvan antamista varten. Mitään ei poisteta ennen kuin annat sen.
+app-full-access-body = Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Mail ei pyydä ennen kuin sitä tarvitaan. Google avautuu selaimessa luvan antamista varten. Mitään ei poisteta ennen kuin annat sen.
 app-full-access-continue = Jatka selaimessa
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -143,7 +143,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Kirjaudu uudelleen
 app-status-sign-in = Kirjaudu sisään
-app-status-microsoft-ended = Microsoft päätti tämän tilin kirjautumisen. Nimbra avaa Microsoftin selaimessa, jotta voit kirjautua uudelleen.
+app-status-microsoft-ended = Microsoft päätti tämän tilin kirjautumisen. Mail avaa Microsoftin selaimessa, jotta voit kirjautua uudelleen.
 app-status-waiting-microsoft = Odotetaan Microsoftia
 app-status-waiting-google = Odotetaan Googlea
 app-status-finish-in-browser = Viimeistele kirjautuminen selaimessa ja palaa sitten tänne.
@@ -154,7 +154,7 @@ app-status-own-servers = Sähköpostipalvelin ei enää hyväksy tämän tilin s
 app-status-connect = Yhdistä postilaatikkosi
 app-status-first-gmail = Lisää Gmail Google-tilisi sovellussalasanalla tai mikä tahansa muu osoite. Sähköpostisi pysyy salattuna tässä { -device }.
 app-status-add-gmail = Lisää Gmail
-app-status-google = Nimbra avaa Googlen selaimessa kirjautumista varten. Se voi lukea ja arkistoida viestejäsi ja lähettää kirjoittamasi viestit. Ennen kuin viestejä poistetaan pysyvästi, Googlelta pyydetään lupaasi.
+app-status-google = Mail avaa Googlen selaimessa kirjautumista varten. Se voi lukea ja arkistoida viestejäsi ja lähettää kirjoittamasi viestit. Ennen kuin viestejä poistetaan pysyvästi, Googlelta pyydetään lupaasi.
 app-status-connect-gmail = Yhdistä Gmail
 app-status-failed = Jokin meni vikaan
 app-status-try-again = Yritä uudelleen
@@ -165,7 +165,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Haetaan saapuneita viestejä
 app-status-few-seconds = Tämä kestää muutaman sekunnin.
-app-welcome-private = Nimbra kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä { -device }.
+app-welcome-private = Mail kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä { -device }.
 app-status-other-address = Käytä toista osoitetta
 app-google-before = Kirjauduitko aiemmin Googlella?
 app-use-google-sign-in = Käytä Google-kirjautumista
@@ -207,8 +207,8 @@ app-diagnostics-body =
 
 app-contacts-about = Ehdottaa osoitteita, löytää henkilöitä haussa ja näyttää heidän kuvansa tämän Macin yhteystiedoista. Mitään ei lähetetä minnekään.
 app-contacts-restricted = Applen Yhteystiedot ei ole käytettävissä tässä Macissa.
-app-contacts-denied = Nimbralla ei ole lupaa lukea yhteystietojasi. Voit sallia sen Järjestelmäasetuksissa.
-app-contacts-not-asked = Nimbra tarvitsee luvan lukea yhteystietojasi.
+app-contacts-denied = Maililla ei ole lupaa lukea yhteystietojasi. Voit sallia sen Järjestelmäasetuksissa.
+app-contacts-not-asked = Mail tarvitsee luvan lukea yhteystietojasi.
 app-contacts-waiting = Odotetaan, että macOS kysyy sinulta lupaa.
 app-contacts-not-read = Yhteystietojasi ei voitu lukea.
 app-contacts-reading = Luetaan yhteystietojasi.
@@ -256,8 +256,8 @@ app-downloads = Lataukset
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Sähköpostipalvelimen vastaus kestää: suuren postilaatikon lataus voi viedä ensimmäisellä kerralla muutaman minuutin. Nimbra yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
-app-loading-rate-limited = Sähköpostipalvelu pyysi Nimbraa hidastamaan hetkeksi. Se yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
+app-loading-slow = Sähköpostipalvelimen vastaus kestää: suuren postilaatikon lataus voi viedä ensimmäisellä kerralla muutaman minuutin. Mail yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
+app-loading-rate-limited = Sähköpostipalvelu pyysi Mailia hidastamaan hetkeksi. Se yrittää itse uudelleen, sinun ei tarvitse tehdä mitään.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit). { $account } is its address.
@@ -268,7 +268,7 @@ app-cooldown-left = Yritetään uudelleen { $time } kuluttua
 app-cooldown-now = Yritetään uudelleen…
 # The notification when that starts.
 app-cooldown-title = Synkronointi keskeytetty
-app-cooldown-body = { $account } saavutti sähköpostipalvelunsa rajan. Nimbra yrittää itse uudelleen { $time } kuluttua.
+app-cooldown-body = { $account } saavutti sähköpostipalvelunsa rajan. Mail yrittää itse uudelleen { $time } kuluttua.
 
 ## For screen readers: the main window's panes.
 

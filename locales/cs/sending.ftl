@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Odesílání…
-sending-recovery-incomplete = Nimbra nemohla zkontrolovat všechny čekající zprávy. Než pošleš znovu, podívej se do Odeslaných a Konceptů.
+sending-recovery-incomplete = Mail nemohl zkontrolovat všechny čekající zprávy. Než pošleš znovu, podívej se do Odeslaných a Konceptů.
 sending-sent = Zpráva odeslána.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Čekající zpráva „{ $subject }“ byla odeslána.
@@ -84,7 +84,7 @@ sending-called-back =
 # A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Zpráva
 sending-quoted-subject = Zpráva „{ $subject }“
-sending-quit-writing = { $what } se psala, když se Nimbra ukončila.
-sending-quit-unscheduled = { $what } nebyla naplánována, než se Nimbra ukončila.
+sending-quit-writing = { $what } se psala, když se Mail ukončil.
+sending-quit-unscheduled = { $what } nebyla naplánována, než se Mail ukončil.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Je uložená místně a do konceptů se přesune, jakmile server odpoví.

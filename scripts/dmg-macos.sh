@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Packs Nimbra.app into a disk image that opens on the Inbox zero sky, with the app and an
+# Packs Mail.app into a disk image that opens on the Inbox zero sky, with the app and an
 # Applications shortcut to drag it onto (assets/dmg/background.png and @2x).
-# Usage: scripts/dmg-macos.sh <Nimbra.app> <out.dmg>
+# Usage: scripts/dmg-macos.sh <Mail.app> <out.dmg>
 # Uses dmgbuild, kept in its own Python environment in ~/.cache/nimbra (made on first use, and
 # again when scripts/dmg-requirements.txt changes), which writes the Finder layout itself, so
 # nothing has to drive Finder.
@@ -31,5 +31,5 @@ rm -f "$OUT"
 "$VENV/bin/dmgbuild" -s scripts/dmg-settings.py \
   -D app="$APP" -D background="$WORK/background.tiff" \
   ${ICON:+-D volume_icon="$ICON"} \
-  "Nimbra" "$OUT" >/dev/null
+  "Mail" "$OUT" >/dev/null
 echo "Packed $OUT"
