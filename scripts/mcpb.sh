@@ -27,7 +27,7 @@ else
   cp "$HELPER" "$scratch/server/$(basename "$HELPER")"
 fi
 sed "s/@VERSION@/$VERSION/" assistants/mcpb/manifest.json >"$scratch/manifest.json"
-cp assets/app-icons/borealis.png "$scratch/icon.png"
+cp assets/app-icons/nimbra-dark.png "$scratch/icon.png"
 out="$PWD/dist/Nimbra-$VERSION.mcpb"
 rm -f "$out"
 (cd "$scratch" && zip -qr -X "$out" manifest.json icon.png server)

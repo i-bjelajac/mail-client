@@ -363,20 +363,6 @@ settings-text-size-back-to-default = Back to Default
 settings-app-icon-nimbra = Automatic
 settings-app-icon-nimbra-light = Nimbra Light
 settings-app-icon-nimbra-dark = Nimbra Dark
-settings-app-icon-daybreak = Daybreak
-settings-app-icon-borealis = Borealis
-settings-app-icon-ember = Ember
-settings-app-icon-tide = Tide
-settings-app-icon-graphite = Graphite
-settings-app-icon-paper = Paper
-settings-app-icon-full-moon = Full Moon
-settings-app-icon-synthwave = Synthwave
-settings-app-icon-sakura = Sakura
-settings-app-icon-spectrum = Spectrum
-settings-app-icon-luxe = Luxe
-settings-app-icon-blue-moon = Blue Moon
-settings-app-icon-lunar-tide = Lunar Tide
-settings-app-icon-starlight = Starlight
 settings-app-icon-detail = Shown in { -dock }, also while Nimbra is closed.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures

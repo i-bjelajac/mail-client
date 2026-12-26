@@ -357,20 +357,6 @@ settings-text-size-back-to-default = Terug naar standaard
 settings-app-icon-nimbra = Automatisch
 settings-app-icon-nimbra-light = Nimbra licht
 settings-app-icon-nimbra-dark = Nimbra donker
-settings-app-icon-daybreak = Dageraad
-settings-app-icon-borealis = Borealis
-settings-app-icon-ember = Gloed
-settings-app-icon-tide = Getij
-settings-app-icon-graphite = Grafiet
-settings-app-icon-paper = Papier
-settings-app-icon-full-moon = Volle maan
-settings-app-icon-synthwave = Synthwave
-settings-app-icon-sakura = Sakura
-settings-app-icon-spectrum = Spectrum
-settings-app-icon-luxe = Luxe
-settings-app-icon-blue-moon = Blauwe maan
-settings-app-icon-lunar-tide = Maangetij
-settings-app-icon-starlight = Sterrenlicht
 settings-app-icon-detail = Zichtbaar in { -dock }, ook als Nimbra gesloten is.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures

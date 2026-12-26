@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
-"""The app icon and its alternates (Settings › Appearance › App Icon), and the pictures
-made from them.
+"""The app icon and the pictures made from it.
 
 The icon is an Icon Composer document, assets/AppIcon.icon, with a Default (light), a Dark
 and a Tinted look: a plain envelope, one white shape drawn here (`envelope_svg`), on a
-gradient. The alternates are the Alternate app icons grid in Figma: each one a single
-1024 px picture.
+gradient.
 
-    scripts/app-icons.py                  # write icon.json and render the pictures
-    scripts/app-icons.py --import <dir>   # also the alternates, from a Figma export
-
-An export is a folder holding each alternate as <key>.png (1024 px, square, opaque). They
-are not kept in the repository: without --import only the default is rendered again.
+    scripts/app-icons.py    # write icon.json and the envelope, and render the pictures
 
 Rendering needs Xcode's Icon Composer (ictool) and ImageMagick. It writes:
-  assets/app-icons/<key>.png (nimbra-light, nimbra-dark too)  the Dock pictures (512 px, the
+  assets/app-icons/nimbra-light.png, nimbra-dark.png       the Dock pictures (512 px, the
                                                             icon 412 px, the Dock's margin)
   assets/app-icon.png, app-icon-dark.png                    Settings › About (192 px)
   assets/app-icon[-dark]-36.png, -56.png                    small, in the app
@@ -22,12 +16,11 @@ Rendering needs Xcode's Icon Composer (ictool) and ImageMagick. It writes:
   assets/windows/nimbra.ico                                 Windows (16 to 256 px)
   .github/assets/app-icon-512.png                           listings (512 px, a shadow)
 assets/tray-macos.png, the menu bar's and the widgets' (the envelope alone, in black, 40 px
-wide in 48 by 36), was drawn from the same shape. Linux's are made by scripts/linux-icons.sh, from the same document.
+wide in 48 by 36), was drawn from the same shape. Linux's are made by
+scripts/linux-icons.sh, from the same document.
 """
 
-import argparse
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -47,10 +40,6 @@ BODY = 412
 # The default's backgrounds (top, bottom) and its envelope's colour, in each look.
 DEFAULT_BG = {"light": ("#8B7CFF", "#5340D6"), "dark": ("#2B2842", "#14121D")}
 ENVELOPE = {"light": "#FFFFFF", "dark": "#B8AEFF"}
-# The alternates, in the order Settings shows them (src/app_icon.rs).
-THEMES = ["daybreak", "borealis", "ember", "tide", "graphite", "paper", "full-moon",
-          "synthwave", "sakura", "spectrum", "luxe", "blue-moon", "lunar-tide", "starlight"]
-
 # The envelope on the 1024 px canvas: its box, its corners' radius, how deep its flap's fold
 # comes down, where the fold meets the sides, and the width of the gap that draws it.
 LEFT, TOP, RIGHT, BOTTOM, CORNER = 202, 292, 822, 732, 84
@@ -123,17 +112,6 @@ def default_document():
             "supported-platforms": {"squares": "shared"}}
 
 
-def alternate_document(doc, picture):
-    """An alternate as a throwaway Icon Composer document: its picture, edge to edge, one
-    look in every appearance. Icon Composer gives it the system's shape and edge."""
-    (doc / "Assets").mkdir(parents=True)
-    shutil.copyfile(picture, doc / "Assets/art.png")
-    art = {"name": "art", "image-name": "art.png", "glass": False}
-    (doc / "icon.json").write_text(json.dumps(
-        {"groups": [group("Art", [art])], "supported-platforms": {"squares": "shared"}},
-        indent=2) + "\n")
-
-
 # Rendering
 
 def ictool(doc, out, body, rendition="Default"):
@@ -179,10 +157,6 @@ def render_extras(scratch):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--import", dest="export", type=Path,
-                        help="a Figma export of the alternates, to render too")
-    args = parser.parse_args()
     if not ICTOOL.exists():
         sys.exit(f"Icon Composer's ictool not found at {ICTOOL}")
 
@@ -192,13 +166,7 @@ def main():
     render(BASE, OUT / "nimbra-light.png", SIZE, BODY)
     render(BASE, OUT / "nimbra-dark.png", SIZE, BODY, "Dark")
     with tempfile.TemporaryDirectory() as scratch:
-        scratch = Path(scratch)
-        for key in THEMES if args.export else []:
-            doc = scratch / f"{key}.icon"
-            alternate_document(doc, args.export / f"{key}.png")
-            render(doc, OUT / f"{key}.png", SIZE, BODY)
-            print(f"{key}: {OUT / f'{key}.png'}")
-        render_extras(scratch)
+        render_extras(Path(scratch))
 
 
 if __name__ == "__main__":

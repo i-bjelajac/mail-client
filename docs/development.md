@@ -113,9 +113,9 @@ Render a preview from the command line (`--rendition` takes `Default`, `Dark`, `
   --platform macOS --rendition Default --width 512 --height 512 --scale 1
 ```
 
-### Alternate icons
+### Light, dark or automatic
 
-Settings › Appearance › App Icon offers fourteen alternates beside the default (`src/app_icon.rs`). They are designed in Figma (🎨 Brand · App icon › Alternate app icons), each a single 1024 px picture, and rendered to `assets/app-icons/<key>.png` (512 px, the icon 412 px in the middle, the Dock's margin around it) by `scripts/app-icons.py --import`, which puts each picture in a throwaway Icon Composer document so it gets the system's shape and edge. The pictures are not kept in the repository: export them again to render the alternates again. A picked icon is set as the Dock icon while the app runs. While it is closed, the Dock tile plug-in (`macos/DockTile`, built into `Contents/PlugIns` by `scripts/bundle-macos.sh` and signed before the app) shows it: it reads the choice from the app's preferences (`DockIcon`) and the picture from `Contents/Resources/AppIcons`, and the app tells it of a change with a distributed notification. Finder still shows the bundle's own icon. A Dock that ran before the plug-in was installed may need `killall Dock` to load it.
+Settings › Appearance › App Icon offers the icon following the system's style, or always in its light or its dark look (`src/app_icon.rs`). The two looks are `assets/app-icons/nimbra-light.png` and `nimbra-dark.png` (512 px, the icon 412 px in the middle, the Dock's margin around it), rendered by `scripts/app-icons.py`. A picked icon is set as the Dock icon while the app runs. While it is closed, the Dock tile plug-in (`macos/DockTile`, built into `Contents/PlugIns` by `scripts/bundle-macos.sh` and signed before the app) shows it: it reads the choice from the app's preferences (`DockIcon`) and the picture from `Contents/Resources/AppIcons`, and the app tells it of a change with a distributed notification. Finder still shows the bundle's own icon. A Dock that ran before the plug-in was installed may need `killall Dock` to load it.
 
 ## Desktop widgets
 

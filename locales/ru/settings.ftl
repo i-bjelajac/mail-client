@@ -373,20 +373,6 @@ settings-text-size-back-to-default = Вернуть обычный
 settings-app-icon-nimbra = Автоматически
 settings-app-icon-nimbra-light = Nimbra светлая
 settings-app-icon-nimbra-dark = Nimbra тёмная
-settings-app-icon-daybreak = Рассвет
-settings-app-icon-borealis = Сияние
-settings-app-icon-ember = Уголёк
-settings-app-icon-tide = Прилив
-settings-app-icon-graphite = Графит
-settings-app-icon-paper = Бумага
-settings-app-icon-full-moon = Полнолуние
-settings-app-icon-synthwave = Synthwave
-settings-app-icon-sakura = Сакура
-settings-app-icon-spectrum = Спектр
-settings-app-icon-luxe = Люкс
-settings-app-icon-blue-moon = Голубая луна
-settings-app-icon-lunar-tide = Лунный прилив
-settings-app-icon-starlight = Звёздный свет
 settings-app-icon-detail = Отображается { -dock }, даже когда Nimbra закрыта.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures

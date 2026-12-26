@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds target/bundle/Nimbra.app: the release binary plus the Icon Composer icon, the
-# alternate icons, the Dock tile plug-in and the desktop widgets.
+# light and dark icons, the Dock tile plug-in and the desktop widgets.
 # Needs Xcode 26 or newer for `actool` support of .icon files.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -73,7 +73,7 @@ cp "$(dirname "$BIN")/nimbra-mcp" "$APP/Contents/MacOS/nimbra-mcp"
 cp assets/sounds/mail.caf "$APP/Contents/Resources/mail.caf"
 cp assets/sounds/welcome.caf "$APP/Contents/Resources/welcome.caf"
 
-# The alternate app icons (Settings › Appearance › App Icon), and the Dock tile plug-in
+# The icon in its light and dark looks (Settings › Appearance › App Icon), and the Dock tile plug-in
 # that keeps the picked one on the Dock while Nimbra is closed (macos/DockTile).
 mkdir -p "$APP/Contents/Resources/AppIcons"
 cp assets/app-icons/*.png "$APP/Contents/Resources/AppIcons/"

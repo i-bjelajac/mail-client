@@ -1,12 +1,11 @@
 //! The app's icon in the Dock: the default (the bundle's own, from `assets/AppIcon.icon`)
-//! or one of the alternates picked in Settings › Appearance. An alternate is the Dock icon
-//! while Nimbra runs, and the Dock tile plug-in (macos/DockTile) keeps it there while it is
-//! closed, and Finder shows it as the app's custom icon (as it shows one set in Get Info).
+//! or one of its two looks, kept whatever the system's style, picked in Settings ›
+//! Appearance. A picked look is the Dock icon while Nimbra runs, and the Dock tile plug-in
+//! (macos/DockTile) keeps it there while it is closed, and Finder shows it as the app's custom icon (as it shows one set in Get Info).
 //! The choice is kept next to the window's frame and put back at launch.
 //!
-//! The alternates are designed in Figma (🎨 Brand · App icon › Alternate app icons). Each
-//! is a picture from there, rendered through Icon Composer to a 512 px PNG with the Dock's
-//! margin, `assets/app-icons/<key>.png`, by `scripts/app-icons.py`.
+//! Each look is a 512 px PNG with the Dock's margin, `assets/app-icons/<key>.png`, made
+//! by `scripts/app-icons.py`.
 
 use std::cell::Cell;
 use std::path::PathBuf;
@@ -21,21 +20,8 @@ pub struct Choice {
     png: Option<&'static [u8]>,
 }
 
-macro_rules! alternate {
-    ($key:literal) => {
-        Choice {
-            key: $key,
-            png: Some(include_bytes!(concat!(
-                "../assets/app-icons/",
-                $key,
-                ".png"
-            ))),
-        }
-    };
-}
-
 /// Every icon, the default first, in the order Settings shows them.
-pub const CHOICES: [Choice; 17] = [
+pub const CHOICES: [Choice; 3] = [
     Choice {
         key: DEFAULT,
         png: None,
@@ -48,20 +34,6 @@ pub const CHOICES: [Choice; 17] = [
         key: "nimbra-dark",
         png: Some(DEFAULT_DARK),
     },
-    alternate!("daybreak"),
-    alternate!("borealis"),
-    alternate!("ember"),
-    alternate!("tide"),
-    alternate!("graphite"),
-    alternate!("paper"),
-    alternate!("full-moon"),
-    alternate!("synthwave"),
-    alternate!("sakura"),
-    alternate!("spectrum"),
-    alternate!("luxe"),
-    alternate!("blue-moon"),
-    alternate!("lunar-tide"),
-    alternate!("starlight"),
 ];
 
 pub const DEFAULT: &str = "nimbra";
@@ -69,8 +41,8 @@ pub const DEFAULT: &str = "nimbra";
 /// The size Settings shows an icon at, in points.
 pub const THUMB: f32 = 64.;
 
-/// The default icon in each look, as the alternates are made (`scripts/app-icons.py`), and
-/// named as the choices that keep to one (the Dock tile plug-in finds them by key).
+/// The default icon in each look (`scripts/app-icons.py`), named as the choices that keep to
+/// one (the Dock tile plug-in finds them by key).
 const DEFAULT_LIGHT: &[u8] = include_bytes!("../assets/app-icons/nimbra-light.png");
 const DEFAULT_DARK: &[u8] = include_bytes!("../assets/app-icons/nimbra-dark.png");
 
@@ -167,9 +139,11 @@ pub fn current() -> &'static str {
     CURRENT.with(Cell::get)
 }
 
-/// At launch: the kept choice goes back on the Dock. Main thread.
+/// At launch: the kept choice goes back on the Dock, or the default where the kept one is
+/// an icon Nimbra no longer has. Main thread.
 pub fn restore() {
-    if let Some(choice) = load().and_then(|key| find(&key)) {
+    if let Some(key) = load() {
+        let choice = find(&key).unwrap_or(&CHOICES[0]);
         CURRENT.with(|current| current.set(choice.key));
         show(choice);
         // For the Dock tile plug-in, also when the choice was kept before it came.
@@ -472,7 +446,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn keys_are_unique_and_every_alternate_has_a_picture() {
+    fn keys_are_unique_and_every_fixed_look_has_a_picture() {
         let mut keys: Vec<&str> = CHOICES.iter().map(|c| c.key).collect();
         keys.sort_unstable();
         keys.dedup();
@@ -531,19 +505,21 @@ mod tests {
         assert_eq!(finder_step(DEFAULT, None, true), Leave);
         assert_eq!(finder_step(DEFAULT, Some(DEFAULT), true), Leave);
         // A pick is given once, and again only if the bundle lost it (an update).
-        assert_eq!(finder_step("ember", None, false), Set);
-        assert_eq!(finder_step("ember", Some("ember"), true), Leave);
-        assert_eq!(finder_step("ember", Some("ember"), false), Set);
-        assert_eq!(finder_step("tide", Some("ember"), true), Set);
-        assert_eq!(finder_step("tide", Some(DEFAULT), false), Set);
+        assert_eq!(finder_step("nimbra-dark", None, false), Set);
+        assert_eq!(finder_step("nimbra-dark", Some("nimbra-dark"), true), Leave);
+        assert_eq!(finder_step("nimbra-dark", Some("nimbra-dark"), false), Set);
+        assert_eq!(finder_step("nimbra-light", Some("nimbra-dark"), true), Set);
+        assert_eq!(finder_step("nimbra-light", Some(DEFAULT), false), Set);
         // Back to the default: the custom icon is cleared, or only noted once it is gone.
-        assert_eq!(finder_step(DEFAULT, Some("ember"), true), Set);
-        assert_eq!(finder_step(DEFAULT, Some("ember"), false), Note);
+        assert_eq!(finder_step(DEFAULT, Some("nimbra-dark"), true), Set);
+        assert_eq!(finder_step(DEFAULT, Some("nimbra-dark"), false), Note);
     }
 
     #[test]
     fn an_unknown_key_is_no_choice() {
         assert!(find("no-such-icon").is_none());
-        assert_eq!(find("full-moon").map(|c| c.key), Some("full-moon"));
+        // One Nimbra had before: whoever picked it gets the default (`restore`).
+        assert!(find("full-moon").is_none());
+        assert_eq!(find("nimbra-dark").map(|c| c.key), Some("nimbra-dark"));
     }
 }

@@ -360,20 +360,6 @@ settings-text-size-back-to-default = Kthe te e parazgjedhura
 settings-app-icon-nimbra = Automatike
 settings-app-icon-nimbra-light = Nimbra e çelët
 settings-app-icon-nimbra-dark = Nimbra e errët
-settings-app-icon-daybreak = Agimi
-settings-app-icon-borealis = Borealis
-settings-app-icon-ember = Prushi
-settings-app-icon-tide = Batica
-settings-app-icon-graphite = Grafit
-settings-app-icon-paper = Letër
-settings-app-icon-full-moon = Hëna e plotë
-settings-app-icon-synthwave = Synthwave
-settings-app-icon-sakura = Sakura
-settings-app-icon-spectrum = Spektri
-settings-app-icon-luxe = Luks
-settings-app-icon-blue-moon = Hëna blu
-settings-app-icon-lunar-tide = Batica e hënës
-settings-app-icon-starlight = Drita e yjeve
 settings-app-icon-detail = Shfaqet te { -dock }, edhe kur Nimbra është e mbyllur.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
