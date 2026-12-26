@@ -139,7 +139,8 @@ impl ShortcutsSheet {
         let widths: Vec<f32> = tabs
             .iter()
             .map(|tab| {
-                (text_width(&tab.name, 13., crate::theme::SANS, cx) + 2. * TAB_PAD + 2.).ceil()
+                (text_width(&tab.name, 13., crate::ui_font::family(), cx) + 2. * TAB_PAD + 2.)
+                    .ceil()
             })
             .collect();
         let spot = |tab: usize| {
@@ -336,7 +337,7 @@ impl Render for ShortcutsSheet {
             .px(dp(PAD))
             .pb(dp(PAD))
             .bg(t.raised)
-            .font_family(crate::theme::SANS)
+            .font_family(crate::ui_font::family())
             .text_size(dp(13.))
             .line_height(dp(18.))
             .text_color(t.text)
@@ -555,7 +556,7 @@ mod tests {
                 names
                     .map(|name| {
                         let words = crate::i18n::lookup_in(language, name).unwrap();
-                        text_width(&words, 13., crate::theme::SANS, cx) + 2. * TAB_PAD + 4.
+                        text_width(&words, 13., crate::ui_font::family(), cx) + 2. * TAB_PAD + 4.
                     })
                     .sum()
             });

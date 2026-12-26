@@ -3909,8 +3909,8 @@ impl Nimbra {
         };
         // As wide as its message on one line (with its padding and border), from 440 up to
         // 560; a longer message wraps rather than stretching the sheet across the window.
-        let width =
-            (text_width(&body, 13., crate::theme::SANS, cx) + 2. * 22. + 2. + 2.).clamp(440., 560.);
+        let width = (text_width(&body, 13., crate::ui_font::family(), cx) + 2. * 22. + 2. + 2.)
+            .clamp(440., 560.);
         // The accounts to delete a label of every account's from, each picked or not, and
         // what deleting it there does to the mail.
         let picker = match &self.confirm {
@@ -5095,7 +5095,7 @@ fn balance_title(text: &str, size: f32, width: f32, cx: &App) -> String {
         return text.to_string();
     }
     let measure =
-        |s: &str| -> f32 { text_width_in(s, size, crate::theme::SANS, SUBJECT_WEIGHT, cx) };
+        |s: &str| -> f32 { text_width_in(s, size, crate::ui_font::family(), SUBJECT_WEIGHT, cx) };
     let words: Vec<&str> = text.split(' ').collect();
     let widths: Vec<f32> = words.iter().map(|w| measure(w)).collect();
     let space = measure(" ");
@@ -5146,7 +5146,7 @@ fn balance_title(text: &str, size: f32, width: f32, cx: &App) -> String {
 /// An open email's subject: `SANS` in semibold, its lines balanced by `balance_title`.
 fn subject_title(text: impl IntoElement, size: f32, color: Hsla) -> Div {
     div()
-        .font_family(crate::theme::SANS)
+        .font_family(crate::ui_font::family())
         .font_weight(SUBJECT_WEIGHT)
         .text_size(dp(size))
         .line_height(dp(subject_line(size)))
@@ -5213,7 +5213,7 @@ fn empty_line(line: impl IntoElement, color: Hsla) -> Div {
 /// A big title: a page's, a sheet's or an empty pane's, in `SANS` semibold at `size`.
 fn title_text(text: &str, size: f32, color: Hsla) -> Div {
     div()
-        .font_family(crate::theme::SANS)
+        .font_family(crate::ui_font::family())
         .font_weight(FontWeight::SEMIBOLD)
         .text_size(dp(size))
         .line_height(dp((size * 1.25).round()))
@@ -6875,7 +6875,7 @@ impl Nimbra {
             .relative()
             .flex()
             .size_full()
-            .font_family(crate::theme::SANS)
+            .font_family(crate::ui_font::family())
             .text_size(dp(13.))
             .line_height(dp(18.))
             .text_color(t.text)
@@ -6955,11 +6955,7 @@ impl Nimbra {
                 // On Linux, docked too, while it is see-through: the window has its own colour
                 // under everything there (`ui::backdrop`), and its frame's shadow (`csd`).
                 .when(
-                    if cfg!(target_os = "linux") {
-                        t.sidebar.a < 1.
-                    } else {
-                        floating
-                    },
+                    t.sidebar.a < 1. && (floating || cfg!(target_os = "linux")),
                     |d| {
                         d.child(
                             div()

@@ -35,6 +35,7 @@ const SAVING: &str = "saving";
 const AI: &str = "ai";
 const NOTES: &str = "notes";
 const DISPLAY: &str = "display";
+const FONT: &str = "font";
 
 /// The stores the accounts' filters are kept in (`Nimbra::filter_stores`).
 struct FilterStores {
@@ -110,6 +111,7 @@ impl Nimbra {
                 prefs: crate::display_prefs::current(),
                 interface_size: Some(crate::ui::interface_size(self.settings.interface_zoom)),
             }),
+            font: Some(crate::ui_font::current()),
         })?;
         backup::export_with(&self.settings, app, |id| {
             filters.get(id).cloned().unwrap_or_default()
@@ -208,6 +210,9 @@ impl Nimbra {
                 self.set_interface_zoom(size, cx);
             }
             self.set_display_prefs(display.prefs, cx);
+        }
+        if let Some(font) = part.font {
+            self.set_ui_font(font, cx);
         }
         // The Dock's and the menu bar's counts, with what they count, as the file has them.
         self.badge_changed(cx);
@@ -603,6 +608,8 @@ struct AppPart {
     /// Settings › Appearance: the system's text size followed, the contrast, and the
     /// interface size as picked (`display_prefs.rs`).
     display: Option<DisplayPart>,
+    /// Settings › Appearance › Font (`ui_font.rs`).
+    font: Option<crate::ui_font::FontPrefs>,
 }
 
 /// The app's part of Appearance that follows the system's display settings.
@@ -636,6 +643,7 @@ fn app_values(
         (AI, json(&part.ai)?),
         (NOTES, json(&part.notes)?),
         (DISPLAY, json(&part.display)?),
+        (FONT, json(&part.font)?),
     ];
     Ok(parts
         .into_iter()
@@ -671,6 +679,7 @@ fn app_part(app: &std::collections::BTreeMap<String, serde_json::Value>) -> AppP
         ai: read(app, AI),
         notes: read(app, NOTES),
         display: read(app, DISPLAY),
+        font: read(app, FONT),
     }
 }
 
@@ -1148,6 +1157,9 @@ mod tests {
                     contrast: crate::display_prefs::Contrast::Increased,
                 },
                 interface_size: Some(200),
+            }),
+            font: Some(crate::ui_font::FontPrefs {
+                family: Some("Avenir".into()),
             }),
         }
     }

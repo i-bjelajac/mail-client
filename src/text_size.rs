@@ -381,7 +381,7 @@ impl Render for TextSizePopup {
             .on_key_down(cx.listener(Self::key_down))
             .size_full()
             .p(dp(MENU_MARGIN))
-            .font_family(crate::theme::SANS)
+            .font_family(crate::ui_font::family())
             .text_color(t.text)
             .child(
                 div()

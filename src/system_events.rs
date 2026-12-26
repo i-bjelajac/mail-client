@@ -1240,6 +1240,17 @@ impl Nimbra {
         self.set_interface_zoom(steps[to], cx);
     }
 
+    /// Settings › Appearance › Font: every window drawn in it at once; remembered
+    /// (`font.json`).
+    pub(super) fn set_ui_font(&mut self, prefs: crate::ui_font::FontPrefs, cx: &mut Context<Self>) {
+        crate::ui_font::set(prefs, cx);
+        crate::ui::measure_capitals(cx);
+        // Menus are their own windows, sized for the font they opened in.
+        self.close_menu_window(cx);
+        cx.refresh_windows();
+        cx.notify();
+    }
+
     /// Settings › Appearance: whether the system's text size is followed, and the contrast;
     /// remembered (`display.json`), and followed at once.
     pub(super) fn set_display_prefs(

@@ -286,6 +286,10 @@ settings-custom-done = Done
 settings-custom-hex-detail = A hex color, or one of these
 settings-custom-low-contrast = Some text may be hard to read on its background
 settings-custom-send = Send
+settings-font = Font
+settings-font-detail = The text of Mail's windows. Formatted emails keep their own fonts.
+# The app's own font, first in the list of those installed.
+settings-font-default = Default
 settings-interface-size = Interface size
 settings-interface-size-detail = Everything in Mail's windows ({ -alt }{ -mod }+ and { -alt }{ -mod }−)
 settings-follow-text-size = Follow the system's text size

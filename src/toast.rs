@@ -57,7 +57,7 @@ impl Toast {
                 len: line.len(),
                 font: gpui::Font {
                     weight,
-                    ..gpui::font(crate::theme::SANS)
+                    ..gpui::font(crate::ui_font::family())
                 },
                 color: gpui::black(),
                 background_color: None,

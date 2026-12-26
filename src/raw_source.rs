@@ -625,7 +625,7 @@ impl Nimbra {
             t!("reading-source-tab-headers"),
         );
         let seg_w = |label: &str| {
-            (text_width(label, SEG_TEXT, crate::theme::SANS, cx) + 2. * SEG_PAD + 2.).ceil()
+            (text_width(label, SEG_TEXT, crate::ui_font::family(), cx) + 2. * SEG_PAD + 2.).ceil()
         };
         let seg_widths = [seg_w(&full_label), seg_w(&headers_label)];
         let spot = |tab: SourceTab| match tab {

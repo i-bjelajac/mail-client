@@ -3022,7 +3022,7 @@ fn hint_width(keys: &[&str], label: &str, cx: &App) -> f32 {
         .iter()
         .map(|k| (text_width(k, 11., crate::theme::MONO, cx) + 10.).max(18.) + 2. + 5.)
         .sum();
-    keys + text_width(label, 12., crate::theme::SANS, cx)
+    keys + text_width(label, 12., crate::ui_font::family(), cx)
 }
 
 fn panel_footer_frame(t: &Theme) -> gpui::Div {

@@ -105,6 +105,7 @@ mod tooltip;
 mod tray;
 mod turns;
 mod ui;
+mod ui_font;
 mod update;
 mod usage;
 mod wallpaper;
@@ -946,6 +947,7 @@ fn main() {
 
         // The interface zoom and colours, before anything is sized or drawn: the size
         // picked, times the system's text size unless that is not followed.
+        crate::ui_font::init(cx);
         crate::display_prefs::init();
         crate::ui::apply_interface_size(settings.interface_zoom);
         crate::theme::set_colors(settings.theme_colors);
@@ -1073,7 +1075,9 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                     })
                     .detach();
                 // The glass shows the desktop picture, not the windows behind.
-                wallpaper::install(window);
+                if crate::display_prefs::SIDEBAR_GLASS {
+                    wallpaper::install(window);
+                }
                 // Hovers and the pointer follow it with another app in front too.
                 blur::track_pointer_always(window);
                 // The close button hides it, sends it to the tray or quits.

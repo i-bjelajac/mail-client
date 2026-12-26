@@ -8630,7 +8630,7 @@ impl Render for ComposeWindow {
             .size_full()
             // The pop-up's colour, so it looks the same in a window of its own.
             .bg(t.raised)
-            .font_family(crate::theme::SANS)
+            .font_family(crate::ui_font::family())
             .text_size(dp(13.))
             .line_height(dp(18.))
             .text_color(t.text)

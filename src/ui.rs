@@ -550,7 +550,7 @@ pub fn measure_capitals(cx: &gpui::App) {
     let text = cx.text_system();
     let font = text.resolve_font(&gpui::Font {
         weight: FontWeight::SEMIBOLD,
-        ..gpui::font(crate::theme::SANS)
+        ..gpui::font(crate::ui_font::family())
     });
     let em = px(1.);
     let below = capitals_below_middle(
@@ -564,7 +564,7 @@ pub fn measure_capitals(cx: &gpui::App) {
     }
 }
 
-/// Initials on a tone, in a circle `size` points across with a white hairline on its edge.
+/// Initials on a tone's flat colour, in a circle `size` points across with a white hairline on its edge.
 ///
 /// The initials are not a box centred in the circle: GPUI snaps such a box to whole pixels
 /// (its width rounded up, its edges rounded toward zero) and then the baseline, so they
@@ -586,7 +586,7 @@ pub fn avatar(tone: Tone, initials: &str, size: f32) -> Div {
                 .left_0()
                 .size(dp(size))
                 .rounded_full()
-                .bg(tone.gradient())
+                .bg(c(tone.color(), 1.))
                 .border_1()
                 .border_color(c(0xffffff, 0.18)),
         )

@@ -2034,7 +2034,7 @@ impl Render for SettingsWindow {
             .flex()
             .size_full()
             .bg(t.surface)
-            .font_family(crate::theme::SANS)
+            .font_family(crate::ui_font::family())
             .text_size(dp(13.))
             .line_height(dp(18.))
             .text_color(t.text)
@@ -4988,6 +4988,37 @@ impl SettingsWindow {
                 },
             )
         });
+        // The app's own font first, then every one installed.
+        let families = crate::ui_font::families(cx);
+        let picked = crate::ui_font::family();
+        let default_font = t!("settings-font-default");
+        let fonts: Vec<&str> = std::iter::once(default_font.as_ref())
+            .chain(families.iter().map(String::as_str))
+            .collect();
+        let picked = families
+            .iter()
+            .position(|f| f == picked && crate::ui_font::current().family.is_some())
+            .map_or(0, |i| i + 1);
+        let font_row = self.setting_row(
+            t,
+            setting!(
+                Appearance,
+                "font",
+                "settings-font",
+                "settings-font-detail",
+                keywords = ["typeface", "typography", "family"]
+            ),
+            |id| {
+                let families = families.clone();
+                self.choice_list(t, id, &fonts, picked, cx, move |this, i, cx| {
+                    let family = i.checked_sub(1).and_then(|i| families.get(i)).cloned();
+                    this.owner.update(cx, |n, cx| {
+                        n.set_ui_font(crate::ui_font::FontPrefs { family }, cx)
+                    });
+                    cx.notify();
+                })
+            },
+        );
         let order_row = self.toggle(
             t,
             setting!(
@@ -5424,7 +5455,8 @@ impl SettingsWindow {
             group(
                 t,
                 None,
-                std::iter::once(zoom_row)
+                [font_row, zoom_row]
+                    .into_iter()
                     .chain(follow_row)
                     .chain([size_row, contrast_row, scrollbars_row])
                     .collect(),
@@ -12955,7 +12987,7 @@ fn per_row(count: usize, room: f32, gap: f32, least: f32) -> usize {
 }
 
 fn label_width(cx: &App, text: &str, size: f32) -> f32 {
-    crate::app::text_width_in(text, size, crate::theme::SANS, FontWeight::MEDIUM, cx)
+    crate::app::text_width_in(text, size, crate::ui_font::family(), FontWeight::MEDIUM, cx)
 }
 
 /// Running as Nimbra.app, which is what macOS registers handlers and defaults for; on
@@ -13077,7 +13109,7 @@ fn lifted_row(
 ) -> AnyElement {
     let t = Theme::of(dark);
     let row = div()
-        .font_family(crate::theme::SANS)
+        .font_family(crate::ui_font::family())
         .text_size(dp(13.))
         .line_height(dp(18.))
         .text_color(t.text)
@@ -13399,6 +13431,25 @@ impl AccountPicker {
         cx.notify();
     }
 
+    /// A letter typed: the next item shown that starts with it, as in a system's own list.
+    fn jump(&mut self, key: &str, modifiers: gpui::Modifiers, cx: &mut Context<Self>) {
+        if key.chars().count() != 1 || modifiers.modified() {
+            return;
+        }
+        let shown = self.shown();
+        let here = shown.iter().position(|i| *i == self.at).unwrap_or(0);
+        let next = (1..=shown.len())
+            .map(|n| (here + n) % shown.len())
+            .find(|n| {
+                self.options
+                    .get(shown[*n])
+                    .is_some_and(|(label, _)| label.to_lowercase().starts_with(key))
+            });
+        if let Some(next) = next {
+            self.step(next as isize - here as isize, cx);
+        }
+    }
+
     /// → or ←, or its arrow: the folders inside the folder at `i` shown or hidden. Folding
     /// one with the item marked inside marks the folder.
     fn fold(&mut self, i: usize, open: bool, cx: &mut Context<Self>) {
@@ -13571,7 +13622,7 @@ impl Render for AccountPicker {
                 match event.keystroke.key.as_str() {
                     "right" => this.fold(this.at, true, cx),
                     "left" => this.fold(this.at, false, cx),
-                    _ => {}
+                    key => this.jump(key, event.keystroke.modifiers, cx),
                 }
             }))
             .on_action(cx.listener(|this, _: &ListChoose, window, cx| {
