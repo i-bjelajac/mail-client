@@ -102,8 +102,16 @@ PLIST
 # The desktop widgets.
 scripts/widgets-macos.sh "$APP" "$VERSION"
 
+# NIMBRA_MAC_ICON (a picture's path) builds that in as the icon, for a build of one's own:
+# notifications show the icon the app was built with, never one picked in Settings.
+ICON=assets/AppIcon.icon
+if [ -n "${NIMBRA_MAC_ICON:-}" ]; then
+  ICON="$(dirname "$APP")/own-icon/AppIcon.icon"
+  python3 scripts/own-icon.py "$NIMBRA_MAC_ICON" "$ICON"
+fi
+
 # Compile the layered icon into Assets.car (for macOS 26+) and AppIcon.icns (fallback).
-xcrun actool assets/AppIcon.icon \
+xcrun actool "$ICON" \
   --compile "$APP/Contents/Resources" \
   --app-icon AppIcon \
   --platform macosx \
