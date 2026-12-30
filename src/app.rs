@@ -11,7 +11,7 @@ use gpui::{
 };
 
 use crate::a11y::Accessible as _;
-use crate::arrival::{Arrival, drop_for};
+use crate::arrival::Arrival;
 use crate::checking::{Asked, Checks, within, within_unless};
 use crate::data::{Mail, inbox};
 use crate::gmail;
@@ -23,7 +23,7 @@ use crate::rich::{self, Block, Kind};
 use crate::scheduled::{self, Scheduled, SendReport};
 use crate::sending::{Job, QueuedMail, Stage};
 use crate::settings::AliasSource;
-use crate::theme::{Theme, Tone, c, fade, gradient};
+use crate::theme::{Theme, Tone, c, gradient};
 use crate::toast::{self, Toast};
 use crate::ui::{
     Attached, ButtonKind, OwnPress, Press, attachment_pill, avatar, button, dp, from_screen, icon,
@@ -1207,20 +1207,10 @@ pub struct Nimbra {
     keychain_slow: bool,
     /// Inbox Zero coming up, on a launch that opens on it.
     arrival: Option<Arrival>,
-    /// The night over Inbox Zero once it has come up, where a star falls now and then.
-    sky: Option<crate::sky::Sky>,
-    /// Waits for the next falling star.
-    sky_timer: Option<gpui::Task<()>>,
-    /// The sun or the moon rising over Inbox Zero, from when it last came up.
-    rise: Option<crate::daylight::Rise>,
     /// The clock the pointer on the sun or the moon brings up.
     clock_hover: Option<crate::daylight::ClockHover>,
     /// Waits for the clock's next second.
     clock_tick: Option<gpui::Task<()>>,
-    /// Which of the sun and the moon Inbox Zero shows, and the one turning into the other
-    /// where it set.
-    body_shown: Option<crate::daylight::Body>,
-    turn: Option<crate::daylight::Turn>,
     /// Wakes Inbox Zero at six, when the other takes over.
     turn_timer: Option<gpui::Task<()>>,
     /// When today ends, by the wall clock, and the timer that wakes the list then.
@@ -2516,13 +2506,8 @@ impl Nimbra {
             keychain: Underway::default(),
             keychain_slow: false,
             arrival: None,
-            sky: None,
-            sky_timer: None,
-            rise: None,
             clock_hover: None,
             clock_tick: None,
-            body_shown: None,
-            turn: None,
             turn_timer: None,
             zero_seen: None,
             files_asked: HashSet::new(),
@@ -6367,7 +6352,7 @@ impl Nimbra {
             window.request_animation_frame();
         }
         let empty = !self.any_visible();
-        // An inbox known to be empty, checked again: the sky, waiting.
+        // An inbox known to be empty, checked again: Inbox zero, waiting.
         // Also while it opens to what was empty last time.
         let zero_waiting = empty && self.zero_while_loading();
         let zero_shown = zero_waiting
@@ -6382,8 +6367,7 @@ impl Nimbra {
         if self.arrival.is_some() {
             window.request_animation_frame();
         }
-        self.move_sky(zero_shown, window, cx);
-        // Only the sun and the moon move; Classic has neither.
+        // Classic has no sun or moon, nor their clock.
         let daylight = zero_shown && self.look.zero == crate::list_look::ZeroLook::Daylight;
         self.move_daylight(daylight, window, cx);
         let list_shown =

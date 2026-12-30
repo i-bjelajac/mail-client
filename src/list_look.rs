@@ -35,7 +35,7 @@ impl Separation {
     pub const ALL: [Separation; 3] = [Separation::None, Separation::Lines, Separation::Stripes];
 }
 
-/// What Inbox zero shows over its horizon: the sun or the moon where the clock puts it, or
+/// What Inbox zero shows over its line: a small sun or moon, by the clock, or
 /// the Classic "Inbox zero." headline in the serif, with the line of the day in its italic.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]

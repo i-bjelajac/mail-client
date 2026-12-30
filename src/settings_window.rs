@@ -5147,11 +5147,11 @@ impl SettingsWindow {
             vec![
                 (
                     t!("settings-inbox-zero-daylight"),
-                    zero_picture(ZeroLook::Daylight),
+                    zero_picture(t, ZeroLook::Daylight),
                 ),
                 (
                     t!("settings-inbox-zero-classic"),
-                    zero_picture(ZeroLook::Classic),
+                    zero_picture(t, ZeroLook::Classic),
                 ),
             ],
             ZeroLook::ALL
@@ -12816,97 +12816,29 @@ fn bar(color: gpui::Hsla) -> Div {
     div().flex_none().h(dp(4.)).rounded_full().bg(color)
 }
 
-/// A picture of Inbox zero as `zero` draws it, the same in both themes as the screen is:
-/// its sky, the date over the sun or the moon (as the clock puts it now) or Classic's
-/// headline, the horizon, and the line of the day under it.
-fn zero_picture(zero: ZeroLook) -> Div {
-    use super::list::{AURORA, SKY, classic_text, horizon_line, starlight, sun_face};
-    use crate::daylight::Body;
-    use crate::theme::{c, fade};
-    let (body, height) = crate::daylight::place(chrono::Local::now().time());
-    let night = starlight(zero, body, height);
-    let stars = [
-        (0.12, 0.10),
-        (0.27, 0.22),
-        (0.41, 0.07),
-        (0.63, 0.15),
-        (0.78, 0.06),
-        (0.88, 0.24),
-        (0.06, 0.31),
-        (0.55, 0.28),
-    ]
-    .into_iter()
-    .map(|(x, y)| {
-        div()
-            .absolute()
-            .left(gpui::relative(x))
-            .top(gpui::relative(y))
-            .size(dp(1.5))
-            .rounded_full()
-            .bg(c(0xffffff, 0.6 * night))
-    });
-    let middle = match (zero, body) {
-        (ZeroLook::Classic, _) => classic_text(18.).px(dp(8.)).text_center(),
-        // Lower in the sky the lower it is, as on the screen.
-        (ZeroLook::Daylight, Body::Sun) => div().pt(dp(10. * (1. - height))).child(
-            div()
-                .size(dp(16.))
-                .rounded_full()
-                .bg(sun_face())
-                .shadow(vec![shadow(c(0xffc98a, 0.35), 0., 10., 0.)]),
-        ),
-        (ZeroLook::Daylight, Body::Moon) => {
-            div()
-                .pt(dp(10. * (1. - height)))
-                .child(icon("crescent", 16., c(0xf5f3ef, 1.)))
-        }
+/// A picture of Inbox zero as `zero` draws it: its sun or moon (as the clock puts it now)
+/// or Classic's headline, the date, the line, and the thought of the day under it.
+fn zero_picture(t: &Theme, zero: ZeroLook) -> Div {
+    use super::list::{classic_text, daylight_icon};
+    let top = match zero {
+        ZeroLook::Classic => classic_text(15., t).into_any_element(),
+        ZeroLook::Daylight => daylight_icon(14., t).into_any_element(),
     };
-    // GPUI clips to a rectangle, not to the rounded tile: the sky and each glow over it
-    // round their own corners to fit inside the border, as the other pictures do.
+    let line = |share: f32| bar(t.border_strong).w(gpui::relative(share)).h(dp(3.));
     div()
-        .relative()
         .size_full()
         .overflow_hidden()
         .rounded(dp(INNER))
-        .bg(c(SKY, 1.))
-        .children(AURORA.map(|(_, angle, color, alpha, end)| {
-            div()
-                .absolute()
-                .inset_0()
-                .rounded(dp(INNER))
-                .bg(fade(angle, color, alpha, end))
-        }))
-        .children(stars)
-        .child(
-            div()
-                .absolute()
-                .inset_0()
-                .flex()
-                .flex_col()
-                .items_center()
-                .child(
-                    div()
-                        .h(gpui::relative(super::list::HORIZON))
-                        .w_full()
-                        .flex()
-                        .flex_col()
-                        .items_center()
-                        .justify_center()
-                        .gap(dp(6.))
-                        .child(bar(c(0xffffff, 0.45)).w(gpui::relative(0.24)).h(dp(3.)))
-                        .child(middle),
-                )
-                .child(horizon_line().w(gpui::relative(0.8)))
-                .child(
-                    div()
-                        .flex_1()
-                        .w_full()
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .child(bar(c(0xffffff, 0.35)).w(gpui::relative(0.5)).h(dp(3.))),
-                ),
-        )
+        .bg(t.surface)
+        .flex()
+        .flex_col()
+        .items_center()
+        .justify_center()
+        .gap(dp(7.))
+        .child(top)
+        .child(line(0.24))
+        .child(div().w(gpui::relative(0.4)).h(dp(1.)).bg(t.border))
+        .child(line(0.5))
 }
 
 /// A picture of the window in the current theme: the sidebar, and the list's rows as

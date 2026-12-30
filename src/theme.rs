@@ -13,15 +13,6 @@ pub fn gradient(angle: f32, from: Hsla, to: Hsla) -> Background {
     )
 }
 
-/// A colour that fades to transparent part-way along the gradient line.
-pub fn fade(angle: f32, hex: u32, alpha: f32, end: f32) -> Background {
-    linear_gradient(
-        angle,
-        linear_color_stop(c(hex, alpha), 0.),
-        linear_color_stop(c(hex, 0.), end),
-    )
-}
-
 /// A `#rrggbb` colour (a label's), opaque.
 pub fn hex_color(color: &str) -> Option<Hsla> {
     let hex = color.strip_prefix('#').filter(|hex| hex.len() == 6)?;

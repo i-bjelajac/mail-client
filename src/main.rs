@@ -82,7 +82,6 @@ mod shortcuts;
 mod side_scroll;
 mod sidebar_prefs;
 mod signature_images;
-mod sky;
 mod space_pager;
 mod storage;
 mod swipe;
@@ -259,7 +258,6 @@ static ICONS: &[(&str, &[u8])] = icons![
     "clear-format",
     "undo",
     "redo",
-    "crescent",
     "strikethrough",
     "text-color",
     "font",
