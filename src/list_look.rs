@@ -35,31 +35,6 @@ impl Separation {
     pub const ALL: [Separation; 3] = [Separation::None, Separation::Lines, Separation::Stripes];
 }
 
-/// What Inbox zero shows over its horizon: the sun or the moon where the clock puts it, or
-/// the Classic "Inbox zero." headline in the serif, with the line of the day in its italic.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum ZeroLook {
-    #[default]
-    Daylight,
-    Classic,
-}
-
-/// A look a later version added reads as the sun and the moon, so the rest of the layout
-/// kept beside it stays as it was.
-impl<'de> Deserialize<'de> for ZeroLook {
-    fn deserialize<D: serde::Deserializer<'de>>(from: D) -> Result<Self, D::Error> {
-        Ok(match String::deserialize(from)?.as_str() {
-            "classic" => ZeroLook::Classic,
-            _ => ZeroLook::Daylight,
-        })
-    }
-}
-
-impl ZeroLook {
-    pub const ALL: [ZeroLook; 2] = [ZeroLook::Daylight, ZeroLook::Classic];
-}
-
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ListLook {
@@ -76,8 +51,6 @@ pub struct ListLook {
     /// With the subject on its own line, the start of the email on two lines under it, in
     /// the height one took (`RowText::with_two_line_preview`).
     pub two_line_preview: bool,
-    /// What Inbox zero shows: the list's empty inbox, in every account and All inboxes.
-    pub zero: ZeroLook,
     /// Conversations' notes only in the reader, not under their rows (`notes`).
     pub hide_row_notes: bool,
     /// The notes' colour, as `0xrrggbb` from the labels' colours; None for yellow.
@@ -144,18 +117,9 @@ mod tests {
     }
 
     #[test]
-    fn inbox_zero_keeps_the_sun_and_moon_unless_classic_was_picked() {
-        let none: ListLook = serde_json::from_str("{}").unwrap();
-        assert_eq!(none.zero, ZeroLook::Daylight);
-        let kept: ListLook = serde_json::from_str(r#"{"zero":"classic"}"#).unwrap();
-        assert_eq!(kept.zero, ZeroLook::Classic);
-        let again: ListLook = serde_json::from_str(&serde_json::to_string(&kept).unwrap()).unwrap();
-        assert_eq!(again.zero, ZeroLook::Classic);
-        // A look this version doesn't know leaves the rest of the layout as it was kept.
-        let unknown: ListLook =
-            serde_json::from_str(r#"{"zero":"aurora","no_split":true}"#).unwrap();
-        assert_eq!(unknown.zero, ZeroLook::Daylight);
-        assert!(unknown.no_split);
+    fn a_file_with_the_inbox_zero_look_of_before_still_reads() {
+        let kept: ListLook = serde_json::from_str(r#"{"zero":"classic","no_split":true}"#).unwrap();
+        assert!(kept.no_split);
     }
 
     #[test]

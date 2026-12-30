@@ -11,7 +11,6 @@ use gpui::{
 };
 
 use crate::a11y::Accessible as _;
-use crate::arrival::{Arrival, drop_for};
 use crate::checking::{Asked, Checks, within, within_unless};
 use crate::data::{Mail, inbox};
 use crate::gmail;
@@ -23,7 +22,7 @@ use crate::rich::{self, Block, Kind};
 use crate::scheduled::{self, Scheduled, SendReport};
 use crate::sending::{Job, QueuedMail, Stage};
 use crate::settings::AliasSource;
-use crate::theme::{Theme, Tone, c, fade, gradient};
+use crate::theme::{Theme, Tone, c, gradient};
 use crate::toast::{self, Toast};
 use crate::ui::{
     Attached, ButtonKind, OwnPress, Press, attachment_pill, avatar, button, dp, from_screen, icon,
@@ -1205,24 +1204,6 @@ pub struct Nimbra {
     keychain: Underway,
     /// One of them is taking long enough to say so.
     keychain_slow: bool,
-    /// Inbox Zero coming up, on a launch that opens on it.
-    arrival: Option<Arrival>,
-    /// The night over Inbox Zero once it has come up, where a star falls now and then.
-    sky: Option<crate::sky::Sky>,
-    /// Waits for the next falling star.
-    sky_timer: Option<gpui::Task<()>>,
-    /// The sun or the moon rising over Inbox Zero, from when it last came up.
-    rise: Option<crate::daylight::Rise>,
-    /// The clock the pointer on the sun or the moon brings up.
-    clock_hover: Option<crate::daylight::ClockHover>,
-    /// Waits for the clock's next second.
-    clock_tick: Option<gpui::Task<()>>,
-    /// Which of the sun and the moon Inbox Zero shows, and the one turning into the other
-    /// where it set.
-    body_shown: Option<crate::daylight::Body>,
-    turn: Option<crate::daylight::Turn>,
-    /// Wakes Inbox Zero at six, when the other takes over.
-    turn_timer: Option<gpui::Task<()>>,
     /// When today ends, by the wall clock, and the timer that wakes the list then.
     day_ends: Option<std::time::SystemTime>,
     day_timer: Option<gpui::Task<()>>,
@@ -2515,15 +2496,6 @@ impl Nimbra {
             inboxes_saved_empty: HashMap::new(),
             keychain: Underway::default(),
             keychain_slow: false,
-            arrival: None,
-            sky: None,
-            sky_timer: None,
-            rise: None,
-            clock_hover: None,
-            clock_tick: None,
-            body_shown: None,
-            turn: None,
-            turn_timer: None,
             zero_seen: None,
             files_asked: HashSet::new(),
             files_asking: HashSet::new(),
@@ -3599,9 +3571,6 @@ impl Nimbra {
                 &this.account_id,
                 &record(View::Inbox, this.messages_in(View::Inbox)),
             );
-            if this.opening_to_zero() && !crate::system::reduces_motion() {
-                this.arrival = Some(Arrival::START);
-            }
             // On every change, whichever action made it: the next launch goes by this.
             cx.observe_self(|this, cx| {
                 let now = this.zero_inputs();
@@ -6180,10 +6149,8 @@ impl Nimbra {
         // Measure the display's frame interval from back-to-back frames (an animation keeps
         // them coming), smoothed; long gaps between idle frames are ignored.
         let now = std::time::Instant::now();
-        let mut since_last = 0.;
         if let Some(last) = self.last_frame {
             let dt = now.duration_since(last).as_secs_f32();
-            since_last = dt;
             if (0.004..0.035).contains(&dt) {
                 let smooth = self.frame_interval.get() * 0.8 + dt * 0.2;
                 self.frame_interval.set(smooth);
@@ -6367,7 +6334,7 @@ impl Nimbra {
             window.request_animation_frame();
         }
         let empty = !self.any_visible();
-        // An inbox known to be empty, checked again: the sky, waiting.
+        // An inbox known to be empty, checked again: Inbox zero, waiting.
         // Also while it opens to what was empty last time.
         let zero_waiting = empty && self.zero_while_loading();
         let zero_shown = zero_waiting
@@ -6375,17 +6342,6 @@ impl Nimbra {
                 Status::Demo | Status::Ready => empty && self.is_zero(),
                 _ => self.opening_to_zero() && !self.waiting_for_keychain(),
             };
-        self.arrival = self
-            .arrival
-            .filter(|_| zero_shown)
-            .and_then(|arrival| arrival.after(since_last));
-        if self.arrival.is_some() {
-            window.request_animation_frame();
-        }
-        self.move_sky(zero_shown, window, cx);
-        // Only the sun and the moon move; Classic has neither.
-        let daylight = zero_shown && self.look.zero == crate::list_look::ZeroLook::Daylight;
-        self.move_daylight(daylight, window, cx);
         let list_shown =
             !empty && self.list_open && matches!(self.status, Status::Demo | Status::Ready);
 

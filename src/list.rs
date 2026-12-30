@@ -3,7 +3,7 @@
 
 use super::finder::{found_preview, lit};
 use super::*;
-use crate::list_look::{Density, Separation, ZeroLook};
+use crate::list_look::{Density, Separation};
 use crate::when::Age;
 use nimbra_core::settings::RowButton;
 use std::rc::Rc;
@@ -2821,406 +2821,53 @@ impl Nimbra {
             .into_any_element()
     }
 
-    /// A star falls now and then while Inbox Zero is in front of you, drawn every frame
-    /// while it falls; between falls one timer waits for the next and nothing is drawn.
-    /// None with Reduce Motion, while the window is in the background, and while it comes up.
-    pub(super) fn move_sky(
-        &mut self,
-        zero_shown: bool,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
-        if !zero_shown {
-            self.sky = None;
-            self.sky_timer = None;
-            return;
-        }
-        if self.arrival.is_some() {
-            return;
-        }
-        let sky = self.sky.get_or_insert_with(crate::sky::Sky::new);
-        let now = sky.now();
-        if !window.is_window_active() || (!sky.falling() && crate::system::reduces_motion()) {
-            sky.rest(now);
-            self.sky_timer = None;
-            return;
-        }
-        if sky.due(now) {
-            sky.start(now);
-        }
-        if sky.falling() {
-            self.sky_timer = None;
-            window.request_animation_frame();
-            return;
-        }
-        if self.sky_timer.is_some() {
-            return;
-        }
-        let wait = Duration::from_secs_f32(sky.wait(now).unwrap_or(0.));
-        self.sky_timer = Some(cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(wait).await;
-            this.update(cx, |this, cx| {
-                this.sky_timer = None;
-                cx.notify();
-            })
-            .ok();
-        }));
-    }
-
-    /// The sun or the moon over Inbox Zero: it rises each time Inbox Zero comes up (after
-    /// the horizon, on a launch that opens on it), drawn every frame while it rises; the
-    /// clock under the pointer fades in and out and ticks once a second.
-    pub(super) fn move_daylight(
-        &mut self,
-        zero_shown: bool,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
-        use crate::daylight::Rise;
-        if !zero_shown {
-            self.rise = None;
-            self.clock_hover = None;
-            self.clock_tick = None;
-            self.body_shown = None;
-            self.turn = None;
-            self.turn_timer = None;
-            return;
-        }
-        // The one that set turns into the one taking over, where it is.
-        let (body, _) = crate::daylight::place(chrono::Local::now().time());
-        if self.body_shown.is_some_and(|shown| shown != body) && !crate::system::reduces_motion() {
-            self.turn = Some(crate::daylight::Turn::into(body));
-        }
-        self.body_shown = Some(body);
-        if self.turn.is_some_and(|turn| !turn.turning()) {
-            self.turn = None;
-        }
-        if self.turn.is_some() {
-            window.request_animation_frame();
-        }
-        if self.turn_timer.is_none() {
-            let wait = crate::daylight::to_next_turn(chrono::Local::now().time());
-            self.turn_timer = Some(cx.spawn(async move |this, cx| {
-                cx.background_executor().timer(wait).await;
-                this.update(cx, |this, cx| {
-                    this.turn_timer = None;
-                    cx.notify();
-                })
-                .ok();
-            }));
-        }
-        let rise = *self.rise.get_or_insert_with(|| {
-            if crate::system::reduces_motion() {
-                Rise::settled()
-            } else if self.arrival.is_some() {
-                Rise::after(Duration::from_millis(500))
-            } else {
-                Rise::after(Duration::from_millis(80))
-            }
-        });
-        if self.clock_hover.is_some_and(|hover| hover.gone()) {
-            self.clock_hover = None;
-        }
-        if rise.rising() || self.clock_hover.is_some_and(|hover| hover.fading()) {
-            window.request_animation_frame();
-        }
-        if self.clock_hover.is_none_or(|hover| !hover.over) {
-            self.clock_tick = None;
-        } else if self.clock_tick.is_none() {
-            let wait = crate::daylight::to_next_second();
-            self.clock_tick = Some(cx.spawn(async move |this, cx| {
-                cx.background_executor().timer(wait).await;
-                this.update(cx, |this, cx| {
-                    this.clock_tick = None;
-                    cx.notify();
-                })
-                .ok();
-            }));
-        }
-    }
-
-    /// The sun or the moon, where the clock puts it, under the date: `rise` is how far it
-    /// has come up from under the horizon, and `glow` how bright its light is.
-    fn daylight(
-        &self,
-        body: crate::daylight::Body,
-        height: f32,
-        cx: &mut Context<Self>,
-    ) -> impl IntoElement {
-        let rise = self.rise.unwrap_or_else(crate::daylight::Rise::settled);
-        let (up, glow) = (rise.up(), rise.glow());
-        // Its centre, between where the headline was (the middle of the sky, BODY_DROP
-        // lower) and the horizon (the bottom of the sky), by how high it is; it starts
-        // under the horizon, out of sight.
-        let share = 0.5 + 0.5 * (1. - height);
-        let drop = BODY_DROP * height;
-        let (share, drop) = (
-            1. + (share - 1.) * up,
-            (BODY / 2. + 48.) + (drop - (BODY / 2. + 48.)) * up,
-        );
-        let ink = c(MOON_INK, 1.);
-        let disc = match self.turn {
-            Some(turn) => turning_body(turn.moon(), glow).into_any_element(),
-            None => body_at_rest(body, glow, ink).into_any_element(),
-        };
-        div()
-            .absolute()
-            .top_0()
-            .left_0()
-            .right_0()
-            .h(relative(HORIZON))
-            .overflow_hidden()
-            .child(
-                div()
-                    .absolute()
-                    .left(relative(0.5))
-                    .top(relative(share))
-                    .child(
-                        div()
-                            .id("zero-daylight")
-                            .absolute()
-                            .left(dp(-BODY / 2.))
-                            .top(dp(drop - BODY / 2.))
-                            .size(dp(BODY))
-                            .on_hover(cx.listener(|this, over: &bool, _, cx| {
-                                this.clock_hover = Some(crate::daylight::ClockHover::now(*over));
-                                cx.notify();
-                            }))
-                            .child(disc),
-                    ),
-            )
-    }
-
-    /// Classic's "Inbox zero." on one line: 120 pt, or smaller where the words are longer
-    /// than the pane is wide (as in some languages), within its sides.
-    fn classic_headline(&self, cx: &mut Context<Self>) -> Div {
-        const MOST: f32 = 120.;
-        let headline = t!("list-inbox-zero");
-        let size = {
-            let room = self.frame.map_or(0., |f| from_screen(f.size.width))
-                - self.sidebar_width(0.)
-                - 2. * EMPTY_SIDE;
-            let wide = text_width(&headline, MOST, crate::theme::serif(), cx);
-            if room > 0. && wide > room {
-                // A little under, for the italic word, which runs wider than it measures.
-                (MOST * room / wide * 0.94).floor().max(40.)
-            } else {
-                MOST
-            }
-        };
-        classic_text(size)
-    }
-
-    /// The Inbox zero sky. `waiting`: an inbox known to be empty, shown at once while it is
-    /// checked again: a light runs along the horizon until the check is through.
+    /// Inbox zero: its name, small and gray, and nothing else. `waiting`: an inbox known to
+    /// be empty, shown at once while it is checked again: a light runs under the name until
+    /// the check is through.
     pub(super) fn zero(
         &self,
         t: &Theme,
         waiting: bool,
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
-        let arrival = self.arrival.unwrap_or(Arrival::SETTLED);
-        // Classic (Settings › Appearance): the "Inbox zero." headline in the serif under a
-        // night sky, where the sun or the moon would be.
-        let classic = self.look.zero == ZeroLook::Classic;
-        let (body, height) = crate::daylight::place(chrono::Local::now().time());
-        let night = starlight(self.look.zero, body, height);
-        let settle = |d: Div, shown: f32| d.relative().top(dp(drop_for(shown))).opacity(shown);
-        // Deterministic star field.
-        let mut seed = 7u32;
-        let mut rnd = move || {
-            seed = (seed.wrapping_mul(9301).wrapping_add(49297)) % 233280;
-            seed as f32 / 233280.
-        };
-        let stars: Vec<Div> = (0..48)
-            .map(|i| {
-                let (x, y, a) = (rnd(), rnd() * 0.42, 0.2 + rnd() * 0.6);
-                let size = if a > 0.7 { 2.5 } else { 1.5 };
-                div()
-                    .absolute()
-                    .left(relative(x))
-                    .top(relative(y))
-                    .size(dp(size))
-                    .rounded_full()
-                    .bg(c(0xffffff, a * night * arrival.star(i)))
-            })
-            .collect();
-        let falling = self
-            .sky
-            .as_ref()
-            .and_then(|sky| sky.fall(sky.now()))
-            .map(|(fall, dots)| {
-                div()
-                    .absolute()
-                    .left(relative(fall.x))
-                    .top(relative(fall.y))
-                    .children(dots.into_iter().map(|dot| {
-                        div()
-                            .absolute()
-                            .left(dp(dot.x - dot.size / 2.))
-                            .top(dp(dot.y - dot.size / 2.))
-                            .size(dp(dot.size))
-                            .rounded_full()
-                            .bg(c(0xfffaf0, dot.alpha))
-                    }))
-            });
-        // The sample inbox keeps the day its mail is from.
-        let today = if self.is_demo() {
-            chrono::NaiveDate::from_ymd_opt(2025, 11, 20)
-                .map(|day| crate::i18n::upper(&crate::when::day(day, crate::when::FULL_DAY)))
-                .unwrap_or_default()
-        } else {
-            crate::i18n::upper(&crate::when::local(
-                chrono::Local::now(),
-                crate::when::FULL_DAY,
-            ))
-        };
-        let layer = |index: usize, angle: f32, color: u32, alpha: f32, end: f32| {
-            let shown = arrival.glow(index);
-            // Each reaches further from its edge as it brightens, so the light rises.
-            let reach = end * (0.6 + 0.4 * shown);
-            div()
-                .absolute()
-                .inset_0()
-                .bg(fade(angle, color, alpha * shown, reach))
-        };
-
-        let below = if self.can_undo() {
-            div()
-                .flex()
-                .items_center()
-                .gap(dp(6.))
-                .child(meta(t!("list-undo-press"), c(0xffffff, 0.5)))
-                .child({
-                    // ⌘Z undoes too, whatever Undo's own key is.
-                    let key = crate::shortcuts::label("undo");
-                    let fallback = t!("list-undo-key");
-                    kbd(
-                        &Theme::dark(),
-                        if key.is_empty() { &fallback } else { &key },
-                    )
-                })
-                .child(meta(t!("list-undo-after"), c(0xffffff, 0.5)))
-        } else {
-            day_line(classic)
-        };
-        // Classic's headline, or the room the sun or the moon has at its highest.
-        let middle = if classic {
-            settle(
-                self.classic_headline(cx).px(dp(EMPTY_SIDE)).text_center(),
-                arrival.headline(),
-            )
-        } else {
-            div().h(dp(BODY)).flex_none()
-        };
-
         div()
             // Said to a screen reader as it comes: Inbox zero.
             .id("inbox-zero")
             .role(gpui::Role::Status)
             .aria_label(t!("list-inbox-zero"))
+            .relative()
             .flex_1()
             .min_w(dp(0.))
             .h_full()
+            .flex()
+            .items_center()
+            .justify_center()
             .bg(t.surface)
             .child(
                 div()
                     .relative()
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .size_full()
-                    .overflow_hidden()
-                    .bg(c(SKY, 1.))
-                    .children(AURORA.map(|(index, angle, color, alpha, end)| {
-                        layer(index, angle, color, alpha, end)
-                    }))
-                    .children(stars)
-                    .children(falling)
-                    .when(!classic, |d| d.child(self.daylight(body, height, cx)))
-                    // Two halves with the horizon between: each holds its content in its middle.
-                    .child(
-                        div()
-                            .flex()
-                            .flex_col()
-                            .flex_none()
-                            .items_center()
-                            .justify_center()
-                            .w_full()
-                            .h(relative(HORIZON))
-                            .child(settle(
-                                div()
-                                    .relative()
-                                    .child(overline(today, c(0xffffff, 0.55)))
-                                    .children(self.clock_hover.map(|hover| {
-                                        // Above the date, clear of it, and laid out apart from
-                                        // it so the date never moves.
-                                        let time = crate::i18n::upper(&crate::when::local(
-                                            chrono::Local::now(),
-                                            crate::when::TIME_SECONDS,
-                                        ));
-                                        div()
-                                            .absolute()
-                                            .left(dp(-200.))
-                                            .right(dp(-200.))
-                                            .bottom(relative(1.))
-                                            .pb(dp(10.))
-                                            .flex()
-                                            .justify_center()
-                                            .opacity(hover.shown())
-                                            .child(
-                                                overline(time, c(0xffffff, 0.55))
-                                                    .whitespace_nowrap(),
-                                            )
-                                    })),
-                                arrival.date(),
-                            ))
-                            .child(div().h(dp(18.)).flex_none())
-                            .child(middle)
-                            .child(div().h(dp(14.)).flex_none())
-                            // As a real account shows it: the date and the headline; the day's
-                            // thought is below the horizon.
-                            .child(settle(div(), arrival.line())),
-                    )
-                    // Drawn out from the middle, and fading towards both ends. While it is
-                    // checked again, a light runs back and forth over it.
-                    .child(
-                        horizon_line()
-                            .relative()
-                            .flex_none()
-                            .w(relative(arrival.horizon()))
-                            // Over it, the loading bar, fading in and out.
-                            .when(waiting, |d| {
-                                d.child(
-                                    div()
-                                        .absolute()
-                                        .left_0()
-                                        .right_0()
-                                        .top(dp(-0.5))
-                                        .child(self.zero_line.bar_only(t, "zero-waiting")),
-                                )
-                            }),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .flex_col()
-                            .flex_1()
-                            .items_center()
-                            .justify_center()
-                            .w_full()
-                            .gap(dp(18.))
-                            .child(settle(below, arrival.below())),
-                    )
-                    .child(self.zero_compose(arrival, cx)),
+                    .text_size(dp(13.))
+                    .line_height(dp(18.))
+                    .text_color(t.text3)
+                    .child(t!("list-inbox-zero"))
+                    .when(waiting, |d| {
+                        d.child(
+                            div()
+                                .absolute()
+                                .left_0()
+                                .right_0()
+                                .top(dp(26.))
+                                .child(self.zero_line.bar_only(t, "zero-waiting")),
+                        )
+                    }),
             )
+            .child(self.zero_compose(t, cx))
     }
 
-    /// Compose on Inbox zero: the list and its bar are gone, so a glass button in the top
-    /// right corner, on the top line (y = 25) where the bar's own Compose sat. It comes in
-    /// with the date.
-    fn zero_compose(&self, arrival: Arrival, cx: &mut Context<Self>) -> impl IntoElement {
-        let shown = arrival.date();
+    /// Compose on Inbox zero: the list and its bar are gone, so its icon alone stands in the
+    /// top right corner, on the top line (y = 25) where the bar's own Compose sat.
+    fn zero_compose(&self, t: &Theme, cx: &mut Context<Self>) -> impl IntoElement {
+        let (hover, pressed) = (t.hover, t.border);
         let key = crate::shortcuts::label("compose");
         div()
             .id("zero-compose")
@@ -3230,69 +2877,19 @@ impl Nimbra {
                 d.aria_keyshortcuts(crate::shortcuts::shown(&key))
             })
             .absolute()
-            .top(dp(10. + drop_for(shown)))
+            .top(dp(10.))
             .right(dp(16.))
-            .opacity(shown)
             .flex()
             .items_center()
-            .gap(dp(8.))
-            .h(dp(30.))
-            .pl(dp(10.))
-            .pr(dp(if key.is_empty() { 12. } else { 6. }))
-            .rounded_full()
-            .bg(c(0xffffff, 0.08))
-            .border_1()
-            .border_color(c(0xffffff, 0.16))
+            .justify_center()
+            .size(dp(30.))
+            .rounded(dp(8.))
             .cursor_pointer()
-            .hover(|s| s.bg(c(0xffffff, 0.14)).border_color(c(0xffffff, 0.24)))
-            .active(|s| s.bg(c(0xffffff, 0.2)))
-            .child(icon("draft", 15., c(0xffffff, 0.85)))
-            .child(
-                div()
-                    .text_size(dp(13.5))
-                    .font_weight(FontWeight::MEDIUM)
-                    .text_color(c(0xffffff, 0.9))
-                    .child(t!("list-compose")),
-            )
-            .when(!key.is_empty(), |d| d.child(kbd(&Theme::dark(), &key)))
+            .hover(move |s| s.bg(hover))
+            .active(move |s| s.bg(pressed))
+            .child(icon("draft", 16., t.text3))
             .on_click(cx.listener(|this, _, _, cx| this.open_compose(ComposeKind::New, cx)))
     }
-}
-
-/// The day's line under Inbox zero's horizon, centred; a quote has its author set apart
-/// below it. Classic sets the line in the serif's italic, the sun and the moon in the
-/// date's small capitals.
-fn day_line(classic: bool) -> Div {
-    let today = crate::inspiration::line_for(chrono::Local::now().date_naive());
-    let (line, author) = crate::inspiration::split(&today);
-    let (line, author_alpha) = if classic {
-        let line = div()
-            .max_w(dp(620.))
-            .text_center()
-            .font_family(crate::theme::serif())
-            .when(crate::theme::serif_italic(), |d| d.italic())
-            .text_size(dp(28.))
-            .line_height(dp(34.))
-            .text_color(c(0xffffff, 0.7))
-            .child(line.to_string());
-        (line, 0.55)
-    } else {
-        let line = overline(crate::i18n::upper(line), c(0xffffff, 0.55))
-            .max_w(dp(560.))
-            .text_center();
-        (line, 0.35)
-    };
-    div()
-        .w_full()
-        .px(dp(32.))
-        .flex()
-        .flex_col()
-        .items_center()
-        .gap(dp(12.))
-        .child(line)
-        .children(
-            author.map(|author| overline(crate::i18n::upper(author), c(0xffffff, author_alpha))),
-        )
 }
 
 /// When the day after `now` starts: its midnight, or the first moment of it where a
@@ -4097,188 +3694,6 @@ pub(super) fn row_id(mail: &Mail, account: &str) -> usize {
     hash.finish() as usize
 }
 
-/// Inbox zero's night sky, behind its aurora.
-pub(super) const SKY: u32 = 0x0a0912;
-
-/// The aurora over Inbox zero: GPUI has no blur filter, so its glow is layered two-stop
-/// gradients, each (the order it comes up in, angle, colour, alpha, how far it reaches).
-pub(super) const AURORA: [(usize, f32, u32, f32, f32); 4] = [
-    (0, 45., 0x6b4dff, 0.9, 0.62),
-    (2, 315., 0xffa94d, 0.6, 0.5),
-    (1, 0., 0xff4fa0, 0.55, 0.42),
-    (3, 300., 0x3fa9ff, 0.22, 0.4),
-];
-
-/// The sun's face, warm towards its lower edge.
-pub(super) fn sun_face() -> gpui::Background {
-    gradient(160., c(SUN_TOP, 1.), c(SUN_BOTTOM, 1.))
-}
-
-/// The moon's face, and the sun's: warm towards its lower edge.
-const MOON_INK: u32 = 0xf5f3ef;
-const SUN_TOP: u32 = 0xfffaf0;
-const SUN_BOTTOM: u32 = 0xffc27a;
-/// The sun's and the moon's light: soft layers, each twice as wide and fainter, so it
-/// falls off evenly with no ring at any one width (blur in points, opacity).
-const SUN_GLOW: (u32, [(f32, f32); 5]) = (
-    0xffc98a,
-    [
-        (12., 0.30),
-        (24., 0.22),
-        (48., 0.15),
-        (96., 0.10),
-        (192., 0.06),
-    ],
-);
-const MOON_GLOW: (u32, [(f32, f32); 5]) = (
-    0xf3eeff,
-    [
-        (12., 0.14),
-        (24., 0.11),
-        (48., 0.085),
-        (96., 0.06),
-        (192., 0.04),
-    ],
-);
-/// How much the moon's whole disc shows behind its crescent.
-const MOON_DISC: f32 = 0.035;
-
-/// The sun or the moon in its place, its light at `glow`.
-fn body_at_rest(body: crate::daylight::Body, glow: f32, ink: Hsla) -> Div {
-    use crate::daylight::Body;
-    match body {
-        Body::Sun => div()
-            .size_full()
-            .rounded_full()
-            .bg(sun_face())
-            .shadow(light(SUN_GLOW, glow)),
-        Body::Moon => div()
-            .relative()
-            .size_full()
-            .child(
-                div()
-                    .absolute()
-                    .inset_0()
-                    .rounded_full()
-                    .bg(c(MOON_INK, MOON_DISC))
-                    .shadow(light(MOON_GLOW, glow)),
-            )
-            .child(icon("crescent", BODY, ink).absolute().top_0().left_0()),
-    }
-}
-
-/// The layers of light round the sun or the moon, at `glow`.
-fn light((color, layers): (u32, [(f32, f32); 5]), glow: f32) -> Vec<gpui::BoxShadow> {
-    layers
-        .into_iter()
-        .map(|(blur, alpha)| shadow(c(color, alpha * glow), 0., blur, 0.))
-        .collect()
-}
-
-/// `a` to `b` by `t`, channel by channel.
-fn mix(a: u32, b: u32, t: f32) -> u32 {
-    [16, 8, 0].into_iter().fold(0, |out, shift| {
-        let (x, y) = (((a >> shift) & 0xff) as f32, ((b >> shift) & 0xff) as f32);
-        out | (((x + (y - x) * t).round() as u32) << shift)
-    })
-}
-
-/// The sun turning into the moon (`moon` 0 to 1) or back: a shadow slides across its face
-/// from the upper right and leaves the crescent, while the warm face and its light cool
-/// to the moon's. At either end it looks just as `body_at_rest` draws it.
-fn turning_body(moon: f32, glow: f32) -> Div {
-    let (sun_light, moon_light) = (SUN_GLOW.1, MOON_GLOW.1);
-    let color = mix(SUN_GLOW.0, MOON_GLOW.0, moon);
-    let layers: [(f32, f32); 5] = std::array::from_fn(|i| {
-        let (blur, sun) = sun_light[i];
-        (blur, sun + (moon_light[i].1 - sun) * moon)
-    });
-    let face = gradient(
-        160.,
-        c(mix(SUN_TOP, MOON_INK, moon), 1.),
-        c(mix(SUN_BOTTOM, MOON_INK, moon), 1.),
-    );
-    let reach = crate::daylight::shadow_reach(moon);
-    div()
-        .relative()
-        .size_full()
-        .child(
-            div()
-                .absolute()
-                .inset_0()
-                .rounded_full()
-                .bg(c(MOON_INK, MOON_DISC * moon))
-                .shadow(light((color, layers), glow)),
-        )
-        .child(
-            gpui::canvas(
-                |_, _, _| (),
-                move |bounds, _, window, _| {
-                    let radius = bounds.size.width.min(bounds.size.height) / 2.;
-                    let centre = bounds.center();
-                    let mut path = gpui::PathBuilder::fill();
-                    let points: Vec<_> = crate::daylight::lit_outline(reach, 240)
-                        .into_iter()
-                        .map(|(x, y)| gpui::point(centre.x + radius * x, centre.y + radius * y))
-                        .collect();
-                    path.add_polygon(&points, true);
-                    if let Ok(path) = path.build() {
-                        window.paint_path(path, face);
-                    }
-                },
-            )
-            .absolute()
-            .inset_0(),
-        )
-}
-
-/// How bright Inbox zero's stars are: all out under Classic's night, and under the sun and
-/// the moon fewer as the sun climbs.
-pub(super) fn starlight(zero: ZeroLook, body: crate::daylight::Body, height: f32) -> f32 {
-    match zero {
-        ZeroLook::Classic => 1.,
-        ZeroLook::Daylight => crate::daylight::stars(body, height),
-    }
-}
-
-/// Inbox zero's horizon: a line drawn out from the middle, fading towards both ends.
-pub(super) fn horizon_line() -> Div {
-    let half = |from: f32, to: f32| {
-        div()
-            .flex_1()
-            .h_full()
-            .bg(gradient(90., c(0xffffff, from), c(0xffffff, to)))
-    };
-    div()
-        .flex()
-        .h(dp(1.))
-        .child(half(0., 0.28))
-        .child(half(0.28, 0.))
-}
-
-/// Classic's "Inbox zero." at `size`, in the language's serif, its tail (after the last
-/// comma, or the last word) in italic where that serif has one.
-pub(super) fn classic_text(size: f32) -> Div {
-    let headline = t!("list-inbox-zero");
-    let start = headline
-        .rfind(", ")
-        .map(|i| i + 2)
-        .or(headline.rfind(' ').map(|i| i + 1))
-        .filter(|_| crate::theme::serif_italic())
-        .unwrap_or(headline.len());
-    let italic = HighlightStyle {
-        font_style: Some(FontStyle::Italic),
-        ..Default::default()
-    };
-    let end = headline.len();
-    div()
-        .font_family(crate::theme::serif())
-        .text_size(dp(size))
-        .line_height(dp((size * 1.14).round()))
-        .text_color(c(0xf5f3ef, 1.))
-        .child(StyledText::new(headline.to_string()).with_highlights([(start..end, italic)]))
-}
-
 /// For each entry of `range`, whether a striped list shades it: every other message,
 /// counted from the top of the list and on past the headings. So a row keeps its stripe as
 /// the list scrolls, and the pattern is the same on both sides of a heading.
@@ -4359,14 +3774,6 @@ fn waiting_row(t: &Theme, n: usize) -> AnyElement {
         )
         .into_any_element()
 }
-
-/// How far down Inbox Zero's horizon is.
-pub(super) const HORIZON: f32 = 0.72;
-/// The sun's and the moon's size, in points.
-const BODY: f32 = 104.;
-/// How far below the middle of the sky the sun or the moon is at its highest: the middle
-/// of its place under the date (date, gaps and place centred together).
-const BODY_DROP: f32 = 8.;
 
 /// A row's place in the list for a screen reader (1-based, headings not counted), and
 /// whether it is the one the keyboard is on.

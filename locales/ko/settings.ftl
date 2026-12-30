@@ -304,10 +304,6 @@ settings-unread-stand-out = 읽지 않은 메일 강조
 settings-unread-stand-out-detail = 읽지 않은 메일은 굵게, 읽은 메일은 차분하게 표시합니다.
 settings-account-colors = 계정 색상
 settings-account-colors-detail = 모든 받은 편지함처럼 여러 계정의 목록에서 각 이메일 왼쪽에 가는 막대로 계정 색상을 표시합니다. 사이드바의 계정 사진에도 같은 색 테두리가 표시됩니다. 색을 바꾸려면 그곳에서 계정을 마우스 오른쪽 버튼으로 클릭하세요.
-settings-inbox-zero = 받은 편지함 비움
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = 해와 달
-settings-inbox-zero-classic = 클래식
 settings-row-buttons = 대화의 버튼, 최대 4개
 settings-row-button-done = 완료로 표시
 settings-row-button-snooze = 다시 알림

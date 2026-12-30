@@ -1278,7 +1278,7 @@ pub(super) fn clear_every_row(nimbra: &Entity<Nimbra>, cx: &mut gpui::VisualTest
     panic!("rows left after 50 Dones");
 }
 
-/// What the list shows: Inbox zero's sky, or else the rows.
+/// What the list shows: Inbox zero, or else the rows.
 pub(super) fn zero_or_rows(
     nimbra: &Entity<Nimbra>,
     cx: &mut gpui::VisualTestContext,

@@ -101,11 +101,6 @@ list-idle-open = 開啟
 ## Inbox Zero
 
 list-inbox-zero = 收件匣清空了。
-# "Press ⌘Z to undo": the words before and after the key.
-list-undo-press = 按下
-list-undo-after = 即可還原
-# The Undo key, when no other key is set for it.
-list-undo-key = { -mod }Z
 
 ## The mailbox a search result is in
 

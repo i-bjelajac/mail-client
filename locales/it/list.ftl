@@ -106,11 +106,6 @@ list-idle-open = Apri
 ## Inbox Zero
 
 list-inbox-zero = Inbox zero.
-# "Press ⌘Z to undo": the words before and after the key.
-list-undo-press = Premi
-list-undo-after = per annullare
-# The Undo key, when no other key is set for it.
-list-undo-key = { -mod }Z
 
 ## The mailbox a search result is in
 

@@ -321,10 +321,6 @@ settings-unread-stand-out = Metti in risalto la posta non letta
 settings-unread-stand-out-detail = Posta non letta in grassetto, quella letta più discreta.
 settings-account-colors = Colori degli account
 settings-account-colors-detail = In un elenco di più account, come Tutta la posta in arrivo, una sottile barra a sinistra di ogni email mostra il colore del suo account. Un anello dello stesso colore circonda la foto dell’account nella barra laterale: fai clic destro sull’account per cambiarne il colore.
-settings-inbox-zero = Inbox zero
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = Sole e luna
-settings-inbox-zero-classic = Classico
 settings-row-buttons = Pulsanti su una conversazione, fino a quattro
 settings-row-button-done = Segna come fatto
 settings-row-button-snooze = Posticipa

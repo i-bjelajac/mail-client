@@ -106,11 +106,6 @@ list-idle-open = Öffnen
 ## Inbox Zero
 
 list-inbox-zero = Inbox Zero.
-# "Press ⌘Z to undo": the words before and after the key.
-list-undo-press = Drück
-list-undo-after = zum Widerrufen
-# The Undo key, when no other key is set for it.
-list-undo-key = { -mod }Z
 
 ## The mailbox a search result is in
 

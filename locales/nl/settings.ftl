@@ -321,10 +321,6 @@ settings-unread-stand-out = Ongelezen e-mail laten opvallen
 settings-unread-stand-out-detail = Ongelezen e-mail vet, gelezen e-mail rustiger.
 settings-account-colors = Accountkleuren
 settings-account-colors-detail = In een lijst van meerdere accounts, zoals Alle inboxen, toont een smalle balk links van elke e-mail de kleur van zijn account. Een ring in dezelfde kleur staat rond de foto van het account in de zijbalk: klik daar met rechts op het account om de kleur te wijzigen.
-settings-inbox-zero = Inbox zero
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = Zon en maan
-settings-inbox-zero-classic = Klassiek
 settings-row-buttons = Knoppen bij een gesprek, maximaal vier
 settings-row-button-done = Markeren als klaar
 settings-row-button-snooze = Uitstellen
