@@ -337,10 +337,6 @@ settings-unread-stand-out = Выделять непрочитанные пись
 settings-unread-stand-out-detail = Непрочитанные письма жирным, прочитанные приглушённо.
 settings-account-colors = Цвета аккаунтов
 settings-account-colors-detail = В списке нескольких аккаунтов, например во «Все входящие», узкая полоса слева от каждого письма показывает цвет его аккаунта. Кольцо того же цвета окружает фото аккаунта на боковой панели: чтобы изменить цвет, щёлкните аккаунт правой кнопкой мыши.
-settings-inbox-zero = Пустые входящие
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = Солнце и луна
-settings-inbox-zero-classic = Классический
 settings-row-buttons = Кнопки у цепочки, не больше четырёх
 settings-row-button-done = Отметить как готовое
 settings-row-button-snooze = Отложить

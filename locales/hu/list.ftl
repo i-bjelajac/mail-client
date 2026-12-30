@@ -106,11 +106,6 @@ list-idle-open = Megnyitás
 ## Inbox Zero
 
 list-inbox-zero = Inbox Zero.
-# "Press ⌘Z to undo": the words before and after the key.
-list-undo-press = Nyomja meg:
-list-undo-after = a visszavonáshoz
-# The Undo key, when no other key is set for it.
-list-undo-key = { -mod }Z
 
 ## The mailbox a search result is in
 

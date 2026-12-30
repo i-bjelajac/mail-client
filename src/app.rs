@@ -11,7 +11,6 @@ use gpui::{
 };
 
 use crate::a11y::Accessible as _;
-use crate::arrival::Arrival;
 use crate::checking::{Asked, Checks, within, within_unless};
 use crate::data::{Mail, inbox};
 use crate::gmail;
@@ -1205,14 +1204,6 @@ pub struct Nimbra {
     keychain: Underway,
     /// One of them is taking long enough to say so.
     keychain_slow: bool,
-    /// Inbox Zero coming up, on a launch that opens on it.
-    arrival: Option<Arrival>,
-    /// The clock the pointer on the sun or the moon brings up.
-    clock_hover: Option<crate::daylight::ClockHover>,
-    /// Waits for the clock's next second.
-    clock_tick: Option<gpui::Task<()>>,
-    /// Wakes Inbox Zero at six, when the other takes over.
-    turn_timer: Option<gpui::Task<()>>,
     /// When today ends, by the wall clock, and the timer that wakes the list then.
     day_ends: Option<std::time::SystemTime>,
     day_timer: Option<gpui::Task<()>>,
@@ -2505,10 +2496,6 @@ impl Nimbra {
             inboxes_saved_empty: HashMap::new(),
             keychain: Underway::default(),
             keychain_slow: false,
-            arrival: None,
-            clock_hover: None,
-            clock_tick: None,
-            turn_timer: None,
             zero_seen: None,
             files_asked: HashSet::new(),
             files_asking: HashSet::new(),
@@ -3584,9 +3571,6 @@ impl Nimbra {
                 &this.account_id,
                 &record(View::Inbox, this.messages_in(View::Inbox)),
             );
-            if this.opening_to_zero() && !crate::system::reduces_motion() {
-                this.arrival = Some(Arrival::START);
-            }
             // On every change, whichever action made it: the next launch goes by this.
             cx.observe_self(|this, cx| {
                 let now = this.zero_inputs();
@@ -6165,10 +6149,8 @@ impl Nimbra {
         // Measure the display's frame interval from back-to-back frames (an animation keeps
         // them coming), smoothed; long gaps between idle frames are ignored.
         let now = std::time::Instant::now();
-        let mut since_last = 0.;
         if let Some(last) = self.last_frame {
             let dt = now.duration_since(last).as_secs_f32();
-            since_last = dt;
             if (0.004..0.035).contains(&dt) {
                 let smooth = self.frame_interval.get() * 0.8 + dt * 0.2;
                 self.frame_interval.set(smooth);
@@ -6360,16 +6342,6 @@ impl Nimbra {
                 Status::Demo | Status::Ready => empty && self.is_zero(),
                 _ => self.opening_to_zero() && !self.waiting_for_keychain(),
             };
-        self.arrival = self
-            .arrival
-            .filter(|_| zero_shown)
-            .and_then(|arrival| arrival.after(since_last));
-        if self.arrival.is_some() {
-            window.request_animation_frame();
-        }
-        // Classic has no sun or moon, nor their clock.
-        let daylight = zero_shown && self.look.zero == crate::list_look::ZeroLook::Daylight;
-        self.move_daylight(daylight, window, cx);
         let list_shown =
             !empty && self.list_open && matches!(self.status, Status::Demo | Status::Ready);
 

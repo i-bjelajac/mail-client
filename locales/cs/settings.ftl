@@ -345,10 +345,6 @@ settings-unread-stand-out = Zvýraznit nepřečtené e-maily
 settings-unread-stand-out-detail = Nepřečtené e-maily tučně, přečtené tlumeněji.
 settings-account-colors = Barvy účtů
 settings-account-colors-detail = V seznamu více účtů, například Všechny doručené, ukazuje úzký pruh vlevo od každého e-mailu barvu jeho účtu. Kroužek ve stejné barvě obklopuje obrázek účtu v postranním panelu: barvu změníte kliknutím pravým tlačítkem na účet.
-settings-inbox-zero = Inbox Zero
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = Slunce a měsíc
-settings-inbox-zero-classic = Klasický
 settings-row-buttons = Tlačítka u konverzace, nejvýše čtyři
 settings-row-button-done = Označit jako hotové
 settings-row-button-snooze = Odložit

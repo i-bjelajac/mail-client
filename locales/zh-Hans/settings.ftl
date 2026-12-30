@@ -304,10 +304,6 @@ settings-unread-stand-out = 突出显示未读邮件
 settings-unread-stand-out-detail = 未读邮件以粗体显示，已读邮件更淡。
 settings-account-colors = 账户颜色
 settings-account-colors-detail = 在多个账户的列表中（如所有收件箱），每封邮件左侧的细条显示其账户的颜色。侧边栏中账户的照片也会围上同色圆环：在那里右键点按账户即可更改颜色。
-settings-inbox-zero = 收件箱清空
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = 太阳和月亮
-settings-inbox-zero-classic = 经典
 settings-row-buttons = 对话上的按钮，最多四个
 settings-row-button-done = 标记为已完成
 settings-row-button-snooze = 稍后提醒

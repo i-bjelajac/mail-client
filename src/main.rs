@@ -13,7 +13,6 @@ mod app;
 mod app_icon;
 #[cfg(target_os = "macos")]
 mod appkit;
-mod arrival;
 mod autohide;
 mod blur;
 mod checking;
@@ -21,7 +20,6 @@ mod codes;
 mod composer_place;
 mod csd;
 mod data;
-mod daylight;
 mod dedup;
 // How the interface follows the system's text size and contrast (Settings › Appearance).
 mod display_prefs;
@@ -42,7 +40,6 @@ mod gmail_sorting;
 mod help;
 mod http;
 mod input;
-mod inspiration;
 mod integration;
 mod invite;
 mod keyboard;
@@ -900,13 +897,6 @@ fn main() {
                 ),
                 Cow::Borrowed(include_bytes!("../assets/fonts/GeistMono-Regular.ttf").as_slice()),
                 Cow::Borrowed(include_bytes!("../assets/fonts/GeistMono-Medium.ttf").as_slice()),
-                // Only for Inbox zero's Classic headline and line of the day (`theme::serif`).
-                Cow::Borrowed(
-                    include_bytes!("../assets/fonts/InstrumentSerif-Regular.ttf").as_slice(),
-                ),
-                Cow::Borrowed(
-                    include_bytes!("../assets/fonts/InstrumentSerif-Italic.ttf").as_slice(),
-                ),
             ])
             .expect("bundled fonts should load");
 

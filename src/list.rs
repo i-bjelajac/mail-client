@@ -3,7 +3,7 @@
 
 use super::finder::{found_preview, lit};
 use super::*;
-use crate::list_look::{Density, Separation, ZeroLook};
+use crate::list_look::{Density, Separation};
 use crate::when::Age;
 use nimbra_core::settings::RowButton;
 use std::rc::Rc;
@@ -2821,120 +2821,15 @@ impl Nimbra {
             .into_any_element()
     }
 
-    /// Wakes Inbox Zero at six, when its sun gives way to the moon or the moon to the sun,
-    /// and once a second while the clock under the pointer shows.
-    pub(super) fn move_daylight(
-        &mut self,
-        zero_shown: bool,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
-        if !zero_shown {
-            self.clock_hover = None;
-            self.clock_tick = None;
-            self.turn_timer = None;
-            return;
-        }
-        if self.turn_timer.is_none() {
-            let wait = crate::daylight::to_next_turn(chrono::Local::now().time());
-            self.turn_timer = Some(cx.spawn(async move |this, cx| {
-                cx.background_executor().timer(wait).await;
-                this.update(cx, |this, cx| {
-                    this.turn_timer = None;
-                    cx.notify();
-                })
-                .ok();
-            }));
-        }
-        if self.clock_hover.is_some_and(|hover| hover.gone()) {
-            self.clock_hover = None;
-        }
-        if self.clock_hover.is_some_and(|hover| hover.fading()) {
-            window.request_animation_frame();
-        }
-        if self.clock_hover.is_none_or(|hover| !hover.over) {
-            self.clock_tick = None;
-        } else if self.clock_tick.is_none() {
-            let wait = crate::daylight::to_next_second();
-            self.clock_tick = Some(cx.spawn(async move |this, cx| {
-                cx.background_executor().timer(wait).await;
-                this.update(cx, |this, cx| {
-                    this.clock_tick = None;
-                    cx.notify();
-                })
-                .ok();
-            }));
-        }
-    }
-
-    /// Inbox zero, in the theme's own quiet colours: a small sun or moon (or Classic's
-    /// headline), the date, a short line, and the day's thought or how to undo.
-    /// `waiting`: an inbox known to be empty, shown at once while it is checked again: a
-    /// light runs along the line until the check is through.
+    /// Inbox zero: its name, small and gray, and nothing else. `waiting`: an inbox known to
+    /// be empty, shown at once while it is checked again: a light runs under the name until
+    /// the check is through.
     pub(super) fn zero(
         &self,
         t: &Theme,
         waiting: bool,
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
-        let arrival = self.arrival.unwrap_or(Arrival::SETTLED);
-        let classic = self.look.zero == ZeroLook::Classic;
-        // The sample inbox keeps the day its mail is from.
-        let sample = chrono::NaiveDate::from_ymd_opt(2025, 11, 20).filter(|_| self.is_demo());
-        let today = match sample {
-            Some(day) => crate::when::day(day, crate::when::FULL_DAY),
-            None => crate::when::local(chrono::Local::now(), crate::when::FULL_DAY),
-        };
-        let top = if classic {
-            classic_text(ZERO_HEADLINE, t)
-                .px(dp(EMPTY_SIDE))
-                .text_center()
-                .into_any_element()
-        } else {
-            div()
-                .id("zero-daylight")
-                .p(dp(6.))
-                .on_hover(cx.listener(|this, over: &bool, _, cx| {
-                    this.clock_hover = Some(crate::daylight::ClockHover::now(*over));
-                    cx.notify();
-                }))
-                .child(daylight_icon(ZERO_ICON, t))
-                .into_any_element()
-        };
-        // Under the pointer, the time takes the date's place.
-        let clock = self.clock_hover.map_or(0., |hover| hover.shown());
-        let date = div()
-            .relative()
-            .child(meta(today, t.text3).opacity(1. - clock))
-            .when(clock > 0., |d| {
-                let time = crate::when::local(chrono::Local::now(), crate::when::TIME_SECONDS);
-                d.child(
-                    div()
-                        .absolute()
-                        .top_0()
-                        .left(dp(-100.))
-                        .right(dp(-100.))
-                        .flex()
-                        .justify_center()
-                        .opacity(clock)
-                        .child(meta(time, t.text3).whitespace_nowrap()),
-                )
-            });
-        let below = if self.can_undo() {
-            // ⌘Z undoes too, whatever Undo's own key is.
-            let key = crate::shortcuts::label("undo");
-            let fallback = t!("list-undo-key");
-            div()
-                .flex()
-                .items_center()
-                .gap(dp(6.))
-                .child(meta(t!("list-undo-press"), t.text3))
-                .child(kbd(t, if key.is_empty() { &fallback } else { &key }))
-                .child(meta(t!("list-undo-after"), t.text3))
-        } else {
-            day_line(classic, t)
-        };
-
         div()
             // Said to a screen reader as it comes: Inbox zero.
             .id("inbox-zero")
@@ -2945,61 +2840,33 @@ impl Nimbra {
             .min_w(dp(0.))
             .h_full()
             .flex()
-            .flex_col()
             .items_center()
             .justify_center()
-            .overflow_hidden()
             .bg(t.surface)
             .child(
                 div()
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .gap(dp(10.))
-                    .opacity(arrival.words())
-                    .child(top)
-                    .child(date),
-            )
-            .child(
-                div()
                     .relative()
-                    .flex_none()
-                    .my(dp(20.))
-                    .w(dp(ZERO_LINE))
-                    .h(dp(1.))
-                    .bg(t.border)
-                    // Over it, the loading bar, fading in and out.
+                    .text_size(dp(13.))
+                    .line_height(dp(18.))
+                    .text_color(t.text3)
+                    .child(t!("list-inbox-zero"))
                     .when(waiting, |d| {
                         d.child(
                             div()
                                 .absolute()
                                 .left_0()
                                 .right_0()
-                                .top(dp(-0.5))
+                                .top(dp(26.))
                                 .child(self.zero_line.bar_only(t, "zero-waiting")),
                         )
                     }),
             )
-            .child(
-                div()
-                    .w_full()
-                    .flex()
-                    .justify_center()
-                    .opacity(arrival.below())
-                    .child(below),
-            )
-            .child(self.zero_compose(t, arrival, cx))
+            .child(self.zero_compose(t, cx))
     }
 
-    /// Compose on Inbox zero: the list and its bar are gone, so a quiet button in the top
-    /// right corner, on the top line (y = 25) where the bar's own Compose sat. It comes in
-    /// with the date.
-    fn zero_compose(
-        &self,
-        t: &Theme,
-        arrival: Arrival,
-        cx: &mut Context<Self>,
-    ) -> impl IntoElement {
+    /// Compose on Inbox zero: the list and its bar are gone, so its icon alone stands in the
+    /// top right corner, on the top line (y = 25) where the bar's own Compose sat.
+    fn zero_compose(&self, t: &Theme, cx: &mut Context<Self>) -> impl IntoElement {
         let (hover, pressed) = (t.hover, t.border);
         let key = crate::shortcuts::label("compose");
         div()
@@ -3012,61 +2879,17 @@ impl Nimbra {
             .absolute()
             .top(dp(10.))
             .right(dp(16.))
-            .opacity(arrival.words())
             .flex()
             .items_center()
-            .gap(dp(8.))
-            .h(dp(30.))
-            .pl(dp(10.))
-            .pr(dp(if key.is_empty() { 12. } else { 6. }))
-            .rounded_full()
-            .border_1()
-            .border_color(t.border)
+            .justify_center()
+            .size(dp(30.))
+            .rounded(dp(8.))
             .cursor_pointer()
             .hover(move |s| s.bg(hover))
             .active(move |s| s.bg(pressed))
-            .child(icon("draft", 15., t.text2))
-            .child(
-                div()
-                    .text_size(dp(13.5))
-                    .font_weight(FontWeight::MEDIUM)
-                    .text_color(t.text2)
-                    .child(t!("list-compose")),
-            )
-            .when(!key.is_empty(), |d| d.child(kbd(t, &key)))
+            .child(icon("draft", 16., t.text3))
             .on_click(cx.listener(|this, _, _, cx| this.open_compose(ComposeKind::New, cx)))
     }
-}
-
-/// The day's line on Inbox zero, centred; a quote has its author below it. Classic sets the
-/// line in the serif's italic.
-fn day_line(classic: bool, t: &Theme) -> Div {
-    let today = crate::inspiration::line_for(chrono::Local::now().date_naive());
-    let (line, author) = crate::inspiration::split(&today);
-    let line = div()
-        .max_w(dp(420.))
-        .text_center()
-        .text_color(t.text3)
-        .map(|d| {
-            if classic {
-                d.font_family(crate::theme::serif())
-                    .when(crate::theme::serif_italic(), |d| d.italic())
-                    .text_size(dp(16.))
-                    .line_height(dp(22.))
-            } else {
-                d.text_size(dp(13.)).line_height(dp(19.))
-            }
-        })
-        .child(line.to_string());
-    div()
-        .w_full()
-        .px(dp(32.))
-        .flex()
-        .flex_col()
-        .items_center()
-        .gap(dp(6.))
-        .child(line)
-        .children(author.map(|author| meta(author.to_string(), t.text3)))
 }
 
 /// When the day after `now` starts: its midnight, or the first moment of it where a
@@ -3869,43 +3692,6 @@ pub(super) fn row_id(mail: &Mail, account: &str) -> usize {
     }
     account.hash(&mut hash);
     hash.finish() as usize
-}
-
-/// Inbox zero's sizes, in points: its sun or moon, Classic's headline, and its line.
-const ZERO_ICON: f32 = 24.;
-const ZERO_HEADLINE: f32 = 36.;
-const ZERO_LINE: f32 = 120.;
-
-/// The sun by day and the moon by night, as a plain icon `size` wide.
-pub(super) fn daylight_icon(size: f32, t: &Theme) -> gpui::Svg {
-    let name = match crate::daylight::up(chrono::Local::now().time()) {
-        crate::daylight::Body::Sun => "sun",
-        crate::daylight::Body::Moon => "moon",
-    };
-    icon(name, size, t.text3)
-}
-
-/// Classic's "Inbox zero." at `size`, in the language's serif, its tail (after the last
-/// comma, or the last word) in italic where that serif has one.
-pub(super) fn classic_text(size: f32, t: &Theme) -> Div {
-    let headline = t!("list-inbox-zero");
-    let start = headline
-        .rfind(", ")
-        .map(|i| i + 2)
-        .or(headline.rfind(' ').map(|i| i + 1))
-        .filter(|_| crate::theme::serif_italic())
-        .unwrap_or(headline.len());
-    let italic = HighlightStyle {
-        font_style: Some(FontStyle::Italic),
-        ..Default::default()
-    };
-    let end = headline.len();
-    div()
-        .font_family(crate::theme::serif())
-        .text_size(dp(size))
-        .line_height(dp((size * 1.14).round()))
-        .text_color(t.text2)
-        .child(StyledText::new(headline.to_string()).with_highlights([(start..end, italic)]))
 }
 
 /// For each entry of `range`, whether a striped list shades it: every other message,

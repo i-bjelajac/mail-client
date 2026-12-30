@@ -1198,7 +1198,6 @@ impl Nimbra {
             self.restore_place = None;
             if view != self.mailbox {
                 self.mailbox = view;
-                self.arrival = None;
             }
         }
         let view = self.mailbox;

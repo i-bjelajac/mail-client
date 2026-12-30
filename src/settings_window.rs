@@ -9,7 +9,7 @@ use super::settings_keys::{
     MoveUp, OptionNext, OptionPrev, PageNext, PagePrev, ShowPage, Stops,
 };
 use super::*;
-use crate::list_look::{Density, ListLook, Separation, ZeroLook};
+use crate::list_look::{Density, ListLook, Separation};
 use crate::settings::{
     BadgeCount, CategoryStyle, MarkRead, NotificationAction, NotifyAbout, TextSize, ThemeChoice,
 };
@@ -5141,26 +5141,6 @@ impl SettingsWindow {
             cx,
             pick_look(|look, i| look.separation = Separation::ALL[i]),
         );
-        let zero_tiles = self.picture_tiles(
-            t,
-            "inbox-zero",
-            vec![
-                (
-                    t!("settings-inbox-zero-daylight"),
-                    zero_picture(t, ZeroLook::Daylight),
-                ),
-                (
-                    t!("settings-inbox-zero-classic"),
-                    zero_picture(t, ZeroLook::Classic),
-                ),
-            ],
-            ZeroLook::ALL
-                .iter()
-                .position(|z| *z == look.zero)
-                .unwrap_or(0),
-            cx,
-            pick_look(|look, i| look.zero = ZeroLook::ALL[i]),
-        );
         // On one line, the subject has no line of its own to take.
         let lines_row = (look.density == Density::Default || !look.no_split).then(|| {
             self.toggle(
@@ -5558,20 +5538,6 @@ impl SettingsWindow {
                     .label(),
                 ),
                 vec![row_notes_row, note_color_row],
-            ),
-            group(
-                t,
-                Some(
-                    &setting!(
-                        Appearance,
-                        "inbox-zero",
-                        "settings-inbox-zero",
-                        keywords = ["classic", "sun", "moon"],
-                        target_id = |_| ("inbox-zero", 0usize).into()
-                    )
-                    .label(),
-                ),
-                vec![zero_tiles],
             ),
             self.setting_group(
                 t,
@@ -12814,31 +12780,6 @@ const INNER: f32 = 8.;
 /// A line of text, drawn as a rounded bar 4pt tall, in a picture of a setting.
 fn bar(color: gpui::Hsla) -> Div {
     div().flex_none().h(dp(4.)).rounded_full().bg(color)
-}
-
-/// A picture of Inbox zero as `zero` draws it: its sun or moon (as the clock puts it now)
-/// or Classic's headline, the date, the line, and the thought of the day under it.
-fn zero_picture(t: &Theme, zero: ZeroLook) -> Div {
-    use super::list::{classic_text, daylight_icon};
-    let top = match zero {
-        ZeroLook::Classic => classic_text(15., t).into_any_element(),
-        ZeroLook::Daylight => daylight_icon(14., t).into_any_element(),
-    };
-    let line = |share: f32| bar(t.border_strong).w(gpui::relative(share)).h(dp(3.));
-    div()
-        .size_full()
-        .overflow_hidden()
-        .rounded(dp(INNER))
-        .bg(t.surface)
-        .flex()
-        .flex_col()
-        .items_center()
-        .justify_center()
-        .gap(dp(7.))
-        .child(top)
-        .child(line(0.24))
-        .child(div().w(gpui::relative(0.4)).h(dp(1.)).bg(t.border))
-        .child(line(0.5))
 }
 
 /// A picture of the window in the current theme: the sidebar, and the list's rows as

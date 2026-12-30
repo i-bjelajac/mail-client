@@ -605,7 +605,7 @@ struct AppPart {
     icon: Option<String>,
     /// The picture chosen as the icon, a PNG in Base64 (`app_icon::custom`).
     icon_picture: Option<String>,
-    /// Settings › Appearance: the list's layout and Inbox zero (`list_look.rs`).
+    /// Settings › Appearance: the list's layout (`list_look.rs`).
     list: Option<crate::list_look::ListLook>,
     scrollbars: Option<crate::scrollbars::ScrollbarPrefs>,
     tray: Option<crate::tray::TrayPrefs>,
@@ -1142,7 +1142,6 @@ mod tests {
             list: Some(crate::list_look::ListLook {
                 no_split: true,
                 density: crate::list_look::Density::Compact,
-                zero: crate::list_look::ZeroLook::Classic,
                 ..Default::default()
             }),
             scrollbars: Some(crate::scrollbars::ScrollbarPrefs { shown: true }),
@@ -1217,7 +1216,7 @@ mod tests {
         app.insert(SWIPES.into(), serde_json::json!("sideways"));
         app.insert(APP_ICON.into(), serde_json::json!(7));
         app.insert(QUICK_ACTIONS.into(), serde_json::json!("none"));
-        app.insert(LIST.into(), serde_json::json!({"zero": 3}));
+        app.insert(LIST.into(), serde_json::json!({"density": 3}));
         app.insert(AI.into(), serde_json::json!({"provider": "elsewhere"}));
         app.remove(SIDEBAR);
         let part = app_part(&app);

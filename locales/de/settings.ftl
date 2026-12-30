@@ -321,10 +321,6 @@ settings-unread-stand-out = Ungelesene E-Mails hervorheben
 settings-unread-stand-out-detail = Ungelesene E-Mails fett, gelesene zurückhaltender.
 settings-account-colors = Kontofarben
 settings-account-colors-detail = In einer Liste mehrerer Konten, etwa Alle Posteingänge, zeigt ein schmaler Balken links die Farbe des Kontos jeder E-Mail. Ein Ring in derselben Farbe umgibt das Bild des Kontos in der Seitenleiste: Klicke dort mit der rechten Maustaste auf das Konto, um die Farbe zu ändern.
-settings-inbox-zero = Inbox Zero
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = Sonne und Mond
-settings-inbox-zero-classic = Klassisch
 settings-row-buttons = Schaltflächen an einer Konversation, bis zu vier
 settings-row-button-done = Als erledigt markieren
 settings-row-button-snooze = Zurückstellen

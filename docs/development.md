@@ -77,7 +77,7 @@ modules, brought in by name in `src/main.rs`. Changes to how mail is fetched, ke
 - `src/theme_json.rs`: a theme as JSON, copied and pasted in Settings › Appearance
 - `src/usage.rs`: the anonymous usage count
 - `src/update.rs`: the app's own updates (the feed, the download and its checks)
-- `src/checking.rs`, `src/arrival.rs`, `src/quitting.rs`: checks for mail, Inbox Zero at launch, and what quitting has to finish
+- `src/checking.rs`, `src/quitting.rs`: checks for mail, and what quitting has to finish
 - `src/signature_images.rs`: signature images drawn natively, from the core's downloaded copies
 - `src/pictures.rs`: sender pictures in place of initials, from the sources in Settings › Appearance (`nimbra_core::avatars`)
 - `src/webview/`, `src/mail_views.rs`: the locked-down web view (shared rules in `mod.rs`, one file per platform), and the emails in their own formatting inside a conversation
@@ -93,7 +93,7 @@ modules, brought in by name in `src/main.rs`. Changes to how mail is fetched, ke
 - `src/wallpaper.rs`, `src/wallpaper_windows.rs`, `src/blur.rs`: the sidebar's glass (see [Sidebar glass](#sidebar-glass))
 - `src/ui.rs`, `src/input.rs`: shared building blocks and the text field
 - `src/i18n.rs`, `locales/`: the languages Nimbra speaks: every word the app shows is a Fluent message in `locales/<id>/` (English in `en-US`), drawn with `t!("key")`; `build.rs` builds the files in (see [Translations](../CONTRIBUTING.md#translations))
-- `assets/`: the app icon, bundled Geist fonts (Geist Mono for times and keys; Geist, with italics, only where the system font is not used: everywhere but macOS) and Instrument Serif (only for Inbox zero's Classic look) (OFL), the wordmark outlined from Instrument Serif and Lucide-style icons
+- `assets/`: the app icon, bundled Geist fonts (Geist Mono for times and keys; Geist, with italics, only where the system font is not used: everywhere but macOS) (OFL), the wordmark outlined from Instrument Serif and Lucide-style icons
 
 Code that differs between macOS, Windows and other systems sits behind one module per capability; see [Platforms](platforms.md).
 

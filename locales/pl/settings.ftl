@@ -337,10 +337,6 @@ settings-unread-stand-out = Wyróżniaj nieprzeczytane wiadomości
 settings-unread-stand-out-detail = Nieprzeczytane pogrubione, przeczytane stonowane.
 settings-account-colors = Kolory kont
 settings-account-colors-detail = Na liście kilku kont, takiej jak Wszystkie odebrane, wąski pasek po lewej stronie każdej wiadomości pokazuje kolor jej konta. Pierścień w tym samym kolorze otacza zdjęcie konta na pasku bocznym: kliknij tam konto prawym przyciskiem, aby zmienić kolor.
-settings-inbox-zero = Inbox Zero
-# What Inbox Zero shows: the sun or the moon as the clock puts them, or the old big headline.
-settings-inbox-zero-daylight = Słońce i księżyc
-settings-inbox-zero-classic = Klasyczny
 settings-row-buttons = Przyciski przy wątku, do czterech
 settings-row-button-done = Oznacz jako gotowe
 settings-row-button-snooze = Odłóż
