@@ -1457,7 +1457,7 @@ impl Nimbra {
                         .top(dp(text.pad + text.beside() / 2. - dot / 2.))
                         .size(dp(dot))
                         .rounded_full()
-                        .bg(t.violet),
+                        .bg(c(crate::theme::UNREAD_RED, 1.)),
                 )
             })
             // In the middle of the sender's line and the subject's beside it, also when the

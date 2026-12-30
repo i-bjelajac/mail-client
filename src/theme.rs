@@ -366,6 +366,10 @@ pub const NON_TEXT_CONTRAST: f32 = 3.0;
 /// The contrast WCAG asks of text (under 18 pt, or 14 pt bold).
 pub const TEXT_CONTRAST: f32 = 4.5;
 
+/// Unread mail's red: a row's dot, and an account's count in the sidebar with white on it.
+/// The same in every theme, whatever its accent.
+pub const UNREAD_RED: u32 = 0xe02020;
+
 /// `ink` as it reads on `behind`: as it is when it has `NON_TEXT_CONTRAST`, else darkened
 /// (light theme) or lightened (dark) along its own hue just enough to, or as far as it goes.
 pub fn readable_on(ink: Hsla, behind: Hsla, dark: bool) -> Hsla {
@@ -1305,6 +1309,11 @@ pub const MONO: &str = "Geist Mono";
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn white_reads_on_the_unread_red() {
+        assert!(contrast(gpui::white(), c(UNREAD_RED, 1.)) >= TEXT_CONTRAST);
+    }
 
     #[test]
     fn a_label_is_in_the_colour_it_was_given_else_its_places_tint() {

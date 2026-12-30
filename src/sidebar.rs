@@ -1814,17 +1814,11 @@ impl Nimbra {
                                 .text_color(if shown { t.text } else { t.text2 })
                                 .child(fit_by(
                                     &shown_name,
-                                    label_room(self.side_w(), count.as_deref(), cx),
+                                    account_room(self.side_w(), count.as_deref(), cx),
                                     |s| text_width_in(s, 13., crate::ui_font::family(), weight, cx),
                                 )),
                         )
-                        // As every other row's count (All inboxes, the mailboxes): the
-                        // number alone, ending where theirs do.
-                        .children(
-                            count
-                                .clone()
-                                .map(|n| mono(n, if shown { t.accent_text } else { t.text3 })),
-                        )
+                        .children(count.clone().map(unread_badge))
                         .on_click(cx.listener(move |this, _, _, cx| {
                             if id == this.account_id {
                                 this.select_mailbox(View::Inbox, cx);
@@ -1846,7 +1840,6 @@ impl Nimbra {
                         let color = account.color.clone();
                         std::rc::Rc::new(move || {
                             let t = Theme::of(dark).with_account_color(color.as_deref());
-                            let counted = if shown { t.accent_text } else { t.text3 };
                             div()
                                 .flex()
                                 .flex_none()
@@ -1871,7 +1864,7 @@ impl Nimbra {
                                         .text_color(if shown { t.text } else { t.text2 })
                                         .child(name.clone()),
                                 )
-                                .children(count.clone().map(|n| mono(n, counted)))
+                                .children(count.clone().map(unread_badge))
                                 .into_any_element()
                         })
                     };
@@ -3611,10 +3604,41 @@ pub(super) fn active_pill(t: &Theme) -> impl IntoElement {
     crate::erase::glass(NAV_RADIUS, t.sidebar, t.selected, t.sidebar.a)
 }
 
-/// An account row's unread count, on a small pill.
-/// The room an account row has for its address, or a label row for its name: the
-/// sidebar, less its padding, the avatar (a label's icon is 2pt narrower), the gaps and
-/// the count.
+/// An account row's badge: how tall it is (and at least as wide), and the space either side
+/// of its number.
+const BADGE: f32 = 18.;
+const BADGE_PAD: f32 = 5.5;
+
+/// An account row's unread count: white and bold on a red badge, in every theme.
+fn unread_badge(count: String) -> Div {
+    div()
+        .flex()
+        .flex_none()
+        .items_center()
+        .justify_center()
+        .h(dp(BADGE))
+        .min_w(dp(BADGE))
+        .px(dp(BADGE_PAD))
+        .rounded_full()
+        .bg(c(crate::theme::UNREAD_RED, 1.))
+        .text_size(dp(11.))
+        .line_height(dp(14.))
+        .font_weight(FontWeight::BOLD)
+        .text_color(gpui::white())
+        .child(count)
+}
+
+/// The room an account row has for its name: a row's (`label_room`), less its badge.
+fn account_room(sidebar: f32, count: Option<&str>, cx: &App) -> f32 {
+    let badge = count.map_or(0., |n| {
+        let number = text_width_in(n, 11., crate::ui_font::family(), FontWeight::BOLD, cx);
+        (number + 2. * BADGE_PAD).max(BADGE) + 10.
+    });
+    label_room(sidebar, None, cx) - badge
+}
+
+/// The room a label row has for its name: the sidebar, less its padding, an avatar (a
+/// label's icon is 2pt narrower), the gaps and the count.
 fn label_room(sidebar: f32, count: Option<&str>, cx: &App) -> f32 {
     let count = count.map_or(0., |n| text_width(n, 11., crate::theme::MONO, cx) + 10.);
     sidebar - 2. * 12. - 2. * 10. - 18. - 10. - count
